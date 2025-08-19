@@ -1,0 +1,157 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'package:christian_dating_app/constants/app_colors.dart';
+import 'package:christian_dating_app/routes.dart';
+import 'package:christian_dating_app/widgets/primary_app_bar.dart';
+import 'package:christian_dating_app/widgets/primary_button.dart';
+import 'package:flutter/material.dart';
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:christian_dating_app/utils.dart' as utils;
+import 'package:flutter_svg/svg.dart';
+
+class UploadPhotosScreen extends StatefulWidget {
+  const UploadPhotosScreen({super.key});
+
+  @override
+  State<UploadPhotosScreen> createState() => _UploadPhotosScreenState();
+}
+
+class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
+  List<File?> _imageList = [null, null, null, null, null, null];
+  List<Uint8List?> _imageDataList = [null, null, null, null, null, null];
+
+  Widget _imageWidget(int index) {
+    return Stack(
+      alignment: Alignment.topRight,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(10.r),
+          child: Image.memory(
+            _imageDataList[index]!,
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.cover,
+          ),
+        ),
+        GestureDetector(
+          onTap: () {
+            setState(() {
+              _imageList[index] = null;
+              _imageDataList[index] = null;
+            });
+          },
+          child: Container(
+            width: 20.w,
+            height: 20.w,
+            margin: EdgeInsets.only(top: 6.w, right: 6.w),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.surface,
+            ),
+            child: Center(
+              child: Icon(
+                Icons.close_rounded,
+                size: 16.w,
+                color: AppColors.text,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
+        color: AppColors.surface,
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              PrimaryAppBar(title: 'Upload Photos'),
+              SizedBox(height: 36.h),
+              Text(
+                'Upload Photos',
+                style: TextStyle(
+                  color: AppColors.text,
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                'Your photo is the first thing others will notice - let\'s help you shine while keeping it real.',
+                style: TextStyle(color: AppColors.hintText, fontSize: 14.sp),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 36.h),
+              Wrap(
+                spacing: 18.w,
+                runSpacing: 18.w,
+                children: _imageList.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final item = entry.value;
+
+                  return GestureDetector(
+                    onTap: () async {
+                      final image = await utils.pickImageFromGallery(
+                        context: context,
+                        limit: 1,
+                      );
+
+                      if (image == null) return;
+
+                      final imageData = await image[0].readAsBytes();
+
+                      setState(() {
+                        _imageDataList[index] = imageData;
+                        _imageList[index] = image[0];
+                      });
+                    },
+                    child: DottedBorder(
+                      options: RoundedRectDottedBorderOptions(
+                        radius: Radius.circular(10.r),
+                        color: AppColors.primary.withValues(alpha: 0.5),
+                        strokeWidth: 1,
+                        dashPattern: [6, 3], // [dash length, gap length]
+                        borderPadding: EdgeInsets.zero,
+                        padding: EdgeInsets.zero,
+                      ),
+                      child: Container(
+                        width: (1.sw - 40.w - 36.w) / 3,
+                        height: (1.sw - 40.w - 36.w) / 3,
+                        child: item == null
+                            ? Center(
+                                child: SvgPicture.asset(
+                                  'assets/icons/image_pick.svg',
+                                  width: 28.w,
+                                  height: 28.w,
+                                ),
+                              )
+                            : _imageWidget(index),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+              SizedBox(height: 96.h),
+              PrimaryButton(
+                text: 'Save & Continue',
+                onTap: () {
+                  myRoutes.push(CustomRouts.completeProfile);
+                },
+              ),
+              SizedBox(height: 84.h),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
