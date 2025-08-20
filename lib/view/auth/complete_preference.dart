@@ -1,5 +1,6 @@
 import 'package:christian_dating_app/constants/app_colors.dart';
 import 'package:christian_dating_app/widgets/custom_dropdown.dart';
+import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,12 +28,77 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
   }
 
   String _selectedSmokingOption = 'Select';
-  List<String> _smokingOptions = ['Select'];
+  List<String> _smokingOptions = [
+    'Select',
+    'Never',
+    'Occasionally',
+    'Regularly',
+  ];
 
   String _selectedDrinkingOption = 'Select';
-  List<String> _drinkingOptions = ['Select'];
+  List<String> _drinkingOptions = [
+    'Select',
+    'Never',
+    'Occasionally',
+    'Regularly',
+  ];
+
+  String _selectedPhysicalOption = 'Select';
+  List<String> _physicalOptions = [
+    'Select',
+    'Never',
+    'Occasionally',
+    'Regularly',
+  ];
+
+  String _selectedFashionOption = 'Select';
+  List<String> _fashionOptions = [
+    'Select',
+    'Casual',
+    'Formal',
+    'Trendy',
+    'Classic',
+  ];
+
+  String _selectedFaithLevelOption = 'Select';
+  List<String> _faithLevelOptions = [
+    'Select',
+    'Very Strong',
+    'Strong',
+    'Moderate',
+    'Exploring',
+  ];
+
+  String _selectedRelationOption = 'Select';
+  List<String> _relationOptions = [
+    'Select',
+    'Long-term dating',
+    'Marriage',
+    'Friendship',
+    'Still exploring',
+  ];
+
+  String _selectedFaithChurchOption = 'Select';
+  List<String> _faithChurchOptions = [
+    'Select',
+    'Christian',
+    'Baptist',
+    'Evangelical',
+    'Lutheran',
+    'Methodist',
+    'Church Of God Seventh Day',
+    'Seventh Day Adventist',
+  ];
 
   RangeValues ageRange = RangeValues(24, 30);
+
+  Widget _dropdownArrow() {
+    return Icon(
+      Icons.keyboard_arrow_down_rounded,
+      size: 24,
+      color: AppColors.border,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +134,12 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                           CustomDropDown(
                             selectedOption: _selectedSmokingOption,
                             options: _smokingOptions,
+                            icon: _dropdownArrow(),
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedSmokingOption = value;
+                              });
+                            },
                           ),
                         ],
                       ),
@@ -84,6 +156,12 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                           CustomDropDown(
                             selectedOption: _selectedDrinkingOption,
                             options: _drinkingOptions,
+                            icon: _dropdownArrow(),
+                            onChanged: (value) {
+                              setState(() {
+                                _selectedDrinkingOption = value;
+                              });
+                            },
                           ),
                         ],
                       ),
@@ -94,39 +172,82 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
               SizedBox(height: 24.h),
               _titleWidget('Faith Level'),
               CustomDropDown(
-                selectedOption: _selectedSmokingOption,
-                options: _smokingOptions,
+                selectedOption: _selectedFaithLevelOption,
+                options: _faithLevelOptions,
+                icon: _dropdownArrow(),
+                onChanged: (value) {
+                  setState(() {
+                    _selectedFaithLevelOption = value;
+                  });
+                },
               ),
               SizedBox(height: 24.h),
               _titleWidget('Faith & Church'),
               CustomDropDown(
-                selectedOption: _selectedSmokingOption,
-                options: _smokingOptions,
+                selectedOption: _selectedFaithChurchOption,
+                options: _faithChurchOptions,
+                icon: _dropdownArrow(),
+                onChanged: (value) {
+                  setState(() {
+                    _selectedFaithChurchOption = value;
+                  });
+                },
               ),
               SizedBox(height: 24.h),
               _titleWidget('Relational Intentions'),
               CustomDropDown(
-                selectedOption: _selectedSmokingOption,
-                options: _smokingOptions,
+                selectedOption: _selectedRelationOption,
+                options: _relationOptions,
+                icon: _dropdownArrow(),
+                onChanged: (value) {
+                  setState(() {
+                    _selectedRelationOption = value;
+                  });
+                },
               ),
               SizedBox(height: 24.h),
               _titleWidget('Fashion Style'),
               CustomDropDown(
-                selectedOption: _selectedSmokingOption,
-                options: _smokingOptions,
+                selectedOption: _selectedFashionOption,
+                options: _fashionOptions,
+                icon: _dropdownArrow(),
+                onChanged: (value) {
+                  setState(() {
+                    _selectedFashionOption = value;
+                  });
+                },
               ),
               SizedBox(height: 24.h),
               _titleWidget('Physical Activity'),
               CustomDropDown(
-                selectedOption: _selectedSmokingOption,
-                options: _smokingOptions,
+                selectedOption: _selectedPhysicalOption,
+                options: _physicalOptions,
+                icon: _dropdownArrow(),
+                onChanged: (value) {
+                  setState(() {
+                    _selectedPhysicalOption = value;
+                  });
+                },
               ),
-
-              SizedBox(height: 8.h),
+              SizedBox(height: 24.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _titleWidget('Age Preference'),
+                  Text(
+                    '${ageRange.start.floor()}-${ageRange.end.floor()}',
+                    style: TextStyle(
+                      color: AppColors.hintText,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ],
+              ),
               RangeSlider(
                 values: ageRange,
                 min: 21,
                 max: 68,
+                divisions: 68 - 21,
                 labels: RangeLabels(
                   '${ageRange.start.round()}',
                   '${ageRange.end.round()}',
@@ -134,9 +255,11 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                 activeColor: AppColors.primary,
                 inactiveColor: Colors.grey.withOpacity(0.3),
                 onChanged: (RangeValues values) =>
-                    setState(() => ageRange = values), 
+                    setState(() => ageRange = values),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 36.h),
+              PrimaryButton(text: 'Save & Continue'),
+              SizedBox(height: 72.h),
             ],
           ),
         ),

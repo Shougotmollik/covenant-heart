@@ -3,17 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:christian_dating_app/constants/app_colors.dart';
 
-enum NavType { Customer, Provider }
-
 class CustomBottomNav extends StatefulWidget {
   final int selectedTab;
   final void Function(int index)? onTabChange;
-  final NavType navType;
 
   const CustomBottomNav({
     super.key,
     required this.selectedTab,
-    required this.navType,
     this.onTabChange,
   });
 
@@ -22,33 +18,11 @@ class CustomBottomNav extends StatefulWidget {
 }
 
 class CustomBottomNavState extends State<CustomBottomNav> {
-  final List<String> _customerTabs = [
-    'Home',
-    'Message',
-    'Favorite',
-    'Order',
-    'Profile',
-  ];
-
-  final List<String> _providerTabs = [
-    'Home',
-    'Message',
-    'Notification',
-    'Bag',
-    'Profile',
-  ];
-
-  late List<String> _tabs;
+  List<String> _tabs = ['Home', 'Match', 'Prayer', 'Message', 'Profile'];
 
   @override
   void initState() {
     super.initState();
-
-    if (widget.navType == NavType.Customer) {
-      _tabs = _customerTabs;
-    } else {
-      _tabs = _providerTabs;
-    }
   }
 
   @override
@@ -64,7 +38,7 @@ class CustomBottomNavState extends State<CustomBottomNav> {
         top: false,
         bottom: true,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: _tabs.asMap().entries.map((entry) {
             final item = entry.value;
             final index = entry.key;
@@ -76,30 +50,34 @@ class CustomBottomNavState extends State<CustomBottomNav> {
               child: AnimatedContainer(
                 duration: Duration(milliseconds: 272),
                 decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
                   color: widget.selectedTab == index
-                      ? Color(0xffEFEEF9)
-                      : AppColors.surface,
-                  shape: BoxShape.circle,
+                      ? AppColors.primary
+                      : AppColors.primary.withValues(alpha: 0),
                 ),
-                width: 40.w,
-                height: 40.w,
-                child: Center(
-                  child: AnimatedCrossFade(
-                    firstChild: SvgPicture.asset(
+                width: 68.w,
+                height: 56.w,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SvgPicture.asset(
                       'assets/icons/bottom_nav/${item.toLowerCase()}.svg',
                       width: 20.w,
                       height: 20.w,
+                      color: widget.selectedTab == index ? Colors.white : null,
                     ),
-                    secondChild: SvgPicture.asset(
-                      'assets/icons/bottom_nav/${item.toLowerCase()}_fill.svg',
-                      width: 20.w,
-                      height: 20.w,
+                    SizedBox(height: 4.h),
+                    Text(
+                      item,
+                      style: TextStyle(
+                        color: widget.selectedTab == index
+                            ? Colors.white
+                            : AppColors.hintText,
+                        fontSize: 12.sp,
+                      ),
                     ),
-                    crossFadeState: widget.selectedTab == index
-                        ? CrossFadeState.showSecond
-                        : CrossFadeState.showFirst,
-                    duration: Duration(milliseconds: 272),
-                  ),
+                  ],
                 ),
               ),
             );
