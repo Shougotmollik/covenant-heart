@@ -80,7 +80,7 @@ class _ImageUploaderVOneState extends State<ImageUploaderVOne> {
               width: double.infinity,
               height: double.infinity,
               decoration: BoxDecoration(
-                color: Color(0xffEFEEF9),
+                color: Color(0xffCE8B38).withValues(alpha: 0.1),
                 border: widget.showBorder
                     ? Border.all(color: AppColors.surface, width: 3)
                     : null,

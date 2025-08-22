@@ -1,9 +1,9 @@
 import 'package:christian_dating_app/constants/app_colors.dart';
-import 'package:christian_dating_app/view/home_navigator/home.dart';
-import 'package:christian_dating_app/view/home_navigator/match.dart';
+import 'package:christian_dating_app/view/home_navigator/home/home.dart';
+import 'package:christian_dating_app/view/home_navigator/match/match.dart';
 import 'package:christian_dating_app/view/home_navigator/message/message.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/prayer.dart';
-import 'package:christian_dating_app/view/home_navigator/profile.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/profile.dart';
 import 'package:christian_dating_app/widgets/bottom_nav.dart';
 import 'package:flutter/material.dart';
 
@@ -44,6 +44,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
                 width: double.infinity,
                 height: double.infinity,
                 child: PageView(
+                  physics: NeverScrollableScrollPhysics(),
                   controller: _pageController,
                   pageSnapping: true,
                   onPageChanged: (value) async {
@@ -58,11 +59,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
             CustomBottomNav(
               selectedTab: _selectedTab,
               onTabChange: (index) async {
-                _pageController.animateToPage(
-                  index,
-                  duration: Duration(milliseconds: 372),
-                  curve: Curves.easeInOut,
-                );
+                _pageController.jumpToPage(index);
 
                 setState(() {
                   _selectedTab = index;

@@ -133,9 +133,16 @@ class _InputFieldVTwoState extends State<InputFieldVTwo> {
                 labelText: widget.hintText,
                 floatingLabelBehavior: FloatingLabelBehavior.never,
                 enabledBorder: _border,
-                labelStyle: TextStyle(color: AppColors.hintText, fontSize: 16),
+                labelStyle: TextStyle(
+                  color: AppColors.hintText,
+                  fontSize: 16.sp,
+                ),
+                hintStyle: TextStyle(
+                  color: AppColors.hintText,
+                  fontSize: 12.sp,
+                ),
               ),
-              style: TextStyle(color: AppColors.text, fontSize: 16),
+              style: TextStyle(color: AppColors.text, fontSize: 12.sp),
             ),
             if (widget.isPasswordField)
               Padding(

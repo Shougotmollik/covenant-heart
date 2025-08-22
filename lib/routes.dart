@@ -9,8 +9,17 @@ import 'package:christian_dating_app/view/auth/sign_up.dart';
 import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/view/auth/uoload_photos.dart';
 import 'package:christian_dating_app/view/home_navigator.dart';
+import 'package:christian_dating_app/view/home_navigator/home/notification.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/create_prayer.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/prayer_list.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/block_list.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/edit_profile.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/change_password.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/community_guideline.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/pribacy_policy.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/settings.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/settings/terms_condition.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/subscription.dart';
 import 'package:christian_dating_app/view/splash_screen.dart';
 import 'package:christian_dating_app/view/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -54,6 +63,16 @@ class CustomRouts {
   //MORE
   static const createPrayers = '/create-prayers';
   static const prayerList = '/prayer-list';
+  static const editProfile = '/edit-profile';
+  static const subscription = '/subscription';
+  static const settings = '/settings';
+  static const blockedList = '/blocked-list';
+  static const changePassword = '/change-password';
+  static const notifications = '/notifications';
+
+  static const communityGuideline = '/community-guideline';
+  static const privacyPolicy = '/privacy-policy';
+  static const termsServices = '/terms-services';
 }
 
 final myRoutes = GoRouter(
@@ -152,6 +171,62 @@ final myRoutes = GoRouter(
       path: CustomRouts.prayerList,
       builder: (context, state) {
         return PrayerList();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.editProfile,
+      builder: (context, state) {
+        return EditProfileScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.subscription,
+      builder: (context, state) {
+        return SubscriptionScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.settings,
+      builder: (context, state) {
+        return SettingsScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.blockedList,
+      builder: (context, state) {
+        return BlockListScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.changePassword,
+      builder: (context, state) {
+        return ChangePasswordScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.notifications,
+      builder: (context, state) {
+        return NotificationScreen();
+      },
+    ),
+
+
+    GoRoute(
+      path: CustomRouts.communityGuideline,
+      builder: (context, state) {
+        return CommunityGuideline();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.privacyPolicy,
+      builder: (context, state) {
+        return PrivacyPolicyScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.termsServices,
+      builder: (context, state) {
+        return TermsConditionScreen();
       },
     ),
   ],

@@ -1,0 +1,295 @@
+import 'package:christian_dating_app/constants/app_colors.dart';
+import 'package:christian_dating_app/routes.dart';
+import 'package:christian_dating_app/view/home_navigator/profile/widgets/switch.dart';
+import 'package:christian_dating_app/widgets/image_uploader_v_one.dart';
+import 'package:christian_dating_app/widgets/primary_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  List<String> _interest = ['Music', 'Cooking', 'Reading'];
+
+  Widget _mainProfileContainer() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 18.w),
+      margin: EdgeInsets.symmetric(horizontal: 20.w),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12.r),
+        color: AppColors.containerBg,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xff242424).withValues(alpha: 0.1),
+            blurRadius: 20.w,
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          ImageUploaderVOne(
+            defaultImage: 'assets/icons/user.svg',
+            height: 124.w,
+          ),
+          SizedBox(height: 18.h),
+          Text(
+            'Amanda Steelton, 25',
+            style: TextStyle(
+              color: AppColors.text,
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          Text(
+            'Brooklyn, New York',
+            style: TextStyle(color: AppColors.hintText, fontSize: 14.sp),
+          ),
+          SizedBox(height: 18.h),
+          Text(
+            'Christian',
+            style: TextStyle(
+              color: AppColors.primary,
+              fontSize: 18.sp,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          SizedBox(height: 18.h),
+          Wrap(
+            runSpacing: 12.w,
+            spacing: 12.w,
+            children: _interest.map((item) {
+              return Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: AppColors.border.withValues(alpha: 0.3),
+                ),
+                padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 16.w),
+                child: Text(
+                  item,
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _dateReadyMode() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(12.w),
+      margin: EdgeInsets.symmetric(horizontal: 20.w),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12.r),
+        color: AppColors.containerBg,
+        boxShadow: [
+          BoxShadow(
+            color: Color(0xff242424).withValues(alpha: 0.1),
+            blurRadius: 20.w,
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Date Ready Mode',
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(height: 6.w),
+                Text(
+                  'Let others know you are open to dating.',
+                  style: TextStyle(color: AppColors.hintText, fontSize: 13.sp),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(width: 12.w),
+          CustomSwitch(),
+        ],
+      ),
+    );
+  }
+
+  Widget _subscriptionWidget() {
+    return GestureDetector(
+      onTap: () {
+        myRoutes.push(CustomRouts.subscription);
+      },
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(12.w),
+        margin: EdgeInsets.symmetric(horizontal: 20.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12.r),
+          color: AppColors.containerBg,
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xff242424).withValues(alpha: 0.1),
+              blurRadius: 20.w,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                SvgPicture.asset(
+                  'assets/icons/crown.svg',
+                  width: 24.w,
+                  height: 24.w,
+                ),
+                SizedBox(width: 8.w),
+                Text(
+                  'Subscription',
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 24.h),
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.all(18.w),
+              decoration: BoxDecoration(
+                color: Color(0xffCE8B38).withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    'Free Plan',
+                    style: TextStyle(
+                      color: AppColors.text,
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  Text(
+                    '7 days free trial',
+                    style: TextStyle(
+                      color: AppColors.hintText,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 12.h),
+            PrimaryButton(
+              text: 'Update package',
+              onTap: () {
+                myRoutes.push(CustomRouts.subscription);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _othersWidget({
+    required String image,
+    required String name,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: (1.sw - 40.w - 24.w) / 2,
+        padding: EdgeInsets.all(12.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12.r),
+          color: AppColors.containerBg,
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xff242424).withValues(alpha: 0.1),
+              blurRadius: 20.w,
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            SvgPicture.asset(image, width: 24.w, height: 24.w),
+            SizedBox(height: 6.h),
+            Text(
+              name,
+              style: TextStyle(
+                color: AppColors.text,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      color: AppColors.surface,
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            SafeArea(bottom: false, child: SizedBox(height: 36.h)),
+            _mainProfileContainer(),
+            SizedBox(height: 24.h),
+            _dateReadyMode(),
+            SizedBox(height: 24.h),
+            _subscriptionWidget(),
+            SizedBox(height: 24.h),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _othersWidget(
+                  image: 'assets/icons/edit.svg',
+                  name: 'Edit Profile',
+                  onTap: () {
+                    myRoutes.push(CustomRouts.editProfile);
+                  },
+                ),
+                SizedBox(width: 24.w),
+                _othersWidget(
+                  image: 'assets/icons/settings.svg',
+                  name: 'Settings',
+                  onTap: () {
+                    myRoutes.push(CustomRouts.settings);
+                  },
+                ),
+              ],
+            ),
+            SizedBox(height: 72.h),
+          ],
+        ),
+      ),
+    );
+  }
+}
