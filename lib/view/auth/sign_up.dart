@@ -20,6 +20,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   bool _termsAgreed = false;
 
@@ -27,17 +29,21 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   String? _nameError;
   String? _emailError;
   String? _passwordError;
+  String? _confirmPasswordError;
 
   @override
   void dispose() {
     _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _confirmPasswordController.dispose();
     super.dispose();
   }
 
   void _signUp() async {
-    myRoutes.push(CustomRouts.uploadPhotos);
+    myRoutes.push(
+      '${CustomRouts.signUpVerification}?email=${_emailController.text}',
+    );
     return;
 
     if (_nameController.text.isEmpty) {
@@ -122,15 +128,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     // );
 
     // if (response.statusCode == 200) {
-    //   Get.toNamed(
-    //     "${CustomRouts.signUpVerification}?email=${_emailController.text}",
-    //   );
-    // }
-
-    //TODO:
     // myRoutes.push(
     //   '${CustomRouts.signUpVerification}?email=${_emailController.text}',
     // );
+    // }
+
+    //TODO:
 
     setState(() {
       _signingUp = false;
@@ -148,7 +151,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
           mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 148.h),
+            SizedBox(height: 72.h),
             Text(
               'Create a new Account',
               style: TextStyle(
@@ -182,8 +185,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             SizedBox(height: 16.h),
             InputFieldVTwo(
               hintText: 'Enter password...',
-              controller: _passwordController,
-              error: _passwordError,
+              controller: _confirmPasswordController,
+              error: _confirmPasswordError,
               title: 'Confirm Password',
               isPasswordField: true,
             ),
@@ -252,7 +255,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             ),
             SizedBox(height: 40.h),
             PrimaryButton(text: 'Sign Up', loading: _signingUp, onTap: _signUp),
-            SizedBox(height: 48.h),
+            SizedBox(height: 18.h),
             Row(
               mainAxisSize: MainAxisSize.max,
               mainAxisAlignment: MainAxisAlignment.center,

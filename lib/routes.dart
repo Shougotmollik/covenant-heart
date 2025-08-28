@@ -8,6 +8,7 @@ import 'package:christian_dating_app/view/auth/sign_in.dart';
 import 'package:christian_dating_app/view/auth/sign_up.dart';
 import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/view/auth/uoload_photos.dart';
+import 'package:christian_dating_app/view/auth/verify_user.dart';
 import 'package:christian_dating_app/view/home_navigator.dart';
 import 'package:christian_dating_app/view/home_navigator/home/notification.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/create_prayer.dart';
@@ -47,12 +48,15 @@ class CustomRouts {
   static const signUp = '/auth/sign-up';
   static const signUpVerification = '/auth/sign-up-verification';
   static const signIn = '/auth/sign-in';
+  
   static final String forgotPasswordEnterEmail =
       '/auth/forgot-password/enter-email';
   static final String forgotPasswordEnterCode =
       '/auth/forgot-password/enter-code';
   static final String forgotPasswordRestore =
       '/auth/forgot-password/reset-password';
+
+  static const verifyUser = '/auth/verify-user';
   static const uploadPhotos = '/auth/upload-photos';
   static const completeProfile = '/auth/complete-profile';
   static const completePreference = '/auth/complete-preference';
@@ -80,7 +84,7 @@ final myRoutes = GoRouter(
     GoRoute(
       path: CustomRouts.splash,
       builder: (context, state) {
-        return const HomeNavigator(selectedPage: 0);
+        return const SplashScreen();
       },
     ),
     GoRoute(
@@ -104,7 +108,6 @@ final myRoutes = GoRouter(
     GoRoute(
       path: CustomRouts.signUpVerification,
       builder: (context, state) {
-        // Access parameters using Get.parameters or Get.arguments
         final email = state.uri.queryParameters['email'];
 
         return SignUpVerification(emailAddress: email!);
@@ -227,6 +230,12 @@ final myRoutes = GoRouter(
       path: CustomRouts.termsServices,
       builder: (context, state) {
         return TermsConditionScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.verifyUser,
+      builder: (context, state) {
+        return VerifyUserScreen();
       },
     ),
   ],

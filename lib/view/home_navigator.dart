@@ -31,42 +31,56 @@ class _HomeNavigatorState extends State<HomeNavigator> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: AppColors.surface,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                height: double.infinity,
-                child: PageView(
-                  physics: NeverScrollableScrollPhysics(),
-                  controller: _pageController,
-                  pageSnapping: true,
-                  onPageChanged: (value) async {
-                    setState(() {
-                      _selectedTab = value;
-                    });
-                  },
-                  children: _pages,
+    return WillPopScope(
+      onWillPop: () async {
+        if (_selectedTab == 0) {
+          return true;
+        } else {
+          _pageController.jumpToPage(0);
+
+          setState(() {
+            _selectedTab = 0;
+          });
+          return false;
+        }
+      },
+      child: Scaffold(
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          color: AppColors.surface,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  height: double.infinity,
+                  child: PageView(
+                    physics: NeverScrollableScrollPhysics(),
+                    controller: _pageController,
+                    pageSnapping: true,
+                    onPageChanged: (value) async {
+                      setState(() {
+                        _selectedTab = value;
+                      });
+                    },
+                    children: _pages,
+                  ),
                 ),
               ),
-            ),
-            CustomBottomNav(
-              selectedTab: _selectedTab,
-              onTabChange: (index) async {
-                _pageController.jumpToPage(index);
+              CustomBottomNav(
+                selectedTab: _selectedTab,
+                onTabChange: (index) async {
+                  _pageController.jumpToPage(index);
 
-                setState(() {
-                  _selectedTab = index;
-                });
-              },
-            ),
-          ],
+                  setState(() {
+                    _selectedTab = index;
+                  });
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -29,7 +29,7 @@ class _AuthChoseScreenState extends State<AuthChoseScreen> {
               SvgPicture.asset('assets/icons/logo.svg', width: 0.65.sw),
               SizedBox(height: 12.h),
               Text(
-                'Convenant Hearts',
+                'Covenant Hearts Dating',
                 style: TextStyle(
                   color: AppColors.text,
                   fontSize: 24.sp,

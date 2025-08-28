@@ -1,4 +1,5 @@
 import 'package:christian_dating_app/constants/app_colors.dart';
+import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/custom_dropdown.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
@@ -246,8 +247,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
               RangeSlider(
                 values: ageRange,
                 min: 21,
-                max: 68,
-                divisions: 68 - 21,
+                max: 70,
+                divisions: 70 - 21,
                 labels: RangeLabels(
                   '${ageRange.start.round()}',
                   '${ageRange.end.round()}',
@@ -258,7 +259,12 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                     setState(() => ageRange = values),
               ),
               SizedBox(height: 36.h),
-              PrimaryButton(text: 'Save & Continue'),
+              PrimaryButton(
+                text: 'Save & Continue',
+                onTap: () {
+                  myRoutes.go(CustomRouts.home);
+                },
+              ),
               SizedBox(height: 72.h),
             ],
           ),

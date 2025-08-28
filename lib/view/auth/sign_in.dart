@@ -98,6 +98,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     setState(() {
       _isLoading = false;
     });
+
+    myRoutes.push(CustomRouts.home);
   }
 
   @override

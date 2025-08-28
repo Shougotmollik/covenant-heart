@@ -102,8 +102,7 @@ class _SignUpVerificationState extends ConsumerState<SignUpVerification> {
     //   }
     // }
 
-    //TODO:
-    // myRoutes.push(CustomRouts.)
+    myRoutes.push(CustomRouts.verifyUser);
 
     setState(() {
       _verifying = false;

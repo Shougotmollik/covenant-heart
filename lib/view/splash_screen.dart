@@ -71,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> {
                   SvgPicture.asset('assets/icons/logo.svg', width: 0.65.sw),
                   SizedBox(height: 12.h),
                   Text(
-                    'Convenant',
+                    'Covenant',
                     style: TextStyle(
                       color: AppColors.white,
                       fontSize: 40.sp,
@@ -79,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                   ),
                   Text(
-                    'Hearts',
+                    'Hearts Dating',
                     style: TextStyle(
                       color: AppColors.white,
                       fontSize: 40.sp,
