@@ -1,8 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/constants/app_colors.dart';
 
 class BlockListScreen extends StatefulWidget {
   const BlockListScreen({super.key});

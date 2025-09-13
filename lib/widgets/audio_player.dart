@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../core/constants/app_colors.dart';
+
+import '../core/constants/app_colors.dart';
 
 class SimpleAudioPlayer extends StatefulWidget {
   final double width;

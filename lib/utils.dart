@@ -4,7 +4,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:convert';
 import 'package:flutter_svg/svg.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
 import 'package:christian_dating_app/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
@@ -20,8 +19,10 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:wechat_assets_picker/wechat_assets_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:christian_dating_app/constants/credential.dart';
 import 'package:http/http.dart' as http;
+
+import 'core/constants/app_colors.dart';
+import 'core/constants/credential.dart';
 
 part './utils/rich_text.dart';
 part './utils/validate.dart';

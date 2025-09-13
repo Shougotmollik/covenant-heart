@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../core/constants/app_colors.dart';
 
 class InputFieldVTwo extends StatefulWidget {
   final String hintText;
@@ -76,7 +76,7 @@ class _InputFieldVTwoState extends State<InputFieldVTwo> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (widget.title != null)
-          Padding(
+        Padding(
             padding: EdgeInsets.only(bottom: 8.h),
             child: Row(
               mainAxisSize: MainAxisSize.min,

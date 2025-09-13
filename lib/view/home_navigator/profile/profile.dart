@@ -1,4 +1,4 @@
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/widgets/switch.dart';
 import 'package:christian_dating_app/widgets/image_uploader_v_one.dart';

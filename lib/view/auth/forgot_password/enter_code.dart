@@ -2,11 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
+
+import '../../../core/constants/app_colors.dart';
 
 class EnterCode extends StatefulWidget {
   final String emailAddress;

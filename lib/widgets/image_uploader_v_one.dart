@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../core/constants/app_colors.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
 
 class ImageUploaderVOne extends StatefulWidget {

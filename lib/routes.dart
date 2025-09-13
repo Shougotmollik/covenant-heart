@@ -5,7 +5,7 @@ import 'package:christian_dating_app/view/auth/forgot_password/enter_code.dart';
 import 'package:christian_dating_app/view/auth/forgot_password/enter_email.dart';
 import 'package:christian_dating_app/view/auth/forgot_password/reset_password.dart';
 import 'package:christian_dating_app/view/auth/sign_in.dart';
-import 'package:christian_dating_app/view/auth/sign_up.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/sign_up.dart';
 import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/view/auth/uoload_photos.dart';
 import 'package:christian_dating_app/view/auth/verify_user.dart';
@@ -39,7 +39,6 @@ Future<bool> isSingedIn() async {
 
 class CustomRouts {
   const CustomRouts._();
-
   static final String splash = '/';
   static final String welcomeScreen = '/welcome';
   static final String authChose = '/auth-chose';
@@ -80,7 +79,10 @@ class CustomRouts {
 }
 
 final myRoutes = GoRouter(
+  initialLocation:  CustomRouts.signUp,
+
   routes: [
+
     GoRoute(
       path: CustomRouts.splash,
       builder: (context, state) {

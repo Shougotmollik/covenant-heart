@@ -1,12 +1,13 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:christian_dating_app/constants/app_colors.dart';
 import 'package:christian_dating_app/model/person.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../../../core/constants/app_colors.dart';
 
 class SwipeCard extends StatefulWidget {
   final double width;

@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';

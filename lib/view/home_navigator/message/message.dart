@@ -1,4 +1,4 @@
-import 'package:christian_dating_app/constants/app_colors.dart';
+import '../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/view/home_navigator/message/conversation_screen.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:flutter/material.dart';
