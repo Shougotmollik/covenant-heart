@@ -130,197 +130,197 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SafeArea(child: PrimaryAppBar(title: 'Edit Your Profile')),
-              InputFieldVTwo(
-                hintText: 'Enter your name...',
-                title: 'Full Name',
-                controller: _nameController,
-              ),
-              SizedBox(height: 24.h),
-              InputFieldVTwo(
-                hintText: 'Write about you...',
-                title: 'About Me',
-                controller: _aboutController,
-                minLines: 4,
-                maxLines: 4,
-              ),
-              SizedBox(height: 24.h),
-              InputFieldVTwo(
-                hintText: 'Enter your name...',
-                title: 'Hobbies',
-                controller: _nameController,
-              ),
-              SizedBox(height: 24.h),
-              InputFieldVTwo(
-                hintText: 'Enter your age',
-                title: 'Age',
-                controller: _nameController,
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Country'),
-              CustomDropDown(
-                selectedOption: 'Select Country',
-                options: ['Select Country', 'America', 'Bangladesh', 'England'],
-              ),
-              SizedBox(height: 24.h),
-              InputFieldVTwo(
-                hintText: 'City, State',
-                title: 'Location',
-                controller: _nameController,
-              ),
-              SizedBox(height: 36.h),
-              Text(
-                'Lifestyle Preferences',
-                style: TextStyle(
-                  color: AppColors.text,
-                  fontSize: 26.sp,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(height: 24.h),
-              Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _titleWidget('Smoking'),
-                          CustomDropDown(
-                            selectedOption: _selectedSmokingOption,
-                            options: _smokingOptions,
-                            icon: _dropdownArrow(),
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedSmokingOption = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12.w),
-                  Expanded(
-                    child: Container(
-                      width: double.infinity,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _titleWidget('Drinking'),
-                          CustomDropDown(
-                            selectedOption: _selectedDrinkingOption,
-                            options: _drinkingOptions,
-                            icon: _dropdownArrow(),
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedDrinkingOption = value;
-                              });
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Faith Level'),
-              CustomDropDown(
-                selectedOption: _selectedFaithLevelOption,
-                options: _faithLevelOptions,
-                icon: _dropdownArrow(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedFaithLevelOption = value;
-                  });
-                },
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Faith & Church'),
-              CustomDropDown(
-                selectedOption: _selectedFaithChurchOption,
-                options: _faithChurchOptions,
-                icon: _dropdownArrow(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedFaithChurchOption = value;
-                  });
-                },
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Relational Intentions'),
-              CustomDropDown(
-                selectedOption: _selectedRelationOption,
-                options: _relationOptions,
-                icon: _dropdownArrow(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedRelationOption = value;
-                  });
-                },
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Fashion Style'),
-              CustomDropDown(
-                selectedOption: _selectedFashionOption,
-                options: _fashionOptions,
-                icon: _dropdownArrow(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedFashionOption = value;
-                  });
-                },
-              ),
-              SizedBox(height: 24.h),
-              _titleWidget('Physical Activity'),
-              CustomDropDown(
-                selectedOption: _selectedPhysicalOption,
-                options: _physicalOptions,
-                icon: _dropdownArrow(),
-                onChanged: (value) {
-                  setState(() {
-                    _selectedPhysicalOption = value;
-                  });
-                },
-              ),
-              SizedBox(height: 24.h),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _titleWidget('Age Preference'),
-                  Text(
-                    '${ageRange.start.floor()}-${ageRange.end.floor()}',
-                    style: TextStyle(
-                      color: AppColors.hintText,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                ],
-              ),
-              RangeSlider(
-                values: ageRange,
-                min: 21,
-                max: 68,
-                divisions: 68 - 21,
-                labels: RangeLabels(
-                  '${ageRange.start.round()}',
-                  '${ageRange.end.round()}',
-                ),
-                activeColor: AppColors.primary,
-                inactiveColor: Colors.grey.withOpacity(0.3),
-                onChanged: (RangeValues values) =>
-                    setState(() => ageRange = values),
-              ),
-              SizedBox(height: 72.h),
-              PrimaryButton(
-                text: 'Save Profile & Continue',
-                onTap: () {
-                  myRoutes.pop();
-                },
-              ),
-              SizedBox(height: 72.h),
+              // SafeArea(child: PrimaryAppBar(title: 'Edit Your Profile')),
+              // InputFieldVTwo(
+              //   hintText: 'Enter your name...',
+              //   title: 'Full Name',
+              //   controller: _nameController,
+              // ),
+              // SizedBox(height: 24.h),
+              // InputFieldVTwo(
+              //   hintText: 'Write about you...',
+              //   title: 'About Me',
+              //   controller: _aboutController,
+              //   minLines: 4,
+              //   maxLines: 4,
+              // ),
+              // SizedBox(height: 24.h),
+              // InputFieldVTwo(
+              //   hintText: 'Enter your name...',
+              //   title: 'Hobbies',
+              //   controller: _nameController,
+              // ),
+              // SizedBox(height: 24.h),
+              // InputFieldVTwo(
+              //   hintText: 'Enter your age',
+              //   title: 'Age',
+              //   controller: _nameController,
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Country'),
+              // CustomDropDown(
+              //   selectedOption: 'Select Country',
+              //   options: ['Select Country', 'America', 'Bangladesh', 'England'],
+              // ),
+              // SizedBox(height: 24.h),
+              // InputFieldVTwo(
+              //   hintText: 'City, State',
+              //   title: 'Location',
+              //   controller: _nameController,
+              // ),
+              // SizedBox(height: 36.h),
+              // Text(
+              //   'Lifestyle Preferences',
+              //   style: TextStyle(
+              //     color: AppColors.text,
+              //     fontSize: 26.sp,
+              //     fontWeight: FontWeight.w700,
+              //   ),
+              // ),
+              // SizedBox(height: 24.h),
+              // Row(
+              //   children: [
+              //     Expanded(
+              //       child: Container(
+              //         width: double.infinity,
+              //         child: Column(
+              //           crossAxisAlignment: CrossAxisAlignment.start,
+              //           children: [
+              //             _titleWidget('Smoking'),
+              //             CustomDropDown(
+              //               selectedOption: _selectedSmokingOption,
+              //               options: _smokingOptions,
+              //               icon: _dropdownArrow(),
+              //               onChanged: (value) {
+              //                 setState(() {
+              //                   _selectedSmokingOption = value;
+              //                 });
+              //               },
+              //             ),
+              //           ],
+              //         ),
+              //       ),
+              //     ),
+              //     SizedBox(width: 12.w),
+              //     Expanded(
+              //       child: Container(
+              //         width: double.infinity,
+              //         child: Column(
+              //           crossAxisAlignment: CrossAxisAlignment.start,
+              //           children: [
+              //             _titleWidget('Drinking'),
+              //             CustomDropDown(
+              //               selectedOption: _selectedDrinkingOption,
+              //               options: _drinkingOptions,
+              //               icon: _dropdownArrow(),
+              //               onChanged: (value) {
+              //                 setState(() {
+              //                   _selectedDrinkingOption = value;
+              //                 });
+              //               },
+              //             ),
+              //           ],
+              //         ),
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Faith Level'),
+              // CustomDropDown(
+              //   selectedOption: _selectedFaithLevelOption,
+              //   options: _faithLevelOptions,
+              //   icon: _dropdownArrow(),
+              //   onChanged: (value) {
+              //     setState(() {
+              //       _selectedFaithLevelOption = value;
+              //     });
+              //   },
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Faith & Church'),
+              // CustomDropDown(
+              //   selectedOption: _selectedFaithChurchOption,
+              //   options: _faithChurchOptions,
+              //   icon: _dropdownArrow(),
+              //   onChanged: (value) {
+              //     setState(() {
+              //       _selectedFaithChurchOption = value;
+              //     });
+              //   },
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Relational Intentions'),
+              // CustomDropDown(
+              //   selectedOption: _selectedRelationOption,
+              //   options: _relationOptions,
+              //   icon: _dropdownArrow(),
+              //   onChanged: (value) {
+              //     setState(() {
+              //       _selectedRelationOption = value;
+              //     });
+              //   },
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Fashion Style'),
+              // CustomDropDown(
+              //   selectedOption: _selectedFashionOption,
+              //   options: _fashionOptions,
+              //   icon: _dropdownArrow(),
+              //   onChanged: (value) {
+              //     setState(() {
+              //       _selectedFashionOption = value;
+              //     });
+              //   },
+              // ),
+              // SizedBox(height: 24.h),
+              // _titleWidget('Physical Activity'),
+              // CustomDropDown(
+              //   selectedOption: _selectedPhysicalOption,
+              //   options: _physicalOptions,
+              //   icon: _dropdownArrow(),
+              //   onChanged: (value) {
+              //     setState(() {
+              //       _selectedPhysicalOption = value;
+              //     });
+              //   },
+              // ),
+              // SizedBox(height: 24.h),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     _titleWidget('Age Preference'),
+              //     Text(
+              //       '${ageRange.start.floor()}-${ageRange.end.floor()}',
+              //       style: TextStyle(
+              //         color: AppColors.hintText,
+              //         fontSize: 14.sp,
+              //       ),
+              //     ),
+              //   ],
+              // ),
+              // RangeSlider(
+              //   values: ageRange,
+              //   min: 21,
+              //   max: 68,
+              //   divisions: 68 - 21,
+              //   labels: RangeLabels(
+              //     '${ageRange.start.round()}',
+              //     '${ageRange.end.round()}',
+              //   ),
+              //   activeColor: AppColors.primary,
+              //   inactiveColor: Colors.grey.withOpacity(0.3),
+              //   onChanged: (RangeValues values) =>
+              //       setState(() => ageRange = values),
+              // ),
+              // SizedBox(height: 72.h),
+              // PrimaryButton(
+              //   text: 'Save Profile & Continue',
+              //   onTap: () {
+              //     myRoutes.pop();
+              //   },
+              // ),
+              // SizedBox(height: 72.h),
             ],
           ),
         ),

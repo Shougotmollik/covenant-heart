@@ -5,17 +5,19 @@ import '../core/constants/app_colors.dart';
 
 class CustomDropDown extends StatefulWidget {
   final String? title;
-  final String selectedOption;
+  final String? selectedOption;
   final double? height;
   final EdgeInsetsGeometry? padding;
   final Color? iconColor;
   final Color? fillColor;
   final Color? borderColor;
   final List<String> options;
-  final void Function(String)? onChanged;
+  final void Function(String?) onChanged;
+  final String? Function(String?) validator;
   final Color? dropdownColor;
   final TextStyle? optionTextStyle;
   final Widget? icon;
+  final Widget? hintText;
 
   const CustomDropDown({
     super.key,
@@ -23,14 +25,16 @@ class CustomDropDown extends StatefulWidget {
     this.fillColor,
     this.icon,
     this.optionTextStyle,
-    required this.selectedOption,
+    this.selectedOption,
     this.height,
     this.padding,
     this.iconColor,
     required this.options,
     this.borderColor,
-    this.onChanged,
+    required this.onChanged,
     this.dropdownColor,
+    this.hintText,
+    required this.validator,
   });
 
   @override
@@ -38,8 +42,6 @@ class CustomDropDown extends StatefulWidget {
 }
 
 class _CustomDropDownState extends State<CustomDropDown> {
-  late String _selectedOption = widget.selectedOption;
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -58,62 +60,68 @@ class _CustomDropDownState extends State<CustomDropDown> {
               ),
             ),
           ),
-        Container(
-          width: double.infinity,
-          padding: widget.padding ?? EdgeInsets.symmetric(horizontal: 16.w),
-          height: widget.height ?? 48.h,
-          decoration: BoxDecoration(
-            color: widget.fillColor,
-            borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(color: widget.borderColor ?? AppColors.border),
+        DropdownButtonFormField<String>(
+          isDense: true,
+          icon:
+              widget.icon ??
+              SvgPicture.asset(
+                'assets/icons/home/arrow_down.svg',
+                width: 24.w,
+                height: 24.w,
+                color: widget.iconColor ?? AppColors.text,
+              ),
+          style:
+              widget.optionTextStyle ??
+              TextStyle(
+                color: AppColors.text,
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w400,
+              ),
+          initialValue: widget.selectedOption,
+          elevation: 0,
+          dropdownColor: widget.dropdownColor ?? AppColors.containerBg,
+          onChanged: widget.onChanged,
+          decoration: InputDecoration(
+            isDense: true,
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.grey),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.grey),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.grey),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            border: OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.grey),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderSide: const BorderSide(color: Colors.red),
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
-          child: DropdownButton<String>(
-            isExpanded: true,
-            icon:
-                widget.icon ??
-                SvgPicture.asset(
-                  'assets/icons/home/arrow_down.svg',
-                  width: 24.w,
-                  height: 24.w,
-                  color: widget.iconColor ?? AppColors.text,
-                ),
-            style:
-                widget.optionTextStyle ??
-                TextStyle(
-                  color: AppColors.text,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w400,
-                ),
-            value: _selectedOption,
-            elevation: 0,
-            dropdownColor: widget.dropdownColor ?? AppColors.containerBg,
-            underline: Container(),
-            onChanged: (String? newValue) {
-              if (newValue != null) {
-                setState(() {
-                  _selectedOption = newValue;
-                });
-
-                widget.onChanged?.call(newValue);
-              }
-            },
-            items: widget.options.map<DropdownMenuItem<String>>((String value) {
-              return DropdownMenuItem<String>(
-                alignment: Alignment.centerLeft,
-                value: value,
-                child: Text(
-                  value,
-                  style:
-                      widget.optionTextStyle ??
-                      TextStyle(
-                        color: AppColors.text,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w400,
-                      ),
-                ),
-              );
-            }).toList(),
-          ),
+          items: widget.options.map<DropdownMenuItem<String>>((String value) {
+            return DropdownMenuItem<String>(
+              alignment: Alignment.centerLeft,
+              value: value,
+              child: Text(
+                value,
+                style:
+                    widget.optionTextStyle ??
+                    TextStyle(
+                      color: AppColors.text,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w400,
+                    ),
+              ),
+            );
+          }).toList(),
+          hint: widget.hintText,
+          validator: widget.validator,
         ),
       ],
     );

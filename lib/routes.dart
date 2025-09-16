@@ -1,14 +1,15 @@
+import 'package:christian_dating_app/features/auth/presentation/screens/question_screen.dart';
 import 'package:christian_dating_app/view/auth/auth_chose.dart';
-import 'package:christian_dating_app/view/auth/complete_preference.dart';
-import 'package:christian_dating_app/view/auth/complete_profile.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
 import 'package:christian_dating_app/view/auth/forgot_password/enter_code.dart';
 import 'package:christian_dating_app/view/auth/forgot_password/enter_email.dart';
 import 'package:christian_dating_app/view/auth/forgot_password/reset_password.dart';
 import 'package:christian_dating_app/view/auth/sign_in.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/sign_up.dart';
 import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
-import 'package:christian_dating_app/view/auth/uoload_photos.dart';
-import 'package:christian_dating_app/view/auth/verify_user.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/uoload_photos.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/verify_user.dart';
 import 'package:christian_dating_app/view/home_navigator.dart';
 import 'package:christian_dating_app/view/home_navigator/home/notification.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/create_prayer.dart';
@@ -42,28 +43,18 @@ class CustomRouts {
   static final String splash = '/';
   static final String welcomeScreen = '/welcome';
   static final String authChose = '/auth-chose';
-
-  //AUTH
   static const signUp = '/auth/sign-up';
   static const signUpVerification = '/auth/sign-up-verification';
   static const signIn = '/auth/sign-in';
-  
-  static final String forgotPasswordEnterEmail =
-      '/auth/forgot-password/enter-email';
-  static final String forgotPasswordEnterCode =
-      '/auth/forgot-password/enter-code';
-  static final String forgotPasswordRestore =
-      '/auth/forgot-password/reset-password';
-
+  static final String forgotPasswordEnterEmail = '/auth/forgot-password/enter-email';
+  static final String forgotPasswordEnterCode = '/auth/forgot-password/enter-code';
+  static final String forgotPasswordRestore = '/auth/forgot-password/reset-password';
   static const verifyUser = '/auth/verify-user';
+  static const question = '/auth/question';
   static const uploadPhotos = '/auth/upload-photos';
   static const completeProfile = '/auth/complete-profile';
   static const completePreference = '/auth/complete-preference';
-
-  //HOME
   static const home = '/home';
-
-  //MORE
   static const createPrayers = '/create-prayers';
   static const prayerList = '/prayer-list';
   static const editProfile = '/edit-profile';
@@ -72,15 +63,13 @@ class CustomRouts {
   static const blockedList = '/blocked-list';
   static const changePassword = '/change-password';
   static const notifications = '/notifications';
-
   static const communityGuideline = '/community-guideline';
   static const privacyPolicy = '/privacy-policy';
   static const termsServices = '/terms-services';
 }
 
 final myRoutes = GoRouter(
-  initialLocation:  CustomRouts.signUp,
-
+  initialLocation:  CustomRouts.completeProfile,
   routes: [
 
     GoRoute(
@@ -238,6 +227,12 @@ final myRoutes = GoRouter(
       path: CustomRouts.verifyUser,
       builder: (context, state) {
         return VerifyUserScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.question,
+      builder: (context, state) {
+        return QuestionScreen();
       },
     ),
   ],

@@ -1,6 +1,12 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import '../../core/constants/app_colors.dart';
+import 'package:camera/camera.dart';
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
@@ -13,6 +19,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../utils.dart' as utils;
+
 class VerifyUserScreen extends StatefulWidget {
   const VerifyUserScreen({super.key});
 
@@ -21,15 +29,86 @@ class VerifyUserScreen extends StatefulWidget {
 }
 
 class _VerifyUserScreenState extends State<VerifyUserScreen> {
+
+
   @override
   void initState() {
     super.initState();
   }
 
+  CameraController? _cameraController;
+  bool _isCameraOpen = false;
+
+
+  @override
+  void dispose() {
+    _cameraController?.dispose();
+    super.dispose();
+  }
+
+
+  Future<void> _startCamera() async {
+    final cameras = await availableCameras();
+    final frontCam = cameras.firstWhere((cam) => cam.lensDirection == CameraLensDirection.front);
+
+    _cameraController = CameraController(
+      frontCam,
+      ResolutionPreset.low,
+      enableAudio: false,
+    );
+    await _cameraController!.initialize();
+    await _cameraController!.lockCaptureOrientation(DeviceOrientation.portraitUp);
+
+    Provider.of<AuthProvider>(context, listen: false).clearCapturedImage();
+    setState(() {
+      _isCameraOpen = true;
+    });
+  }
+
+  Future<void> _capturePhoto() async {
+    if (_cameraController == null) return;
+    final file = await _cameraController!.takePicture();
+    context.read<AuthProvider>().setCapturedImage(File(file.path));
+    setState(() {
+      _isCameraOpen = false;
+    });
+    _cameraController?.dispose();
+    _cameraController = null;
+  }
+
+
+
+  Widget _buildCircleContent( File? capturedImage) {
+    if (capturedImage != null) {
+      return ClipOval(
+        child: Image.file(
+          File(capturedImage.path),
+          fit: BoxFit.fill,
+        ),
+      );
+    }
+    if (_isCameraOpen && _cameraController != null) {
+      return ClipOval(
+        child: AspectRatio(
+          aspectRatio: _cameraController!.value.aspectRatio,
+          child: CameraPreview(_cameraController!),
+        ),
+      );
+    }
+    return Center(
+      child: SvgPicture.asset(
+        'assets/icons/camera.svg',
+        width: 56.w,
+        height: 56.w,
+        color: AppColors.primary,
+      ),
+    );
+  }
 
 
   @override
   Widget build(BuildContext context) {
+    final authProvider=context.watch<AuthProvider>();
     return Scaffold(
       appBar: AppBar(
         title: Text('Verify your identity'),
@@ -84,6 +163,8 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
                         borderPadding: EdgeInsets.zero,
                         padding: EdgeInsets.zero,
                       ),
+
+
                       child: Container(
                         width: 164.w,
                         height: 164.w,
@@ -91,14 +172,7 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
                           color: AppColors.deselected.withValues(alpha: 0.2),
                           shape: BoxShape.circle,
                         ),
-                        child: Center(
-                          child: SvgPicture.asset(
-                            'assets/icons/camera.svg',
-                            width: 56.w,
-                            height: 56.w,
-                            color: AppColors.primary,
-                          ),
-                        ),
+                        child: _buildCircleContent(authProvider.capturedImage),
                       ),
                     ),
                     SizedBox(height: 36.h),
@@ -114,8 +188,20 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
                     ),
                     SizedBox(height: 24.h),
                     PrimaryButton(
-                      text: 'Start Camera',
-                      onTap: () async {},
+                      text: authProvider.capturedImage != null
+                          ? 'Retake'
+                          : _isCameraOpen
+                          ? 'Capture'
+                          : 'Start Camera',
+                      onTap: () async {
+                        if (authProvider.capturedImage != null) {
+                          await _startCamera();
+                        } else if (_isCameraOpen) {
+                          await _capturePhoto();
+                        } else {
+                          await _startCamera();
+                        }
+                      },
                       leading: SvgPicture.asset(
                         'assets/icons/camera.svg',
                         width: 24.w,
@@ -127,7 +213,14 @@ class _VerifyUserScreenState extends State<VerifyUserScreen> {
                     PrimaryButton(
                       text: 'Continue',
                       onTap: () {
-                        myRoutes.push(CustomRouts.uploadPhotos);
+                        if(authProvider.capturedImage!=null){
+                          context.push(CustomRouts.uploadPhotos);
+                        }else{
+                          utils.showCustomToast(
+                            text: 'Please capture a photo to continue',
+                          );
+                        }
+
                       },
                     ),
                   ],

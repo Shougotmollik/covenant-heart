@@ -1,6 +1,10 @@
 import 'dart:io';
 import 'dart:typed_data';
-import '../../core/constants/app_colors.dart';
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
@@ -18,17 +22,15 @@ class UploadPhotosScreen extends StatefulWidget {
 }
 
 class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
-  List<File?> _imageList = [null, null, null, null, null, null];
-  List<Uint8List?> _imageDataList = [null, null, null, null, null, null];
 
-  Widget _imageWidget(int index) {
+  Widget _imageWidget(int index ,AuthProvider authProvider) {
     return Stack(
       alignment: Alignment.topRight,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(10.r),
-          child: Image.memory(
-            _imageDataList[index]!,
+          child: Image.file(
+            authProvider.imageList[index]!,
             width: double.infinity,
             height: double.infinity,
             fit: BoxFit.cover,
@@ -36,10 +38,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
         ),
         GestureDetector(
           onTap: () {
-            setState(() {
-              _imageList[index] = null;
-              _imageDataList[index] = null;
-            });
+            authProvider.clearImageAt(index);
           },
           child: Container(
             width: 20.w,
@@ -64,6 +63,8 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authProvider=context.watch<AuthProvider>();
+    
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -94,7 +95,7 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
               Wrap(
                 spacing: 18.w,
                 runSpacing: 18.w,
-                children: _imageList.asMap().entries.map((entry) {
+                children: authProvider.imageList.asMap().entries.map((entry) {
                   final index = entry.key;
                   final item = entry.value;
 
@@ -106,13 +107,8 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                       );
 
                       if (image == null) return;
+                      authProvider.setImageAt(index, image[0]);
 
-                      final imageData = await image[0].readAsBytes();
-
-                      setState(() {
-                        _imageDataList[index] = imageData;
-                        _imageList[index] = image[0];
-                      });
                     },
                     child: DottedBorder(
                       options: RoundedRectDottedBorderOptions(
@@ -128,13 +124,13 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                         height: (1.sw - 40.w - 36.w) / 3,
                         child: item == null
                             ? Center(
-                                child: SvgPicture.asset(
-                                  'assets/icons/image_pick.svg',
-                                  width: 28.w,
-                                  height: 28.w,
-                                ),
-                              )
-                            : _imageWidget(index),
+                          child: SvgPicture.asset(
+                            'assets/icons/image_pick.svg',
+                            width: 28.w,
+                            height: 28.w,
+                          ),
+                        )
+                            : _imageWidget(index,authProvider),
                       ),
                     ),
                   );
@@ -144,7 +140,13 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
               PrimaryButton(
                 text: 'Save & Continue',
                 onTap: () {
-                  myRoutes.push(CustomRouts.completeProfile);
+                  if (authProvider.imageList.any((file) => file != null)) {
+                    context.push(CustomRouts.completeProfile);
+                  } else {
+                    utils.showCustomToast(
+                      text: 'Please upload at least one photo',
+                    );
+                  }
                 },
               ),
               SizedBox(height: 84.h),

@@ -33,7 +33,9 @@ class DioFactory {
       receiveTimeout: const Duration(milliseconds: apiTimeOut),
       sendTimeout: const Duration(milliseconds: apiTimeOut),
       connectTimeout: const Duration(milliseconds: apiTimeOut),
-
+      validateStatus: (status) {
+        return status != null && (status >= 200 && status < 300 || status == 400);
+      },
     );
 
     if (!kReleaseMode) {
