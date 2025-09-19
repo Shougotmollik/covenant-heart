@@ -80,6 +80,7 @@ dependencies:
   dio_refresh: ^1.0.4
   shared_preferences: ^2.5.3
   camera:
+  textfield_tags: ^3.0.1
 
 
 dev_dependencies:

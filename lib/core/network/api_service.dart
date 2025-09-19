@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:dio/dio.dart';
+import '../../features/auth/data/model/complete_profile_model.dart';
 import '../constants/credential.dart';
 import 'error_handle.dart';
 import 'network_info.dart';
@@ -69,55 +71,74 @@ class ApiService {
     );
   }
 
+  Future<Response> uploadSingleImage({
+    required String endPoint,
+    required Uint8List imageByte,
+    required String fieldName,
+    bool requiresToken = true,
+  }) async {
+
+    final formData = FormData.fromMap({fieldName: await MultipartFile.fromBytes(imageByte,filename: DateTime.now().toString()),});
+
+    return await _dio.post(
+      '${AppCredentials.domain}$endPoint',
+      data: formData,
+      options: _withOptions(
+        options: Options(contentType: 'multipart/form-data',),
+        requiresToken: requiresToken,
+      ),
+    );
+  }
+
+
+  Future<Response> submitCompleteProfile({
+    required CompleteProfileModel profile,
+    required String endPoint,
+    bool requiresToken = true,
+  }) async {
+    final formData = await profile.toFormData();
+    return await _dio.post(
+      '${AppCredentials.domain}$endPoint',
+      data: formData,
+      options: _withOptions(
+        options: Options(
+          contentType: 'multipart/form-data',
+        ),
+        requiresToken: requiresToken,
+      ),
+    );
+  }
+
+
+}
 
 
 
+extension CompleteProfileFormData on CompleteProfileModel {
+  Future<FormData> toFormData() async {
+    final formMap = <String, dynamic>{
+      'user_id': userId,
+      'profile_data': jsonEncode(profileData?.toJson()),
+      'pre_date_questions_and_answers': questionAndAnswer?.map((qa) => qa.toJson()).toList(),
+    };
+
+    if (verificationPhoto != null) {
+      formMap['verification_photo'] = await MultipartFile.fromFile(
+        verificationPhoto!.path,
+        filename: verificationPhoto!.path.split('/').last,
+      );
+    }
 
 
-  // Future<Response> uploadFiles({
-  //   required String endPoint,
-  //   List<File>? files,
-  //   List<Uint8List>? uint8Lists,
-  //   Map<String, dynamic>? data,
-  //   Options? options,
-  //   bool requiresToken = true,
-  //   ProgressCallback? onSendProgress,
-  // }) async {
-  //   List<MultipartFile> multipartFiles = [];
-  //
-  //   // Handle File list
-  //   if (files != null) {
-  //     for (var file in files) {
-  //       String fileName = file.path.split('/').last;
-  //       multipartFiles.add(
-  //         await MultipartFile.fromFile(file.path, filename: fileName),
-  //       );
-  //     }
-  //   }
-  //
-  //   // Handle Uint8List list
-  //   if (uint8Lists != null) {
-  //     for (int i = 0; i < uint8Lists.length; i++) {
-  //       multipartFiles.add(
-  //         MultipartFile.fromBytes(uint8Lists[i], filename: 'upload_$i.jpg'),
-  //       );
-  //     }
-  //   }
-  //
-  //   FormData formData;
-  //   if (endPoint.contains("upload-profile-photo")) {
-  //     formData = FormData.fromMap({...?data, "photo": multipartFiles});
-  //   } else {
-  //     formData = FormData.fromMap({...?data, "images": multipartFiles});
-  //   }
-  //
-  //   return await _dio.post(
-  //     '${AppConstant.baseUrl}$endPoint',
-  //     data: formData,
-  //     options: _withOptions(options: options, requiresToken: requiresToken),
-  //     onSendProgress: onSendProgress,
-  //   );
-  // }
+    if (profilePhotos != null && profilePhotos!.isNotEmpty) {
+      formMap['profile_photos'] = await Future.wait(
+        profilePhotos!.map((file) async => MultipartFile.fromFile(
+          file.path,
+          filename: file.path.split('/').last,
+        )),
+      );
+    }
 
-
+    return FormData.fromMap(formMap);
+  }
 }

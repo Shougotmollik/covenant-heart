@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -5,8 +7,11 @@ import 'package:christian_dating_app/widgets/input_field_v_two.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
-
-import '../../../core/constants/app_colors.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/constants/app_colors.dart';
+import '../provider/auth_provider.dart';
+import 'enter_code.dart';
 
 class EnterEmail extends StatefulWidget {
   const EnterEmail({super.key});
@@ -16,17 +21,17 @@ class EnterEmail extends StatefulWidget {
 }
 
 class _EnterEmailState extends State<EnterEmail> {
-  final TextEditingController _emailController = TextEditingController();
+
+  final TextEditingController _emailController = TextEditingController(text: "zihad@gmail.com");
 
   @override
   void dispose() {
     _emailController.dispose();
     super.dispose();
   }
-
   String? _emailError;
 
-  bool _isLoading = false;
+
 
   void _confirmEmail() async {
     if (_emailController.text.isEmpty) {
@@ -56,33 +61,31 @@ class _EnterEmailState extends State<EnterEmail> {
 
       return;
     }
+    final authProvider = context.read<AuthProvider>();
+    await authProvider.forgotPassword(_emailController.text).then((_) {
+      if (authProvider.forgotPasswordUserID.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: "Otp sent successfully",toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
+          context.replace(
+            CustomRouts.forgotPasswordEnterCode,
+            extra: {'emailAddress': _emailController.text, 'userID': authProvider.forgotPasswordUserID},
+          );
 
-    setState(() {
-      _isLoading = true;
+
+        }
+      } else if (authProvider.forgotPasswordErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.uploadImageErrorMessage,toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
+          authProvider.resetForgotPasswordState();
+        }
+      }
     });
 
-    // final response = await utils.CustomHttp.patch(
-    //   endpoint: '/auth/forgot-password-request',
-    //   body: {'email': _emailController.text},
-    //   needAuth: false,
-    // );
-
-    // setState(() {
-    //   _isLoading = false;
-    // });
-
-    // if (response.statusCode != 200) return;
-
-    myRoutes.push(
-      '${CustomRouts.forgotPasswordEnterCode}?email=${_emailController.text}',
-    );
-    // Get.toNamed(
-    //   '${CustomRouts.forgotPasswordEnterCode}?email=${_emailController.text}',
-    // );
   }
 
   @override
   Widget build(BuildContext context) {
+    final authProvider = context.watch<AuthProvider>();
     return Scaffold(
       backgroundColor: AppColors.surface,
       resizeToAvoidBottomInset: true,
@@ -100,10 +103,9 @@ class _EnterEmailState extends State<EnterEmail> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   PrimaryAppBar(title: 'Verify Your Email'),
-                  const Spacer(),
                   Text(
                     'We\'ll send a code to your email for verification.',
-                    textAlign: TextAlign.start,
+                    textAlign: TextAlign.center,
                     style: TextStyle(
                       color: AppColors.hintText,
                       fontSize: 16.sp,
@@ -123,7 +125,7 @@ class _EnterEmailState extends State<EnterEmail> {
                   PrimaryButton(
                     text: 'Continue',
                     onTap: _confirmEmail,
-                    loading: _isLoading,
+                    loading: authProvider.forgotPasswordLoading,
                   ),
                   SizedBox(height: 40.h),
                 ],

@@ -1,0 +1,196 @@
+import 'dart:async';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/constants/app_colors.dart';
+import '../../data/model/profile_card_model.dart';
+
+class UserDetailsCard extends StatefulWidget {
+   final ProfileCardModel profileCardModel;
+  const UserDetailsCard({super.key, required this.profileCardModel});
+
+  @override
+  State<UserDetailsCard> createState() => _UserDetailsCardState();
+}
+
+class _UserDetailsCardState extends State<UserDetailsCard> {
+  late PageController _pageController;
+  int _currentIndex = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: _currentIndex);
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _handleTap(TapUpDetails details, BuildContext context) {
+    final box = context.findRenderObject() as RenderBox;
+    final localPos = box.globalToLocal(details.globalPosition);
+    final width = box.size.width;
+
+    setState(() {
+      if (localPos.dx < width / 2) {
+        if (_currentIndex > 0) {
+          _currentIndex--;
+          _pageController.previousPage(
+            duration: Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
+        }
+      } else {
+        if (_currentIndex < widget.profileCardModel.images.length - 1) {
+          _currentIndex++;
+          _pageController.nextPage(
+            duration: Duration(milliseconds: 300),
+            curve: Curves.easeInOut,
+          );
+        }
+      }
+    });
+  }
+
+  List<String> chipList = ["Music", "Cooking", "Reading"];
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapUp: (details) => _handleTap(details, context),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12.r),
+        child: Stack(
+          children: [
+            PageView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              controller: _pageController,
+              itemCount: widget.profileCardModel.images.length,
+              onPageChanged: (index) => setState(() {
+                _currentIndex = index;
+              }),
+              itemBuilder: (_, index) {
+                return CachedNetworkImage(
+                  imageUrl: widget.profileCardModel.images[index].url,
+                  fit: BoxFit.cover,
+                  key: ValueKey(widget.profileCardModel.images[index].url),
+                  width: double.infinity,
+                  height: double.infinity,
+                  placeholder: (context, child) {
+                    return Container(
+                      width: double.infinity,
+                      height: double.infinity,
+                      color: Color.fromRGBO(51, 51, 51, 1),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  },
+                );
+              },
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(
+                    widget.profileCardModel.images.length,
+                        (index) => Expanded(
+                      child: Container(
+                        height: 4,
+                        margin: EdgeInsets.symmetric(horizontal: 2),
+                        decoration: BoxDecoration(
+                          color: index <= _currentIndex
+                              ? AppColors.primary
+                              : Colors.white.withValues(alpha: 0.4),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: Container(
+                height: MediaQuery.sizeOf(context).height * 0.20,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.65),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                ),
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "${widget.profileCardModel.fullName}, ${widget.profileCardModel.age}",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "${widget.profileCardModel.location}",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    Text(
+                      "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 10,
+                      children: [
+                        ...chipList.map(
+                              (text) => Container(
+                            padding: EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.grey),
+                            ),
+                            child: Text(
+                              text,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

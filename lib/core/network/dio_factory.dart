@@ -9,7 +9,7 @@ import 'network_info.dart';
 const String applicationJson = "application/json";
 const String contentType = "content-type";
 const String accept = "accept";
-const int apiTimeOut = 20000;
+const int apiTimeOut = 60000;
 
 class DioFactory {
 

@@ -6,17 +6,20 @@ import 'package:christian_dating_app/widgets/custom_dropdown.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+import '../../data/model/complete_profile_model.dart';
+import '../provider/auth_provider.dart';
 
 class CompletePreferenceScreen extends StatefulWidget {
   const CompletePreferenceScreen({super.key});
 
   @override
-  State<CompletePreferenceScreen> createState() => _CompletePreferenceScreenState();
+  State<CompletePreferenceScreen> createState() =>
+      _CompletePreferenceScreenState();
 }
 
 class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
-
-
   Widget _titleWidget(String text) {
     return Padding(
       padding: EdgeInsets.only(bottom: 4.h),
@@ -31,45 +34,23 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
     );
   }
 
-
   final _formKey = GlobalKey<FormState>();
 
+  String? _selectedSmokingOption;
 
-  String? _selectedSmokingOption ;
+  List<String> _smokingOptions = ['Never', 'Occasionally', 'Regularly'];
 
+  String? _selectedDrinkingOption;
 
-  List<String> _smokingOptions = [
-    'Never',
-    'Occasionally',
-    'Regularly',
-  ];
-
-  String? _selectedDrinkingOption ;
-
-  List<String> _drinkingOptions = [
-
-    'Never',
-    'Occasionally',
-    'Regularly',
-  ];
+  List<String> _drinkingOptions = ['Never', 'Occasionally', 'Regularly'];
 
   String? _selectedPhysicalOption;
 
-  List<String> _physicalOptions = [
-    'Never',
-    'Occasionally',
-    'Regularly',
-  ];
+  List<String> _physicalOptions = ['Gymnasium', 'Swimming', 'Sports'];
 
-  String? _selectedFashionOption ;
+  String? _selectedFashionOption;
 
-  List<String> _fashionOptions = [
-
-    'Casual',
-    'Formal',
-    'Trendy',
-    'Classic',
-  ];
+  List<String> _fashionOptions = ['Casual', 'Formal', 'Trendy', 'Classic'];
 
   String? _selectedFaithLevelOption;
 
@@ -89,7 +70,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
     'Still exploring',
   ];
 
-  String? _selectedFaithChurchOption ;
+  String? _selectedFaithChurchOption;
+
   List<String> _faithChurchOptions = [
     'Christian',
     'Baptist',
@@ -118,7 +100,7 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
           width: double.infinity,
           height: double.infinity,
           color: AppColors.surface,
-          padding: EdgeInsets.symmetric(horizontal: 20.w,vertical: 10.w),
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.w),
           child: SingleChildScrollView(
             child: Form(
               key: _formKey,
@@ -153,7 +135,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                                     _selectedSmokingOption = value!;
                                   });
                                 },
-                                validator: (value) => value == null ? 'Select' : null,
+                                validator: (value) =>
+                                    value == null ? 'Select' : null,
                                 hintText: Text("Select"),
                               ),
                             ],
@@ -177,9 +160,9 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                                     _selectedDrinkingOption = value!;
                                   });
                                 },
-                                validator: (value) => value == null ? 'Select' : null,
+                                validator: (value) =>
+                                    value == null ? 'Select' : null,
                                 hintText: Text("Select"),
-
                               ),
                             ],
                           ),
@@ -212,7 +195,6 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                     },
                     validator: (value) => value == null ? 'Select' : null,
                     hintText: Text("Select"),
-
                   ),
 
                   _titleWidget('Relational Intentions'),
@@ -286,10 +268,34 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                   PrimaryButton(
                     text: 'Save & Continue',
                     onTap: () {
+                      if (_formKey.currentState!.validate()) {
+                        final authProvider = context.read<AuthProvider>();
+                        final existingProfileData = authProvider.profileData;
 
+                        final mergedProfileData = ProfileData(
+                          // Data from previous screen
+                          bio: existingProfileData?.bio,
+                          hobbies: existingProfileData?.hobbies,
+                          gender: existingProfileData?.gender,
+                          age: existingProfileData?.age,
+                          country: existingProfileData?.country,
+                          location: existingProfileData?.location,
+                          height: existingProfileData?.height,
 
-                      if(_formKey.currentState!.validate()){
-                         // myRoutes.go(CustomRouts.home);
+                          // Data from this screen
+                          smokingChoice: _selectedSmokingOption,
+                          drinkingChoice: _selectedDrinkingOption,
+                          faithLevel: _selectedFaithLevelOption,
+                          faithAndChurch: _selectedFaithChurchOption,
+                          relationalIntention: _selectedRelationOption,
+                          fashionStyle: _selectedFashionOption,
+                          physicalActivity: _selectedPhysicalOption,
+                          ageFrom: ageRange.start.toInt(),
+                          ageTo: ageRange.end.toInt(),
+                        );
+
+                        authProvider.setProfileData(mergedProfileData);
+
                         context.push(CustomRouts.question);
                       }
                     },

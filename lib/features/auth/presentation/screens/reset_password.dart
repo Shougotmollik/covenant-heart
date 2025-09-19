@@ -1,16 +1,20 @@
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import '../../../core/constants/app_colors.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/input_field_v_two.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
 
+
+
 class ResetPassword extends StatefulWidget {
-  final String token;
-  const ResetPassword({super.key, required this.token});
+
+  const ResetPassword({super.key});
 
   @override
   State<ResetPassword> createState() => _ResetPasswordState();
@@ -18,8 +22,7 @@ class ResetPassword extends StatefulWidget {
 
 class _ResetPasswordState extends State<ResetPassword> {
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  final TextEditingController _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
@@ -30,7 +33,6 @@ class _ResetPasswordState extends State<ResetPassword> {
 
   String? _passwordError;
   String? _confirmPasswordError;
-  bool _isLoading = false;
 
   void _updatePassword() async {
     if (_newPasswordController.text.isEmpty) {
@@ -61,45 +63,42 @@ class _ResetPasswordState extends State<ResetPassword> {
       return;
     }
 
-    setState(() {
-      _isLoading = true;
+    if (_confirmPasswordController.text!=_newPasswordController.text) {
+      setState(() {
+        _confirmPasswordError = 'Password doesn\'t match.';
+      });
+
+      Future.delayed(const Duration(seconds: 2), () {
+        setState(() {
+          _confirmPasswordError = null;
+        });
+      });
+
+      return;
+    }
+    final authProvider = context.read<AuthProvider>();
+    await  authProvider
+        .resetPassword( _newPasswordController.text)
+        .then((_) {
+      if (authProvider.resetPasswordSuccessMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.resetPasswordSuccessMessage, toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
+          authProvider.resetResetPasswordSuccessState();
+         context.go(CustomRouts.signIn);
+        }
+      } else if (authProvider.resetPasswordErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.resetPasswordErrorMessage);
+          authProvider.resetResetPasswordState();
+        }
+      }
     });
 
-    // final response = await utils.CustomHttp.patch(
-    //   endpoint: '/auth/reset-password',
-    //   body: {
-    //     "new_password": _newPasswordController.text,
-    //     "confirm_password": _confirmPasswordController.text,
-    //   },
-    //   headers: {"Authorization": 'Bearer ${widget.token}'},
-    //   needAuth: false,
-    // );
-
-    // setState(() {
-    //   _isLoading = false;
-    // });
-
-    // if (response.statusCode != 200) return;
-
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return CustomDialogue(
-          title: 'Congratulations!',
-          subTitle:
-              'Your account is ready to use. You will be redirected to the Home page in a few seconds..',
-        );
-      },
-    );
-
-    Future.delayed(const Duration(seconds: 2), () {
-      myRoutes.push(CustomRouts.signIn);
-      // Get.offAllNamed(CustomRouts.signIn);
-    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final authProvider=context.watch<AuthProvider>();
     return Scaffold(
       backgroundColor: AppColors.surface,
       resizeToAvoidBottomInset: true, // Optional: Usually true by default
@@ -142,57 +141,9 @@ class _ResetPasswordState extends State<ResetPassword> {
             PrimaryButton(
               text: 'Save New Password',
               onTap: _updatePassword,
-              loading: _isLoading,
+              loading: authProvider.resetPasswordLoading,
             ),
             SizedBox(height: 40.h),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class CustomDialogue extends StatelessWidget {
-  final String title;
-  final String subTitle;
-
-  const CustomDialogue({
-    super.key,
-    required this.title,
-    required this.subTitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 32.h),
-      backgroundColor: AppColors.white,
-      icon: SvgPicture.asset('assets/icons/success.svg', width: .45.sw),
-      content: SizedBox(
-        width: 1.sw - 40.w,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(height: 12.h),
-            Text(
-              title,
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 24.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(height: 12.h),
-            Text(
-              subTitle,
-              style: TextStyle(
-                color: AppColors.hintText,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w400,
-              ),
-              textAlign: TextAlign.center,
-            ),
           ],
         ),
       ),

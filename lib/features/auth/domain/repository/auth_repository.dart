@@ -1,8 +1,23 @@
+import 'dart:typed_data';
+
+import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
+import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import '../../../../core/network/failure.dart';
+import '../../data/model/complete_profile_model.dart';
 import '../../data/model/sign_up_request_dto.dart';
 import 'package:dartz/dartz.dart';
 
 abstract class AuthRepository{
   Future<Either<Failure, String>>  signUp(SignUpDto signUpDto);
+  Future<Either<Failure, String>>  completeProfile(CompleteProfileModel completeProfileModel);
+  Future<Either<Failure, LoginResponse>>  signIn(String email,String password);
+  Future<Either<Failure, UserModel>>  retrieveProfile();
+  Future<Either<Failure, String>>  uploadProfilePicture(Uint8List image);
+  Future<Either<Failure, String>>  forgotPassword(String email);
+  Future<Either<Failure, String>>  verifyOtp(String userId, String otpCode);
+  Future<Either<Failure, String>>  resendOTP(String userId);
+  Future<Either<Failure, String>>  resetPassword(String userID,String secretKey, String newPassword);
+
+
 
 }

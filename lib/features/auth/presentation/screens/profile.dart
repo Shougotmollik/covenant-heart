@@ -1,4 +1,10 @@
-import '../../../core/constants/app_colors.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/widgets/switch.dart';
 import 'package:christian_dating_app/widgets/image_uploader_v_one.dart';
@@ -15,9 +21,8 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  List<String> _interest = ['Music', 'Cooking', 'Reading'];
 
-  Widget _mainProfileContainer() {
+  Widget _mainProfileContainer(UserModel userModel) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 18.w),
@@ -34,13 +39,39 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Column(
         children: [
-          ImageUploaderVOne(
-            defaultImage: 'assets/icons/user.svg',
-            height: 124.w,
+          Stack(
+            alignment: Alignment.bottomRight,
+            children: [
+              Container(
+                width: 124.r,
+                height: 124.r,
+                padding: EdgeInsets.all(2.r),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                ),
+                child: CircleAvatar(
+                  radius: 68.r,
+                  backgroundColor: Colors.grey.shade200,
+                  backgroundImage:  CachedNetworkImageProvider(userModel.photo),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  context.push(CustomRouts.uploadProfilePicture,extra:userModel.photo );
+                },
+                child: CircleAvatar(
+                  radius: 18.r,
+                  backgroundColor: AppColors.primary,
+                  child: Icon(Icons.edit, color: Colors.white, size: 18.sp),
+                ),
+              ),
+            ],
           ),
+
+
           SizedBox(height: 18.h),
           Text(
-            'Amanda Steelton, 25',
+            "${userModel.fullName}, ${userModel.profile.age}",
             style: TextStyle(
               color: AppColors.text,
               fontSize: 18.sp,
@@ -48,12 +79,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           Text(
-            'Brooklyn, New York',
+            userModel.profile.location,
             style: TextStyle(color: AppColors.hintText, fontSize: 14.sp),
           ),
           SizedBox(height: 18.h),
           Text(
-            'Christian',
+            userModel.profile.faithAndChurch,
             style: TextStyle(
               color: AppColors.primary,
               fontSize: 18.sp,
@@ -64,13 +95,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Wrap(
             runSpacing: 12.w,
             spacing: 12.w,
-            children: _interest.map((item) {
+            children: userModel.profile.hobbies.split(",").toList().map((item) {
               return Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.r),
                   color: AppColors.border.withValues(alpha: 0.3),
                 ),
-                padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 16.w),
+                padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 8.w),
                 child: Text(
                   item,
                   style: TextStyle(
@@ -252,6 +283,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    final authProvider=context.watch<AuthProvider>();
     return Container(
       width: double.infinity,
       height: double.infinity,
@@ -259,8 +292,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SafeArea(bottom: false, child: SizedBox(height: 36.h)),
-            _mainProfileContainer(),
+            //SafeArea(bottom: false, child: SizedBox(height: 36.h)),
+            _mainProfileContainer(authProvider.userModel! ),
             SizedBox(height: 24.h),
             _dateReadyMode(),
             SizedBox(height: 24.h),

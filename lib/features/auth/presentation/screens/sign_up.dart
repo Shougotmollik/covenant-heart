@@ -21,10 +21,10 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignUpScreen> {
-  final TextEditingController _nameController = TextEditingController(text: "Test User Two");
-  final TextEditingController _emailController = TextEditingController(text: "testuser2@gmail.com");
-  final TextEditingController _passwordController = TextEditingController(text: "password");
-  final TextEditingController _confirmPasswordController = TextEditingController(text: "password");
+  final TextEditingController _nameController = TextEditingController(text: "Zihad");
+  final TextEditingController _emailController = TextEditingController(text: "zihad@gmail.com");
+  final TextEditingController _passwordController = TextEditingController(text: "344133");
+  final TextEditingController _confirmPasswordController = TextEditingController(text: "344133");
   final _formKey = GlobalKey<FormState>();
 
 

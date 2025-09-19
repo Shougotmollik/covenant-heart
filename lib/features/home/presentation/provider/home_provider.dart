@@ -1,0 +1,126 @@
+import 'package:christian_dating_app/features/home/domain/home_repository.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_card_swiper/flutter_card_swiper.dart';
+
+import '../../data/model/profile_card_model.dart';
+
+class HomeProvider extends ChangeNotifier{
+  final HomeRepository homeRepository;
+  HomeProvider(this.homeRepository);
+
+
+
+  final CardSwiperController controller = CardSwiperController();
+
+  bool _profileCardLoading = false;
+
+  bool get profileCardLoading => _profileCardLoading;
+
+  String _profileCardErrorMessage = "";
+
+  String get profileCardErrorMessage => _profileCardErrorMessage;
+
+  List<ProfileCardModel> _profileCardModel = [];
+
+  List<ProfileCardModel> get profileCardModel => _profileCardModel;
+
+  Future<void> getProfileCard() async {
+    _profileCardLoading = true;
+    notifyListeners();
+    final result = await homeRepository.getFeedProfile();
+    result.fold(
+          (failure) {
+        _profileCardErrorMessage = failure.message;
+        _profileCardLoading = false;
+
+        notifyListeners();
+      },
+          (profileCardModel) {
+        _profileCardModel = profileCardModel;
+        _profileCardLoading = false;
+        notifyListeners();
+      },
+    );
+  }
+
+  void clearUsers() {
+    _profileCardModel.clear();
+    notifyListeners();
+  }
+
+  void resetProfileCardState() {
+    _profileCardErrorMessage = '';
+    notifyListeners();
+  }
+
+final List<SwipeAction> _queue = [];
+bool _isProcessing = false;
+
+void enqueueAction(int receiverID, SwipeActionType type) {
+  _queue.add(SwipeAction(receiverID: receiverID, type: type));
+  _processQueue();
+}
+
+Future<void> _processQueue() async {
+  if (_isProcessing || _queue.isEmpty) return;
+
+  _isProcessing = true;
+
+  while (_queue.isNotEmpty) {
+    final action = _queue.removeAt(0);
+
+
+    if (action.type == SwipeActionType.like) {
+      await _likeUser(action.receiverID);
+    } else {
+      await _dislikeUser(action.receiverID);
+    }
+
+  }
+
+  _isProcessing = false;
+}
+
+
+
+String? _lastLikeDislikeError;
+String? get lastLikeDislikeError => _lastLikeDislikeError;
+
+Future<void> _likeUser(int receiverID) async {
+  final result = await homeRepository.likeMatch(receiverID);
+
+  result.fold((failure) {
+
+    _lastLikeDislikeError = failure.message;
+    notifyListeners();
+
+
+  }, (success) {});
+}
+
+Future<void> _dislikeUser(int receiverID) async {
+  final result = await homeRepository.disLikeMatch(receiverID);
+  result.fold((failure) {
+    _lastLikeDislikeError = failure.message;
+    notifyListeners();
+  }, (success) {});
+}
+
+void clearLastLikeDislikeError(){
+  if (_lastLikeDislikeError != null) {
+    _lastLikeDislikeError = null;
+    notifyListeners();
+  }
+
+}
+
+}
+
+enum SwipeActionType { like, dislike }
+
+class SwipeAction {
+  final int receiverID;
+  final SwipeActionType type;
+
+  SwipeAction({required this.receiverID, required this.type});
+}

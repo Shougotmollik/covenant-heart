@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -6,12 +7,15 @@ import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
-import '../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class EnterCode extends StatefulWidget {
   final String emailAddress;
-  const EnterCode({super.key, required this.emailAddress});
+  final String userID;
+  const EnterCode({super.key, required this.emailAddress, required this.userID});
 
   @override
   State<EnterCode> createState() => _EnterCodeState();
@@ -22,7 +26,7 @@ class _EnterCodeState extends State<EnterCode> {
   bool canSendCodeAgain = false;
   int _secondCounter = 59;
   int _minuteCounter = 1;
-  bool _verifying = false;
+
   Timer? _timer;
 
   @override
@@ -56,46 +60,50 @@ class _EnterCodeState extends State<EnterCode> {
   }
 
   void verify() async {
-    if (otp == null || otp!.length != 4) {
-      utils.showCustomToast(text: 'Please enter the verification code');
+    if (otp == null || otp!.length != 6) {
+      utils.showCustomToast(text: 'Please enter valid verification code');
       return;
     }
+    final authProvider = context.read<AuthProvider>();
 
-    setState(() {
-      _verifying = true;
+    await authProvider.verifyOtpForgotPassword(widget.userID, otp!).then((
+        _) {
+      if (authProvider.verifyOtpSecretKey.isNotEmpty) {
+        if (mounted) {
+          context.replace(CustomRouts.forgotPasswordRestore);
+        }
+      } else if (authProvider.verifyOtpErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.verifyOtpErrorMessage);
+          authProvider.resetVerifyOTPState();
+        }
+      }
     });
 
-    // final response = await utils.CustomHttp.patch(
-    //   endpoint: '/auth/verify-user',
-    //   needAuth: false,
-    //   body: {"email": widget.emailAddress, "otp": otp},
-    // );
 
-    // if (response.statusCode == 200) {
-    //   final Map<String, dynamic> data = response.data;
-    //   final String token = data['accessToken'];
-
-    //   // myRoutes.push('${CustomRouts.forgotPasswordRestore}?token=$token');
-    //   Get.toNamed('${CustomRouts.forgotPasswordRestore}?token=$token');
-    // }
-
-    myRoutes.push('${CustomRouts.forgotPasswordRestore}?token=abc');
-
-    setState(() {
-      _verifying = false;
-    });
   }
 
   void resendCode() async {
-    await utils.CustomHttp.patch(
-      needAuth: false,
-      endpoint: '/auth/resend-code',
-      body: {"email": widget.emailAddress},
-    );
+    final authProvider = context.read<AuthProvider>();
+
+    await authProvider.resendOTP(widget.userID).then((_) {
+      if (authProvider.resendOtpSuccessMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: "Otp resend Successfully",toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
+          authProvider.resetResendOTPState();
+        }
+      } else if (authProvider.resendOtpErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.resendOtpErrorMessage);
+          authProvider.resetResendOTPState();
+        }
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final authProvider=context.watch<AuthProvider>();
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: Container(
@@ -143,15 +151,16 @@ class _EnterCodeState extends State<EnterCode> {
               ),
               SizedBox(height: 24.h),
               OtpTextField(
-                numberOfFields: 4,
+                numberOfFields: 6,
                 cursorColor: AppColors.text,
                 fillColor: AppColors.surface,
                 filled: true,
                 focusedBorderColor: AppColors.border,
                 enabledBorderColor: AppColors.border,
                 showFieldAsBox: true,
+                contentPadding: EdgeInsets.zero,
                 borderRadius: BorderRadius.circular(8.r),
-                fieldWidth: 70,
+                fieldWidth: 40,
                 borderWidth: 1.5,
                 fieldHeight: 60,
                 textStyle: TextStyle(
@@ -190,11 +199,11 @@ class _EnterCodeState extends State<EnterCode> {
                   ),
                 ],
               ),
-              SizedBox(height: 138.h),
+              SizedBox(height: 20.h),
               PrimaryButton(
                 text: 'Confirm Code',
                 onTap: verify,
-                loading: _verifying,
+                loading: authProvider.forgotPasswordLoading,
               ),
               SizedBox(height: 80.h),
             ],

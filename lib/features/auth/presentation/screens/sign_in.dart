@@ -1,27 +1,32 @@
+import 'dart:developer';
+
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../core/constants/app_colors.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/input_field_v_two.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/utils.dart' as utils;
-import 'package:shared_preferences/shared_preferences.dart';
 
-class SignInScreen extends ConsumerStatefulWidget {
+class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
 
   @override
-  ConsumerState<SignInScreen> createState() => _SignInScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _SignInScreenState extends ConsumerState<SignInScreen> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+class _SignInScreenState extends State<SignInScreen> {
+  final TextEditingController _emailController = TextEditingController(text: "zihad@gmail.com");
+  final TextEditingController _passwordController = TextEditingController(text: "344133");
 
   String? _emailError;
   String? _passwordError;
-  bool _isLoading = false;
+
 
   @override
   void dispose() {
@@ -30,7 +35,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     super.dispose();
   }
 
-  void _signIn() async {
+  void _signIn(BuildContext context) async {
     if (_emailController.text.isEmpty) {
       setState(() {
         _emailError = '* Please enter your email address';
@@ -59,55 +64,41 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       return;
     }
 
-    setState(() {
-      _isLoading = true;
-    });
 
-    // final response = await utils.CustomHttp.post(
-    //   endpoint: '/auth/login',
-    //   needAuth: false,
-    //   body: {
-    //     "email": _emailController.text,
-    //     "password": _passwordController.text,
-    //   },
-    // );
+    final authProvider=context.read<AuthProvider>();
+    authProvider.signIn(_emailController.text.trim(), _passwordController.text).then((value) {
+      if (authProvider.signInResponse != null) {
+        if (mounted) {
+          if(authProvider.signInResponse!.profileIsComplete==false){
+            Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => CompleteProfileScreen(),));
+          }else{
+            authProvider.retrieveUserProfile().then((value) {
+              context.go(CustomRouts.home);
+              log("Name ${authProvider.userModel!.fullName}");
+            },);
 
-    // if (response.statusCode == 200) {
-    //   SharedPreferences localStorage = await SharedPreferences.getInstance();
-    //   final Map<String, dynamic> data = response.data;
+          }
+        }
+      } else if (authProvider.signInErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(text: authProvider.signInErrorMessage,toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
+          authProvider.resetSignInState();
+        }
+      }
 
-    //   localStorage.setString('access_token', data['accessToken']);
-    //   localStorage.setString('refresh_token', data['refreshToken']);
-    //   localStorage.setInt(
-    //     'access_token_valid_till',
-    //     data['decodedData']['exp'],
-    //   );
-    //   final role = data['decodedData']['userRole'];
-    //   localStorage.setString('role', role);
-    //   localStorage.setString('user_id', data['decodedData']['userId']);
-    //   localStorage.setBool('initial_profile_update', true);
+    },);
 
-    //   if (role == "USER") {
-    //     Get.offAllNamed(CustomRouts.userHome);
-    //   } else {
-    //     // myRoutes.push(CustomRouts.mechanicHome);
-    //     Get.offAllNamed(CustomRouts.mechanicHome);
-    //   }
-    // }
 
-    setState(() {
-      _isLoading = false;
-    });
 
-    myRoutes.push(CustomRouts.home);
   }
 
   @override
   Widget build(BuildContext context) {
+    final authProvider=context.watch<AuthProvider>();
+
     return Scaffold(
       backgroundColor: AppColors.surface,
-      resizeToAvoidBottomInset:
-          true, // This helps auto adjust the screen with keyboard
+      resizeToAvoidBottomInset: true,
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -147,7 +138,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      myRoutes.push(CustomRouts.forgotPasswordEnterEmail);
+                      context.push(CustomRouts.forgotPasswordEnterEmail);
                     },
                     child: Text(
                       'Forgot Password?',
@@ -163,8 +154,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               SizedBox(height: 40.h),
               PrimaryButton(
                 text: 'Sign In',
-                onTap: _signIn,
-                loading: _isLoading,
+                onTap: () {
+                  _signIn(context);
+
+                },
+                loading: authProvider.signInLoading || authProvider.retrieveUserModelLoading,
               ),
               SizedBox(height: 24.h),
               Row(
@@ -181,7 +175,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   SizedBox(width: 8.w),
                   GestureDetector(
                     onTap: () {
-                      myRoutes.push(CustomRouts.signUp);
+                      context.go(CustomRouts.signUp);
                     },
                     child: Text(
                       'Sign Up',

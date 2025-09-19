@@ -97,14 +97,14 @@ class _SplashScreenState extends State<SplashScreen> {
                     textAlign: TextAlign.center,
                   ),
                   Spacer(),
-                  SafeArea(
-                    child: PrimaryButton(
-                      text: 'Begin your journey',
-                      onTap: () {
-                        myRoutes.go(CustomRouts.welcomeScreen);
-                      },
-                    ),
-                  ),
+                  // SafeArea(
+                  //   child: PrimaryButton(
+                  //     text: 'Begin your journey',
+                  //     onTap: () {
+                  //       myRoutes.go(CustomRouts.welcomeScreen);
+                  //     },
+                  //   ),
+                  // ),
                 ],
               ),
             ),

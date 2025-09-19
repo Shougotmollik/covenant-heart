@@ -1,14 +1,10 @@
-import 'dart:io';
+
+import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
 import 'package:christian_dating_app/service_locator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:christian_dating_app/routes.dart' as routes;
-import 'package:media_store_plus/media_store_plus.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import 'features/auth/presentation/provider/auth_provider.dart';
 
 
@@ -21,12 +17,14 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initServiceLocator();
 
-
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider<AuthProvider>(
           create: (_) => instance<AuthProvider>(),
+        ),
+        ChangeNotifierProvider<HomeProvider>(
+          create: (_) => instance<HomeProvider>(),
         ),
       ],
       child: MyApp(),

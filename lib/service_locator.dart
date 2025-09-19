@@ -12,6 +12,12 @@ import 'core/network/network_info.dart';
 import 'features/auth/data/repository/auth_repository_impl.dart';
 import 'features/auth/domain/repository/auth_repository.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
+import 'features/home/data/repository/home_repo_impl.dart';
+import 'features/home/domain/home_repository.dart';
+import 'features/home/presentation/provider/home_provider.dart';
+import 'features/match/data/repository/match_repo_impl.dart';
+import 'features/match/domain/match_repository.dart';
+import 'features/match/presentation/provider/match_provider.dart';
 
 final instance = GetIt.instance;
 
@@ -47,12 +53,12 @@ Future<void> initServiceLocator() async {
 
 
 
-  // instance.registerFactory<HomeRepository>(() => HomeRepositoryImpl(instance()));
-  // instance.registerFactory<HomeRepositoryImpl>(() => HomeRepositoryImpl(instance()));
-  //
-  //
-  // instance.registerFactory<MatchRepository>(() => MatchRepositoryImpl(instance()));
-  // instance.registerFactory<MatchRepositoryImpl>(() => MatchRepositoryImpl(instance()));
+  instance.registerFactory<HomeRepository>(() => HomeRepositoryImpl(instance()));
+  instance.registerFactory<HomeRepositoryImpl>(() => HomeRepositoryImpl(instance()));
+
+
+  instance.registerFactory<MatchRepository>(() => MatchRepositoryImpl(instance()));
+  instance.registerFactory<MatchRepositoryImpl>(() => MatchRepositoryImpl(instance()));
   //
   //
   // instance.registerFactory<ChatRepository>(() => ChatRepositoryImpl(instance()));
@@ -64,10 +70,8 @@ Future<void> initServiceLocator() async {
   //
   // Register Providers
   instance.registerLazySingleton<AuthProvider>(() => AuthProvider(authRepository: instance()));
-
-
-  // instance.registerLazySingleton<HomeProvider>(() => HomeProvider( homeRepository:  instance(), appPreferences: instance(), globalSocketService: instance()));
-  // instance.registerLazySingleton<MatchProvider>(() => MatchProvider( matchRepository:  instance()));
+  instance.registerLazySingleton<HomeProvider>(() => HomeProvider(instance()));
+  instance.registerLazySingleton<MatchProvider>(() => MatchProvider(instance()));
   // instance.registerLazySingleton<ChatProvider>(() => ChatProvider( chatRepository:  instance(), webSocketService: instance(), appPreferences: instance()));
 }
 

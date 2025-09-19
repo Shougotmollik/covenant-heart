@@ -1,7 +1,10 @@
+import 'dart:developer';
 import 'dart:io';
-
-import 'package:camera/camera.dart';
+import 'dart:typed_data';
+import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
+import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:flutter/cupertino.dart';
+import '../../data/model/complete_profile_model.dart';
 import '../../data/model/sign_up_request_dto.dart';
 import '../../domain/repository/auth_repository.dart';
 
@@ -42,19 +45,13 @@ class AuthProvider extends ChangeNotifier {
     );
   }
 
-
   void resetSignUpState() {
     _signUpErrorMessage = '';
     notifyListeners();
   }
 
-
-
-
-
-
-
   File? _capturedImage;
+
   File? get capturedImage => _capturedImage;
 
   void setCapturedImage(File image) {
@@ -62,43 +59,363 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   void clearCapturedImage() {
     _capturedImage = null;
     notifyListeners();
   }
 
-
-
-
   List<File?> _imageList = [null, null, null, null, null, null];
+
   List<File?> get imageList => _imageList;
 
-
-  
   void setImageAt(int index, File image) {
     _imageList[index] = image;
     notifyListeners();
   }
-
-
 
   void clearImageAt(int index) {
     _imageList[index] = null;
     notifyListeners();
   }
 
-
-
   void clearAllImages() {
     _imageList = [null, null, null, null, null, null];
+    notifyListeners();
+  }
+
+  ProfileData? _profileData;
+
+  ProfileData? get profileData => _profileData;
+
+  void setProfileData(ProfileData data) {
+    _profileData = data;
+    notifyListeners();
+  }
+
+  List<QuestionAndAnswer>? _questionAndAnswer;
+
+  List<QuestionAndAnswer>? get questionAndAnswer => _questionAndAnswer;
+
+  void setQuestionAndAnswer(List<QuestionAndAnswer> questionAndAnswers) {
+    _questionAndAnswer = questionAndAnswers;
+
+    log(_questionAndAnswer.toString());
+
+    notifyListeners();
+  }
+
+  bool _completeProfileLoading = false;
+
+  bool get completeProfileLoading => _completeProfileLoading;
+
+  String _completeProfileError = "";
+
+  String get completeProfileError => _completeProfileError;
+
+  String _completeProfileSuccess = "";
+
+  String get completeProfileSuccess => _completeProfileSuccess;
+
+  Future<void> completeProfileMethod() async {
+    _completeProfileLoading = true;
+    notifyListeners();
+    final completeModel = CompleteProfileModel(
+      userId: _signUpUserId,
+      profileData: _profileData,
+      questionAndAnswer: _questionAndAnswer,
+      profilePhotos: _imageList.whereType<File>().toList(),
+      verificationPhoto: _capturedImage,
+    );
+
+    final result = await authRepository.completeProfile(completeModel);
+    result.fold(
+      (failure) {
+        log(failure.message);
+        _completeProfileLoading = false;
+        _completeProfileError = failure.message;
+        notifyListeners();
+      },
+      (success) {
+        _completeProfileLoading = false;
+        _completeProfileSuccess = success;
+        _profileData = null;
+        _capturedImage = null;
+        _imageList = [null, null, null, null, null, null];
+        notifyListeners();
+      },
+    );
+  }
+
+  void clearCompleteProfileState() {
+    _completeProfileError = "";
+    _completeProfileSuccess = "";
+    notifyListeners();
+  }
+
+  bool _signInLoading = false;
+
+  bool get signInLoading => _signInLoading;
+
+  String _signInErrorMessage = "";
+
+  String get signInErrorMessage => _signInErrorMessage;
+
+  LoginResponse? _signInResponse;
+
+  LoginResponse? get signInResponse => _signInResponse;
+
+  Future<void> signIn(String email, String password) async {
+    _signInLoading = true;
+    notifyListeners();
+    final result = await authRepository.signIn(email, password);
+    result.fold(
+      (failure) {
+        _signInLoading = false;
+        _signInErrorMessage = failure.message;
+        notifyListeners();
+      },
+      (loginResponse) {
+        _signInLoading = false;
+        _signInResponse = loginResponse;
+        _signUpUserId = _signInResponse!.userId.toString();
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetSignInState() {
+    _signInErrorMessage = '';
+    notifyListeners();
+  }
+
+  bool _retrieveUserModelLoading = false;
+
+  bool get retrieveUserModelLoading => _retrieveUserModelLoading;
+
+  String _retrieveUserModelError = '';
+
+  String get retrieveUserModelError => _retrieveUserModelError;
+
+  UserModel? _userModel;
+
+  UserModel? get userModel => _userModel;
+
+  Future<void> retrieveUserProfile() async {
+    _retrieveUserModelLoading = true;
+    notifyListeners();
+    final result = await authRepository.retrieveProfile();
+    result.fold(
+      (failure) {
+        _retrieveUserModelError = failure.message;
+        _retrieveUserModelLoading = false;
+
+        notifyListeners();
+      },
+      (profile) {
+        _userModel = profile;
+        _retrieveUserModelLoading = false;
+        notifyListeners();
+      },
+    );
+  }
+
+  bool _uploadImageLoading = false;
+
+  bool get uploadImageLoading => _uploadImageLoading;
+
+  String _uploadImageErrorMessage = "";
+
+  String get uploadImageErrorMessage => _uploadImageErrorMessage;
+
+  String _uploadImageSuccess = "";
+
+  String get uploadImageSuccess => _uploadImageSuccess;
+
+  Future<void> uploadImage(Uint8List images) async {
+    _uploadImageLoading = true;
+    notifyListeners();
+    final result = await authRepository.uploadProfilePicture(images);
+
+    result.fold(
+      (failure) {
+        _uploadImageLoading = false;
+        _uploadImageErrorMessage = failure.message;
+        notifyListeners();
+      },
+      (message) {
+        _uploadImageLoading = false;
+        _uploadImageSuccess = message;
+        _userModel!.photo=message;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetUploadImageState() {
+    _uploadImageErrorMessage = '';
+    _uploadImageSuccess = '';
+    notifyListeners();
+  }
+
+  bool _forgotPasswordLoading = false;
+  bool get forgotPasswordLoading => _forgotPasswordLoading;
+
+  String _forgotPasswordErrorMessage = "";
+  String get forgotPasswordErrorMessage => _forgotPasswordErrorMessage;
+
+  String _forgotPasswordUserID = "";
+  String get forgotPasswordUserID => _forgotPasswordUserID;
+
+  Future<void> forgotPassword(String email) async {
+    _forgotPasswordLoading = true;
+    notifyListeners();
+    final result = await authRepository.forgotPassword(email);
+    result.fold(
+          (failure) {
+        _forgotPasswordLoading = false;
+        _forgotPasswordErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (message) {
+        _forgotPasswordLoading = false;
+        _forgotPasswordUserID = message;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetForgotPasswordState() {
+    _forgotPasswordErrorMessage = '';
+    _forgotPasswordUserID = '';
+    notifyListeners();
+  }
+
+
+  bool _verifyOTPLoading = false;
+  bool get verifyOTPLoading => _verifyOTPLoading;
+
+
+  String _verifyOtpErrorMessage = "";
+  String get verifyOtpErrorMessage => _verifyOtpErrorMessage;
+
+
+  String _verifyOtpSecretKey = "";
+  String get verifyOtpSecretKey => _verifyOtpSecretKey;
+
+
+  Future<void> verifyOtpForgotPassword(String userId, String otpCode) async {
+
+    _verifyOTPLoading = true;
+    notifyListeners();
+
+    final result = await authRepository.verifyOtp(userId, otpCode,);
+
+    result.fold(
+          (failure) {
+        _verifyOTPLoading = false;
+        _verifyOtpErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (secretKey) {
+        _verifyOTPLoading = false;
+        _verifyOtpSecretKey = secretKey;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetVerifyOTPState() {
+    _verifyOtpErrorMessage = '';
+    _verifyOtpSecretKey = '';
+    notifyListeners();
+  }
+
+
+  bool _resendOTPLoading = false;
+  bool get resendOTPLoading => _resendOTPLoading;
+
+  String _resendOtpErrorMessage = "";
+  String get resendOtpErrorMessage => _resendOtpErrorMessage;
+
+  String _resendOtpSuccessMessage = "";
+  String get resendOtpSuccessMessage => _resendOtpSuccessMessage;
+
+  Future<void> resendOTP(String userId) async {
+    _resendOTPLoading = true;
+    notifyListeners();
+
+    final result = await authRepository.resendOTP(userId);
+
+    result.fold(
+          (failure) {
+        _resendOTPLoading = false;
+        _resendOtpErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (message) {
+        _resendOTPLoading = false;
+        _resendOtpSuccessMessage = message;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetResendOTPState() {
+    _resendOtpErrorMessage = '';
+    _resendOtpSuccessMessage = '';
     notifyListeners();
   }
 
 
 
 
+  bool _resetPasswordLoading = false;
 
+  bool get resetPasswordLoading => _resetPasswordLoading;
+  String _resetPasswordErrorMessage = "";
+
+  String get resetPasswordErrorMessage => _resetPasswordErrorMessage;
+  String _resetPasswordSuccessMessage = "";
+
+  String get resetPasswordSuccessMessage => _resetPasswordSuccessMessage;
+
+  Future<void> resetPassword(
+      String newPassword,
+
+      ) async {
+    _resetPasswordLoading = true;
+    notifyListeners();
+    final result = await authRepository.resetPassword(
+      _forgotPasswordUserID,
+      _verifyOtpSecretKey,
+      newPassword,
+    );
+    result.fold(
+          (failure) {
+        _resetPasswordLoading = false;
+        _resetPasswordErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (message) {
+        _resetPasswordLoading = false;
+        _resetPasswordSuccessMessage = message;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetResetPasswordState() {
+    _resetPasswordErrorMessage = '';
+    _resetPasswordSuccessMessage = '';
+    notifyListeners();
+  }
+  void resetResetPasswordSuccessState() {
+    _resetPasswordErrorMessage = '';
+    _resetPasswordSuccessMessage = '';
+    _verifyOtpSecretKey="";
+    _forgotPasswordUserID="";
+    notifyListeners();
+  }
 
 
 

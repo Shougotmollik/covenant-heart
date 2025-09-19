@@ -1,11 +1,13 @@
 import 'package:christian_dating_app/features/auth/presentation/screens/question_screen.dart';
+import 'package:christian_dating_app/features/home/data/model/profile_card_model.dart';
+import 'package:christian_dating_app/features/home/presentation/screen/profile_details.dart';
 import 'package:christian_dating_app/view/auth/auth_chose.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
-import 'package:christian_dating_app/view/auth/forgot_password/enter_code.dart';
-import 'package:christian_dating_app/view/auth/forgot_password/enter_email.dart';
-import 'package:christian_dating_app/view/auth/forgot_password/reset_password.dart';
-import 'package:christian_dating_app/view/auth/sign_in.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/enter_code.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/enter_email.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/reset_password.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/sign_in.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/sign_up.dart';
 import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/uoload_photos.dart';
@@ -26,6 +28,8 @@ import 'package:christian_dating_app/view/splash_screen.dart';
 import 'package:christian_dating_app/view/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'features/auth/presentation/screens/upload_profile_photo_screen.dart';
 
 Future<bool> isSingedIn() async {
   SharedPreferences localStorage = await SharedPreferences.getInstance();
@@ -55,6 +59,7 @@ class CustomRouts {
   static const completeProfile = '/auth/complete-profile';
   static const completePreference = '/auth/complete-preference';
   static const home = '/home';
+  static const profileDetails = '/profileDetails';
   static const createPrayers = '/create-prayers';
   static const prayerList = '/prayer-list';
   static const editProfile = '/edit-profile';
@@ -66,10 +71,13 @@ class CustomRouts {
   static const communityGuideline = '/community-guideline';
   static const privacyPolicy = '/privacy-policy';
   static const termsServices = '/terms-services';
+  static const uploadProfilePicture = '/upload-profile-picture';
 }
 
 final myRoutes = GoRouter(
-  initialLocation:  CustomRouts.completeProfile,
+  initialLocation:  CustomRouts.signIn,
+
+
   routes: [
 
     GoRoute(
@@ -78,12 +86,23 @@ final myRoutes = GoRouter(
         return const SplashScreen();
       },
     ),
+
+    GoRoute(
+      path: CustomRouts.uploadProfilePicture,
+      builder: (context, state) {
+        final existingImage = state.extra as String;
+        return UploadProfilePictureScreen( existingImage: existingImage,);
+      },
+    ),
+
+
     GoRoute(
       path: CustomRouts.welcomeScreen,
       builder: (context, state) {
         return const WelcomeScreen();
       },
     ),
+
     GoRoute(
       path: CustomRouts.authChose,
       builder: (context, state) {
@@ -96,6 +115,8 @@ final myRoutes = GoRouter(
       path: CustomRouts.signUp,
       builder: (context, state) => const SignUpScreen(),
     ),
+
+
     GoRoute(
       path: CustomRouts.signUpVerification,
       builder: (context, state) {
@@ -104,6 +125,8 @@ final myRoutes = GoRouter(
         return SignUpVerification(emailAddress: email!);
       },
     ),
+
+
     GoRoute(
       path: CustomRouts.signIn,
       builder: (context, state) => const SignInScreen(),
@@ -115,15 +138,15 @@ final myRoutes = GoRouter(
     GoRoute(
       path: CustomRouts.forgotPasswordEnterCode,
       builder: (context, state) {
-        final email = state.uri.queryParameters['email'];
-        return EnterCode(emailAddress: email!);
+        final data = state.extra as Map<String, String>;
+
+        return EnterCode(emailAddress: data['emailAddress']! ,userID:data['userID']!);
       },
     ),
     GoRoute(
       path: CustomRouts.forgotPasswordRestore,
       builder: (context, state) {
-        final token = state.uri.queryParameters['token'];
-        return ResetPassword(token: token!);
+        return ResetPassword();
       },
     ),
 
@@ -152,8 +175,16 @@ final myRoutes = GoRouter(
       builder: (context, state) {
         return HomeNavigator(selectedPage: 0);
       },
+
     ),
 
+    GoRoute(
+      path: CustomRouts.profileDetails,
+      builder: (context, state) {
+        final profile = state.extra as ProfileCardModel;
+        return ProfileDetails(profile: profile);
+      },
+    ),
     //More
     GoRoute(
       path: CustomRouts.createPrayers,

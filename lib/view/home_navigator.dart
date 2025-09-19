@@ -1,9 +1,9 @@
 import '../core/constants/app_colors.dart';
-import 'package:christian_dating_app/view/home_navigator/home/home.dart';
-import 'package:christian_dating_app/view/home_navigator/match/match.dart';
+import 'package:christian_dating_app/features/home/presentation/screen/home.dart';
+import 'package:christian_dating_app/features/match/presentation/screen/match.dart';
 import 'package:christian_dating_app/view/home_navigator/message/message.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/prayer.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/profile.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/profile.dart';
 import 'package:christian_dating_app/widgets/bottom_nav.dart';
 import 'package:flutter/material.dart';
 
@@ -45,41 +45,44 @@ class _HomeNavigatorState extends State<HomeNavigator> {
         }
       },
       child: Scaffold(
-        body: Container(
-          width: double.infinity,
-          height: double.infinity,
-          color: AppColors.surface,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  height: double.infinity,
-                  child: PageView(
-                    physics: NeverScrollableScrollPhysics(),
-                    controller: _pageController,
-                    pageSnapping: true,
-                    onPageChanged: (value) async {
-                      setState(() {
-                        _selectedTab = value;
-                      });
-                    },
-                    children: _pages,
+
+        body: SafeArea(
+          child: Container(
+            width: double.infinity,
+            height: double.infinity,
+            color: AppColors.surface,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: PageView(
+                      physics: NeverScrollableScrollPhysics(),
+                      controller: _pageController,
+                      pageSnapping: true,
+                      onPageChanged: (value) async {
+                        setState(() {
+                          _selectedTab = value;
+                        });
+                      },
+                      children: _pages,
+                    ),
                   ),
                 ),
-              ),
-              CustomBottomNav(
-                selectedTab: _selectedTab,
-                onTabChange: (index) async {
-                  _pageController.jumpToPage(index);
-
-                  setState(() {
-                    _selectedTab = index;
-                  });
-                },
-              ),
-            ],
+                CustomBottomNav(
+                  selectedTab: _selectedTab,
+                  onTabChange: (index) async {
+                    _pageController.jumpToPage(index);
+          
+                    setState(() {
+                      _selectedTab = index;
+                    });
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

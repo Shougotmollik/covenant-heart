@@ -1,5 +1,12 @@
 
+import 'dart:developer';
+import 'dart:typed_data';
+
+import 'package:christian_dating_app/features/auth/data/model/complete_profile_model.dart';
+import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
+import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import '../../../../core/app/app_prefs.dart';
 import '../../../../core/network/api_service.dart';
@@ -36,6 +43,216 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ErrorHandler.handle(error).failure);
     }
   }
+
+  @override
+  Future<Either<Failure, String>> completeProfile(CompleteProfileModel completeProfileModel) async{
+
+    try {
+      final response = await _apiService.submitCompleteProfile(
+        endPoint: "user/profile/complete/",
+       profile: completeProfileModel,
+        requiresToken: false,
+      );
+      if (response.statusCode == 201) {
+        return Right("Successfully uploaded, Please login again");
+      }else{
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, LoginResponse>> signIn(String email, String password) async{
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/sign-in/",
+        data: {
+          "email_address": email,
+          "password": password,
+        },
+        requiresToken: false,
+
+        options: Options(
+          validateStatus: (status) {
+            return status! < 500;
+          },
+        ),
+      );
+      if (response.statusCode == 200) {
+
+        final loginResponse = LoginResponse.fromJson(response.data);
+          appPreferences.saveCredentials(
+            accessToken: loginResponse.accessToken,
+            refreshToken: loginResponse.refreshToken,
+          );
+
+        tokenManager.setToken(
+          TokenStore(
+            accessToken: loginResponse.accessToken,
+            refreshToken: loginResponse.refreshToken,
+          ),
+        );
+        return Right(loginResponse);
+      } else if (response.statusCode == 401) {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }else{
+        return Left(Failure(response.statusCode!, "Something went wrong"));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, UserModel>> retrieveProfile()async {
+    try{
+      final response = await _apiService.get(
+        endPoint: "user/retrieve-profile/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        final userProfileModel = UserModel.fromJson(response.data);
+        return Right(userProfileModel);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> uploadProfilePicture(Uint8List image) async{
+
+    try {
+      final response = await _apiService.uploadSingleImage(
+          endPoint: "user/upload-profile-photo/",
+          imageByte:image,
+          requiresToken: true,
+          fieldName: 'photo'
+      );
+      if (response.statusCode == 201) {
+        log(response.data["photo"]);
+        return Right(response.data["photo"]);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> forgotPassword(String email) async{
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/forgot-password/",
+        requiresToken: false,
+        data: {
+          "email_address": email,
+        },
+      );
+      if (response.statusCode == 200) {
+        return Right(response.data["user_id"].toString());
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+
+
+  @override
+  Future<Either<Failure, String>> verifyOtp(String userId, String otpCode)async {
+
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/verify-reset-code/",
+        data: {"user_id": userId, "verification_code": otpCode},
+        requiresToken: false,
+      );
+
+      if (response.statusCode == 200) {
+        return Right(response.data["secret_key"]);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+  @override
+  Future<Either<Failure, String>> resendOTP(String userId) async {
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/resend-verification-code/",
+        data: {"user_id": userId},
+        requiresToken: false,
+      );
+
+      if (response.statusCode == 204) {
+        return Right("OTP sent successfully");
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+
+
+
+
+
+  @override
+  Future<Either<Failure, String>> resetPassword(String userID, String secretKey, String newPassword) async{
+
+
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/reset-password/",
+        requiresToken: false,
+        data: {
+          "user_id": userID,
+          "secret_key": secretKey,
+          "new_password": newPassword,
+        },
+      );
+      if (response.statusCode == 204) {
+        return Right("Password reset successfully");
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:textfield_tags/textfield_tags.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -10,9 +11,12 @@ import 'package:christian_dating_app/widgets/input_field_v_two.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 import '../../data/model/country_model.dart';
+import '../../data/model/complete_profile_model.dart';
 import '../widgets/country_picker_widgets.dart';
+import '../provider/auth_provider.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   const CompleteProfileScreen({super.key});
@@ -26,12 +30,16 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
 
   TextEditingController _aboutController = TextEditingController();
-  TextEditingController _hobbiesController = TextEditingController();
   TextEditingController _ageController = TextEditingController();
   TextEditingController _locationController = TextEditingController();
   TextEditingController _heightController = TextEditingController();
   List<CountryModel> allCountries=[];
   String selectedGender = 'Male';
+
+
+  final _hobbiesController = StringTagController();
+
+
   Future<List<CountryModel>> loadCountries() async {
     final String response = await rootBundle.loadString('assets/country/country.json');
     final List<dynamic> data = json.decode(response);
@@ -87,7 +95,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-    if (_hobbiesController.text.trim().isEmpty) {
+    if (_hobbiesController.getTags!.isEmpty) {
       setState(() => _hobbiesError = '* Please enter your hobbies');
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _hobbiesError = null);
@@ -120,7 +128,20 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     }
 
     if (!hasError) {
+      if (!hasError) {
+      final profileData = ProfileData(
+        bio: _aboutController.text.trim(),
+        hobbies: _hobbiesController.getTags!.join(",").toString(),
+        gender: selectedGender,
+        age: int.tryParse(_ageController.text.trim()),
+        country: selectedCountry?.name,
+        location: _locationController.text.trim(),
+        height: double.tryParse(_heightController.text.trim()),
+      );
+      context.read<AuthProvider>().setProfileData(profileData);
       context.push(CustomRouts.completePreference);
+
+    }
     }
 
 
@@ -128,6 +149,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final _distanceToField = MediaQuery.sizeOf(context).width;
     return Scaffold(
       body: SafeArea(
         child: Container(
@@ -216,12 +238,97 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   maxLines: 4,
                   error: _aboutError,
                 ),
+                Text(
+                  "Hobbies",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
 
-                InputFieldVTwo(
-                  hintText: 'Enter your hobbies...',
-                  title: 'Hobbies',
-                  controller: _hobbiesController,
-                  error: _hobbiesError,
+                TextFieldTags<String>(
+                  textfieldTagsController: _hobbiesController,
+                  textSeparators: const [' ', ','],
+
+                  inputFieldBuilder: (context, inputFieldValues) {
+                    return TextField(
+                      controller: inputFieldValues.textEditingController,
+                      focusNode: inputFieldValues.focusNode,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        border: const OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: AppColors.border,
+
+                          ),
+                        ),
+                        focusedBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: AppColors.border,
+                          ),
+                        ),
+                        errorBorder: const OutlineInputBorder(
+                          borderSide: BorderSide(
+                            color: Colors.red,
+                          ),
+                        ),
+                        hintText: inputFieldValues.tags.isNotEmpty
+                            ? ''
+                            : "Enter hobby...",
+                        hintStyle: TextStyle(color:AppColors.hintText ),
+                        errorText:_hobbiesError ?? inputFieldValues.error,
+                        prefixIconConstraints:
+                        BoxConstraints(maxWidth: _distanceToField * 0.75),
+                        prefixIcon: inputFieldValues.tags.isNotEmpty
+                            ? SingleChildScrollView(
+                          controller: inputFieldValues.tagScrollController,
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                              children: inputFieldValues.tags.map((String tag) {
+                                return Container(
+                                  decoration: const BoxDecoration(
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(10.0),
+                                    ),
+                                    color: Color(0xFFCE8B38),
+                                  ),
+                                  margin: const EdgeInsets.only(right: 5.0,left: 5),
+                                  padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      InkWell(
+                                        child: Text(
+                                          tag,
+                                          style: const TextStyle(
+                                              color: Colors.white),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4.0),
+                                      InkWell(
+                                        child: const Icon(
+                                          Icons.cancel,
+                                          size: 14.0,
+                                          color: Color.fromARGB(
+                                              255, 233, 233, 233),
+                                        ),
+                                        onTap: () {
+                                          inputFieldValues.onTagRemoved(tag);
+                                        },
+                                      )
+                                    ],
+                                  ),
+                                );
+                              }).toList()),
+                        )
+                            : null,
+                      ),
+                      onChanged: inputFieldValues.onTagChanged,
+                      onSubmitted: inputFieldValues.onTagSubmitted,
+                    );
+                  },
                 ),
 
                 InputFieldVTwo(
