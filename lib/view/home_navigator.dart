@@ -1,3 +1,5 @@
+import 'package:christian_dating_app/features/prayer/presentation/screen/prayer.dart';
+
 import '../core/constants/app_colors.dart';
 import 'package:christian_dating_app/features/home/presentation/screen/home.dart';
 import 'package:christian_dating_app/features/match/presentation/screen/match.dart';
@@ -24,7 +26,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
   List<Widget> _pages = [
     HomeScreen(),
     MatchScreen(),
-    PrayerScreen(),
+    Prayer(),
     MessageScreen(),
     ProfileScreen(),
   ];

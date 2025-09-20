@@ -1,5 +1,6 @@
-
 import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
+import 'package:christian_dating_app/features/match/presentation/provider/match_provider.dart';
+import 'package:christian_dating_app/features/prayer/presentation/provider/prayer_provider.dart';
 import 'package:christian_dating_app/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:christian_dating_app/routes.dart' as routes;
@@ -25,6 +26,12 @@ void main() async {
         ),
         ChangeNotifierProvider<HomeProvider>(
           create: (_) => instance<HomeProvider>(),
+        ),
+        ChangeNotifierProvider<MatchProvider>(
+          create: (_) => instance<MatchProvider>(),
+        ),
+        ChangeNotifierProvider<PrayerProvider>(
+          create: (_) => instance<PrayerProvider>(),
         ),
       ],
       child: MyApp(),

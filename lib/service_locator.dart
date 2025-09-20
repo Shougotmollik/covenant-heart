@@ -1,5 +1,8 @@
 
 
+import 'package:christian_dating_app/features/prayer/data/repository/prayer_repo_impl.dart';
+import 'package:christian_dating_app/features/prayer/domain/prayer_repository.dart';
+import 'package:christian_dating_app/features/prayer/presentation/provider/prayer_provider.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -59,19 +62,22 @@ Future<void> initServiceLocator() async {
 
   instance.registerFactory<MatchRepository>(() => MatchRepositoryImpl(instance()));
   instance.registerFactory<MatchRepositoryImpl>(() => MatchRepositoryImpl(instance()));
-  //
-  //
+
+  instance.registerFactory<PrayerRepository>(() => PrayerRepositoryImpl(instance()));
+  instance.registerFactory<PrayerRepositoryImpl>(() => PrayerRepositoryImpl(instance()));
+
   // instance.registerFactory<ChatRepository>(() => ChatRepositoryImpl(instance()));
   // instance.registerFactory<ChatRepositoryImpl>(() => ChatRepositoryImpl(instance()));
-  //
-  // // Register WebSocket Service
+
+
   // instance.registerLazySingleton<WebSocketService>(() => WebSocketService());
   // instance.registerLazySingleton<GlobalSocketService>(() => GlobalSocketService());
-  //
+
   // Register Providers
   instance.registerLazySingleton<AuthProvider>(() => AuthProvider(authRepository: instance()));
   instance.registerLazySingleton<HomeProvider>(() => HomeProvider(instance()));
   instance.registerLazySingleton<MatchProvider>(() => MatchProvider(instance()));
+  instance.registerLazySingleton<PrayerProvider>(() => PrayerProvider(instance()));
   // instance.registerLazySingleton<ChatProvider>(() => ChatProvider( chatRepository:  instance(), webSocketService: instance(), appPreferences: instance()));
 }
 

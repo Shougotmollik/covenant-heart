@@ -87,7 +87,7 @@ class Image {
 class Profile {
   int id;
   String bio;
-  String hobbies;
+  List<String> hobbies;
   String gender;
   int age;
   String country;
@@ -126,7 +126,7 @@ class Profile {
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
     id: json["id"],
     bio: json["bio"],
-    hobbies: json["hobbies"],
+    hobbies: List<String>.from(json["hobbies"].map((x) => x)),
     gender: json["gender"],
     age: json["age"],
     country: json["country"],
@@ -146,7 +146,7 @@ class Profile {
   Map<String, dynamic> toJson() => {
     "id": id,
     "bio": bio,
-    "hobbies": hobbies,
+    "hobbies": List<dynamic>.from(hobbies.map((x) => x)),
     "gender": gender,
     "age": age,
     "country": country,

@@ -120,6 +120,7 @@ class AuthRepositoryImpl implements AuthRepository {
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
+      log("retrieve profile${error.toString()}");
       return Left(ErrorHandler.handle(error).failure);
     }
   }

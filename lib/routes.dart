@@ -15,7 +15,7 @@ import 'package:christian_dating_app/features/auth/presentation/screens/verify_u
 import 'package:christian_dating_app/view/home_navigator.dart';
 import 'package:christian_dating_app/view/home_navigator/home/notification.dart';
 import 'package:christian_dating_app/view/home_navigator/prayer/create_prayer.dart';
-import 'package:christian_dating_app/view/home_navigator/prayer/prayer_list.dart';
+import 'package:christian_dating_app/features/prayer/presentation/screen/prayer_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/block_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/edit_profile.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/change_password.dart';
@@ -195,7 +195,8 @@ final myRoutes = GoRouter(
     GoRoute(
       path: CustomRouts.prayerList,
       builder: (context, state) {
-        return PrayerList();
+        final id = state.extra as int;
+        return PrayerList(id:id);
       },
     ),
     GoRoute(

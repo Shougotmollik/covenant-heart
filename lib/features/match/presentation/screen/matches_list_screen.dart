@@ -1,0 +1,66 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
+
+import '../provider/match_provider.dart';
+import '../widget/matches_list_widget.dart';
+
+class MatchesListScreen extends StatefulWidget {
+  const MatchesListScreen({super.key});
+
+  @override
+  State<MatchesListScreen> createState() => _MatchesListScreenState();
+}
+
+class _MatchesListScreenState extends State<MatchesListScreen> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final matchProvider = context.read<MatchProvider>();
+      matchProvider.retrieveMatchesProfiles();
+    },);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final matchProvider = context.watch<MatchProvider>();
+    if(matchProvider.matchesProfileLoading) {
+      return Center(child: CircularProgressIndicator(),);
+    }
+    if(matchProvider.matchesProfilesError.isNotEmpty) {
+      return Center(
+        child: Text(matchProvider.matchesProfilesError),
+      );
+    }
+    if(matchProvider.matchesProfiles.isNotEmpty){
+      return ListView.builder(
+        itemCount: matchProvider.matchesProfiles.length,
+        itemBuilder: (context, index) {
+          final profile = matchProvider.matchesProfiles[index];
+          return MatchesListWidget(matchUser: profile,);
+        },
+      );
+    }
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            'No matched profiles!',
+            style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 24.h),
+          Text(
+            'You don’t have any matched profiles.\nSend match requests to connect!',
+            style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w400),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 20.h),
+        ],
+      ),
+    );
+  }
+}

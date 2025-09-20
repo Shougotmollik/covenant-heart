@@ -3,15 +3,18 @@ import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/widgets/switch.dart';
-import 'package:christian_dating_app/widgets/image_uploader_v_one.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+
+
+
+
+
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -95,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Wrap(
             runSpacing: 12.w,
             spacing: 12.w,
-            children: userModel.profile.hobbies.split(",").toList().map((item) {
+            children: userModel.profile.hobbies.map((item) {
               return Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12.r),
