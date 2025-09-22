@@ -1,9 +1,6 @@
-import 'dart:developer';
-
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -74,7 +71,6 @@ class _SignInScreenState extends State<SignInScreen> {
           }else{
             authProvider.retrieveUserProfile().then((value) {
               context.go(CustomRouts.home);
-              log("Name ${authProvider.userModel!.fullName}");
             },);
 
           }
@@ -151,7 +147,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ],
               ),
-              SizedBox(height: 40.h),
+              SizedBox(height: 10.h),
               PrimaryButton(
                 text: 'Sign In',
                 onTap: () {

@@ -1,8 +1,11 @@
+import 'package:christian_dating_app/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../auth/presentation/provider/auth_provider.dart';
 import '../provider/match_provider.dart';
 import '../widget/matches_list_widget.dart';
 
@@ -26,6 +29,7 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
   @override
   Widget build(BuildContext context) {
     final matchProvider = context.watch<MatchProvider>();
+    final authProvider = context.watch<AuthProvider>();
     if(matchProvider.matchesProfileLoading) {
       return Center(child: CircularProgressIndicator(),);
     }
@@ -39,7 +43,12 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
         itemCount: matchProvider.matchesProfiles.length,
         itemBuilder: (context, index) {
           final profile = matchProvider.matchesProfiles[index];
-          return MatchesListWidget(matchUser: profile,);
+          return MatchesListWidget(
+            matchUser: profile,
+            onViewProfile: () {
+              context.push(CustomRouts.matchProfileDetails,extra: authProvider.userModel!.userId == profile.sender.id? profile.receiver.id : profile.sender.id);
+            },
+          );
         },
       );
     }

@@ -10,7 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
-import 'profile_details.dart';
+
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -71,7 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     SvgPicture.asset('assets/icons/logo.svg', width: 48.w),
                     GestureDetector(
                       onTap: () {
-                        myRoutes.push(CustomRouts.notifications);
+                        context.push(CustomRouts.notifications);
                       },
                       child: SvgPicture.asset(
                         'assets/icons/notification.svg',
@@ -96,21 +97,21 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(
-                'In quietness and trust shall be your strength.',
+               authProvider.userModel!.scripture,
                 style: TextStyle(color: AppColors.text, fontSize: 16.sp),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Text(
-                'Isaiah 30:14',
-                style: TextStyle(
-                  color: AppColors.text,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16.sp,
-                ),
-              ),
-            ),
+            // Padding(
+            //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+            //   child: Text(
+            //     'Isaiah 30:14',
+            //     style: TextStyle(
+            //       color: AppColors.text,
+            //       fontWeight: FontWeight.w600,
+            //       fontSize: 16.sp,
+            //     ),
+            //   ),
+            // ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(

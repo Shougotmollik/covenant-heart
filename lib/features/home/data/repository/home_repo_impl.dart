@@ -1,5 +1,6 @@
 import 'package:christian_dating_app/core/network/api_service.dart';
 import 'package:christian_dating_app/core/network/failure.dart';
+import 'package:christian_dating_app/features/home/data/model/notification_model.dart';
 import 'package:christian_dating_app/features/home/domain/home_repository.dart';
 import 'package:dartz/dartz.dart';
 
@@ -67,6 +68,26 @@ class HomeRepositoryImpl implements HomeRepository{
 
       } else {
         return Left(Failure(response.statusCode!, "Something went wrong"));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<NotificationModel>>> getNotification() async{
+
+    try{
+      final response = await _apiService.get(
+        endPoint: "notification/list/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> data = response.data;
+        final notifications = data.map((e) => NotificationModel.fromJson(e)).toList();
+        return Right(notifications);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
       return Left(ErrorHandler.handle(error).failure);

@@ -1,6 +1,7 @@
 import 'package:christian_dating_app/features/auth/presentation/screens/question_screen.dart';
 import 'package:christian_dating_app/features/home/data/model/profile_card_model.dart';
 import 'package:christian_dating_app/features/home/presentation/screen/profile_details.dart';
+import 'package:christian_dating_app/features/match/presentation/screen/match_profile_details.dart';
 import 'package:christian_dating_app/view/auth/auth_chose.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
@@ -13,8 +14,8 @@ import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/uoload_photos.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/verify_user.dart';
 import 'package:christian_dating_app/view/home_navigator.dart';
-import 'package:christian_dating_app/view/home_navigator/home/notification.dart';
-import 'package:christian_dating_app/view/home_navigator/prayer/create_prayer.dart';
+import 'package:christian_dating_app/features/home/presentation/screen/notification.dart';
+import 'package:christian_dating_app/features/prayer/presentation/screen/create_prayer.dart';
 import 'package:christian_dating_app/features/prayer/presentation/screen/prayer_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/block_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/edit_profile.dart';
@@ -72,14 +73,12 @@ class CustomRouts {
   static const privacyPolicy = '/privacy-policy';
   static const termsServices = '/terms-services';
   static const uploadProfilePicture = '/upload-profile-picture';
+  static const matchProfileDetails = '/match_profile_details';
 }
 
 final myRoutes = GoRouter(
-  initialLocation:  CustomRouts.signIn,
-
-
+  initialLocation:  CustomRouts.splash,
   routes: [
-
     GoRoute(
       path: CustomRouts.splash,
       builder: (context, state) {
@@ -265,6 +264,14 @@ final myRoutes = GoRouter(
       path: CustomRouts.question,
       builder: (context, state) {
         return QuestionScreen();
+      },
+    ),
+
+    GoRoute(
+      path: CustomRouts.matchProfileDetails,
+      builder: (context, state) {
+        final id = state.extra as int;
+        return MatchProfileDetails(id: id ,);
       },
     ),
   ],

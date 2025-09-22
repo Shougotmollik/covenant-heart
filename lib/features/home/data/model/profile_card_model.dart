@@ -12,7 +12,7 @@ class ProfileCardModel {
   int userId;
   String fullName;
   String bio;
-  String hobbies;
+  List<String> hobbies;
   String gender;
   int age;
   String country;
@@ -55,7 +55,7 @@ class ProfileCardModel {
     userId: json["user_id"],
     fullName: json["full_name"],
     bio: json["bio"],
-    hobbies: json["hobbies"],
+    hobbies: List<String>.from(json["hobbies"].map((x) => x)),
     gender: json["gender"],
     age: json["age"],
     country: json["country"],
@@ -77,7 +77,7 @@ class ProfileCardModel {
     "user_id": userId,
     "full_name": fullName,
     "bio": bio,
-    "hobbies": hobbies,
+    "hobbies": List<dynamic>.from(hobbies.map((x) => x)),
     "gender": gender,
     "age": age,
     "country": country,

@@ -71,7 +71,7 @@ class _SwipeCardState extends State<SwipeCard> {
     });
   }
 
-  List<String> chipList = ["Music", "Cooking", "Reading"];
+
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +182,7 @@ class _SwipeCardState extends State<SwipeCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 10,
                       children: [
-                        ...chipList.map(
+                        ...widget.profileCardModel.hobbies.map(
                           (text) => Container(
                             padding: EdgeInsets.all(5),
                             decoration: BoxDecoration(

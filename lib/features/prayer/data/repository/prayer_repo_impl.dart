@@ -103,6 +103,29 @@ class PrayerRepositoryImpl implements PrayerRepository{
 
   }
 
+  @override
+  Future<Either<Failure, MyPrayerModel>> addPrayer(String text)async {
+    try{
+      final response = await _apiService.post(
+        endPoint: "prayer/list-create-prayer/",
+        data: {"text" :text},
+        requiresToken: true,
+      );
+      if (response.statusCode == 201) {
+
+        final myPrayer = MyPrayerModel.fromJson(response.data);
+        return Right(myPrayer);
+
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+
+  }
+
 
 
 }

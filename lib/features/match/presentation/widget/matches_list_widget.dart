@@ -9,7 +9,8 @@ import '../../data/model/match_user_model.dart';
 
 class MatchesListWidget extends StatefulWidget {
   final MatchUser matchUser;
-  const MatchesListWidget({super.key, required this.matchUser});
+  final void Function() onViewProfile;
+  const MatchesListWidget({super.key, required this.matchUser, required this.onViewProfile});
 
   @override
   State<MatchesListWidget> createState() => _MatchesListWidgetState();
@@ -124,27 +125,31 @@ class _MatchesListWidgetState extends State<MatchesListWidget> {
             SizedBox(height: 10.h),
             Row(
               children: [
-                Container(
-                  width: (1.sw - 40.w - 24.w - 12.w) / 2,
-                  padding: EdgeInsets.symmetric(vertical: 8.w),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(6.r),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/icons/eye.svg',
-                        width: 20.w,
-                        height: 20.w,
-                      ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        'View Profile',
-                        style: TextStyle(color: AppColors.text, fontSize: 12.sp),
-                      ),
-                    ],
+                InkWell(
+                  onTap:  widget.onViewProfile,
+
+                  child: Container(
+                    width: (1.sw - 40.w - 24.w - 12.w) / 2,
+                    padding: EdgeInsets.symmetric(vertical: 8.w),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.border),
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/icons/eye.svg',
+                          width: 20.w,
+                          height: 20.w,
+                        ),
+                        SizedBox(width: 8.w),
+                        Text(
+                          'View Profile',
+                          style: TextStyle(color: AppColors.text, fontSize: 12.sp),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(width: 12.w),

@@ -1,9 +1,17 @@
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
+import 'package:dio_refresh/dio_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import '../core/app/app_prefs.dart';
 import '../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:flutter_svg/svg.dart';
+import '../service_locator.dart';
+
+
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -13,26 +21,39 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
+  late final AppPreferences _appPrefs;
+  late final TokenManager _tokenManager;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async{
 
-    Future.delayed(const Duration(milliseconds: 1500), () {
-      _initRedirect();
-    });
+
+      _appPrefs = instance<AppPreferences>();
+      _tokenManager = instance<TokenManager>();
+
+      if(_appPrefs.accessToken != null && _appPrefs.refreshToken != null){
+        _tokenManager.setToken(
+            TokenStore(accessToken: _appPrefs.accessToken, refreshToken: _appPrefs.refreshToken)
+        );
+        final authProvider = context.read<AuthProvider>();
+        await authProvider.retrieveUserProfile();
+        if (authProvider.retrieveUserModelError.isEmpty && authProvider.userModel != null && !authProvider.retrieveUserModelLoading ){
+          if(mounted){
+          context.go(CustomRouts.home);
+          }
+        }
+      }else{
+        if(mounted) {
+          context.go(CustomRouts.signIn);
+        }
+      }
+    },);
   }
 
-  void _initRedirect() async {
-    // final localStorage = await SharedPreferences.getInstance();
-    // myRoutes.go(CustomRouts.selectRole);
 
-    // final accessToken = localStorage.getString('access_token');
-    // if (accessToken != null) {
-    //   myRoutes.go(CustomRouts.home);
-    // } else {
-    //   myRoutes.go(CustomRouts.onboarding);
-    // }
-  }
 
   @override
   Widget build(BuildContext context) {

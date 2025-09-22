@@ -151,6 +151,41 @@ class PrayerProvider extends ChangeNotifier {
 
 
 
+  String _addPrayerError = "";
+  String get addPrayerError => _addPrayerError;
+  bool _addPrayerLoading = false;
+  bool get addPrayerLoading => _addPrayerLoading;
+  bool _isAdded = false;
+  bool get isAdded => _isAdded;
+
+  Future<void> addPrayer(String text) async {
+    _addPrayerLoading = true;
+    notifyListeners();
+    final result = await prayerRepository.addPrayer(text);
+
+    result.fold(
+          (failure) {
+        _addPrayerError = failure.message;
+        _addPrayerLoading = false;
+        notifyListeners();
+      },
+          (myPrayer) {
+            _myPrayers.insert(0, myPrayer);
+        _addPrayerLoading = false;
+        _isAdded = true;
+        notifyListeners();
+      },
+    );
+
+  }
+
+
+  void clearAddPrayerState(){
+    _addPrayerError="";
+    _isAdded=false;
+    notifyListeners();
+  }
+
 
 
 

@@ -1,8 +1,9 @@
 import 'package:christian_dating_app/features/prayer/presentation/screen/prayer_feed_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../routes.dart';
 import 'my_prayer_screen.dart';
 
 class Prayer extends StatefulWidget {
@@ -52,7 +53,7 @@ class _PrayerState extends State<Prayer> with SingleTickerProviderStateMixin {
                 ),
                 GestureDetector(
                   onTap: () {
-                    // myRoutes.push(CustomRouts.createPrayers);
+                    context.push(CustomRouts.createPrayers);
                   },
                   child: Container(
                     decoration: BoxDecoration(

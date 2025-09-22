@@ -2,6 +2,7 @@ import 'package:christian_dating_app/features/home/domain/home_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
+import '../../data/model/notification_model.dart';
 import '../../data/model/profile_card_model.dart';
 
 class HomeProvider extends ChangeNotifier{
@@ -114,7 +115,108 @@ void clearLastLikeDislikeError(){
 
 }
 
+
+ bool _notificationLoading = false;
+  bool get notificationLoading => _notificationLoading;
+
+  String _notificationError = "";
+  String get notificationError => _notificationError;
+
+
+  List<NotificationModel> _notifications = [];
+  List<NotificationModel> get notifications => _notifications;
+
+
+
+
+
+  Future<void> getNotifications() async {
+    _notificationLoading = true;
+    notifyListeners();
+    final result = await homeRepository.getNotification();
+    result.fold(
+          (failure) {
+        _notificationError = failure.message;
+        _notificationLoading = false;
+
+        notifyListeners();
+      },
+          (notifications) {
+        _notifications = notifications;
+        _notificationLoading = false;
+        notifyListeners();
+      },
+    );
+  }
+
+  void clearNotifications() {
+    _notificationError = "";
+    _notifications.clear();
+    notifyListeners();
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 enum SwipeActionType { like, dislike }
 

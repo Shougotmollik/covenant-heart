@@ -4,7 +4,6 @@ import '../core/constants/app_colors.dart';
 import 'package:christian_dating_app/features/home/presentation/screen/home.dart';
 import 'package:christian_dating_app/features/match/presentation/screen/match.dart';
 import 'package:christian_dating_app/view/home_navigator/message/message.dart';
-import 'package:christian_dating_app/view/home_navigator/prayer/prayer.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/profile.dart';
 import 'package:christian_dating_app/widgets/bottom_nav.dart';
 import 'package:flutter/material.dart';

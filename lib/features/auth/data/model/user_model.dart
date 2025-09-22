@@ -19,6 +19,7 @@ class UserModel {
   String role;
   Profile profile;
   List<Image> images;
+  String scripture;
 
   UserModel({
     required this.userId,
@@ -31,6 +32,7 @@ class UserModel {
     required this.role,
     required this.profile,
     required this.images,
+    required this.scripture,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
@@ -44,6 +46,7 @@ class UserModel {
     role: json["role"],
     profile: Profile.fromJson(json["profile"]),
     images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
+    scripture: json["scripture"] ,
   );
 
   Map<String, dynamic> toJson() => {
@@ -57,6 +60,7 @@ class UserModel {
     "role": role,
     "profile": profile.toJson(),
     "images": List<dynamic>.from(images.map((x) => x.toJson())),
+    "scripture": scripture,
   };
 }
 
