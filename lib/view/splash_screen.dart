@@ -1,4 +1,5 @@
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:christian_dating_app/features/message/socket_service.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   late final AppPreferences _appPrefs;
   late final TokenManager _tokenManager;
+  late final SocketService _socketService;
 
   @override
   void initState() {
@@ -33,14 +35,17 @@ class _SplashScreenState extends State<SplashScreen> {
 
       _appPrefs = instance<AppPreferences>();
       _tokenManager = instance<TokenManager>();
-
+      _socketService= instance<SocketService>();
       if(_appPrefs.accessToken != null && _appPrefs.refreshToken != null){
-        _tokenManager.setToken(
-            TokenStore(accessToken: _appPrefs.accessToken, refreshToken: _appPrefs.refreshToken)
-        );
+        _tokenManager.setToken(TokenStore(accessToken: _appPrefs.accessToken, refreshToken: _appPrefs.refreshToken));
         final authProvider = context.read<AuthProvider>();
         await authProvider.retrieveUserProfile();
         if (authProvider.retrieveUserModelError.isEmpty && authProvider.userModel != null && !authProvider.retrieveUserModelLoading ){
+
+          final token = _appPrefs.accessToken;
+          if (token != null) {
+           _socketService.connect(token);
+          }
           if(mounted){
           context.go(CustomRouts.home);
           }

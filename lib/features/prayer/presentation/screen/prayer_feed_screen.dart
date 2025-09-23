@@ -53,7 +53,7 @@ class _PrayerFeedScreenState extends State<PrayerFeedScreen> {
         children: [
           Text(
             'No Feed Available !',
-            style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.normal),
             textAlign: TextAlign.center,
           ),
         ],

@@ -1,8 +1,11 @@
 import 'dart:developer';
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
+import 'package:christian_dating_app/features/message/socket_service.dart';
+import 'package:christian_dating_app/service_locator.dart';
 import 'package:flutter/cupertino.dart';
 import '../../data/model/complete_profile_model.dart';
 import '../../data/model/sign_up_request_dto.dart';
@@ -10,8 +13,9 @@ import '../../domain/repository/auth_repository.dart';
 
 class AuthProvider extends ChangeNotifier {
   final AuthRepository authRepository;
+  final SocketService socketService;
 
-  AuthProvider({required this.authRepository});
+  AuthProvider({required this.authRepository,required this.socketService});
 
   bool _signUpLoading = false;
 
@@ -98,9 +102,6 @@ class AuthProvider extends ChangeNotifier {
 
   void setQuestionAndAnswer(List<QuestionAndAnswer> questionAndAnswers) {
     _questionAndAnswer = questionAndAnswers;
-
-    log(_questionAndAnswer.toString());
-
     notifyListeners();
   }
 
@@ -126,6 +127,7 @@ class AuthProvider extends ChangeNotifier {
       profilePhotos: _imageList.whereType<File>().toList(),
       verificationPhoto: _capturedImage,
     );
+
 
     final result = await authRepository.completeProfile(completeModel);
     result.fold(
@@ -178,6 +180,11 @@ class AuthProvider extends ChangeNotifier {
         _signInLoading = false;
         _signInResponse = loginResponse;
         _signUpUserId = _signInResponse!.userId.toString();
+
+        final token =  _signInResponse?.accessToken;
+        if (token != null) {
+          socketService.connect(token);
+        }
         notifyListeners();
       },
     );
@@ -185,6 +192,7 @@ class AuthProvider extends ChangeNotifier {
 
   void resetSignInState() {
     _signInErrorMessage = '';
+    _signInResponse = null;
     notifyListeners();
   }
 
@@ -194,7 +202,7 @@ class AuthProvider extends ChangeNotifier {
 
   String _retrieveUserModelError = '';
 
-  String get retrieveUserModelError => _retrieveUserModelError;
+  String get  retrieveUserModelError => _retrieveUserModelError;
 
   UserModel? _userModel;
 
@@ -245,7 +253,7 @@ class AuthProvider extends ChangeNotifier {
       (message) {
         _uploadImageLoading = false;
         _uploadImageSuccess = message;
-        _userModel!.photo=message;
+        _userModel!.photo = message;
         notifyListeners();
       },
     );
@@ -258,12 +266,15 @@ class AuthProvider extends ChangeNotifier {
   }
 
   bool _forgotPasswordLoading = false;
+
   bool get forgotPasswordLoading => _forgotPasswordLoading;
 
   String _forgotPasswordErrorMessage = "";
+
   String get forgotPasswordErrorMessage => _forgotPasswordErrorMessage;
 
   String _forgotPasswordUserID = "";
+
   String get forgotPasswordUserID => _forgotPasswordUserID;
 
   Future<void> forgotPassword(String email) async {
@@ -271,12 +282,12 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
     final result = await authRepository.forgotPassword(email);
     result.fold(
-          (failure) {
+      (failure) {
         _forgotPasswordLoading = false;
         _forgotPasswordErrorMessage = failure.message;
         notifyListeners();
       },
-          (message) {
+      (message) {
         _forgotPasswordLoading = false;
         _forgotPasswordUserID = message;
         notifyListeners();
@@ -290,33 +301,31 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   bool _verifyOTPLoading = false;
+
   bool get verifyOTPLoading => _verifyOTPLoading;
 
-
   String _verifyOtpErrorMessage = "";
+
   String get verifyOtpErrorMessage => _verifyOtpErrorMessage;
 
-
   String _verifyOtpSecretKey = "";
+
   String get verifyOtpSecretKey => _verifyOtpSecretKey;
 
-
   Future<void> verifyOtpForgotPassword(String userId, String otpCode) async {
-
     _verifyOTPLoading = true;
     notifyListeners();
 
-    final result = await authRepository.verifyOtp(userId, otpCode,);
+    final result = await authRepository.verifyOtp(userId, otpCode);
 
     result.fold(
-          (failure) {
+      (failure) {
         _verifyOTPLoading = false;
         _verifyOtpErrorMessage = failure.message;
         notifyListeners();
       },
-          (secretKey) {
+      (secretKey) {
         _verifyOTPLoading = false;
         _verifyOtpSecretKey = secretKey;
         notifyListeners();
@@ -330,14 +339,16 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   bool _resendOTPLoading = false;
+
   bool get resendOTPLoading => _resendOTPLoading;
 
   String _resendOtpErrorMessage = "";
+
   String get resendOtpErrorMessage => _resendOtpErrorMessage;
 
   String _resendOtpSuccessMessage = "";
+
   String get resendOtpSuccessMessage => _resendOtpSuccessMessage;
 
   Future<void> resendOTP(String userId) async {
@@ -347,12 +358,12 @@ class AuthProvider extends ChangeNotifier {
     final result = await authRepository.resendOTP(userId);
 
     result.fold(
-          (failure) {
+      (failure) {
         _resendOTPLoading = false;
         _resendOtpErrorMessage = failure.message;
         notifyListeners();
       },
-          (message) {
+      (message) {
         _resendOTPLoading = false;
         _resendOtpSuccessMessage = message;
         notifyListeners();
@@ -366,9 +377,6 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
-
   bool _resetPasswordLoading = false;
 
   bool get resetPasswordLoading => _resetPasswordLoading;
@@ -379,10 +387,7 @@ class AuthProvider extends ChangeNotifier {
 
   String get resetPasswordSuccessMessage => _resetPasswordSuccessMessage;
 
-  Future<void> resetPassword(
-      String newPassword,
-
-      ) async {
+  Future<void> resetPassword(String newPassword) async {
     _resetPasswordLoading = true;
     notifyListeners();
     final result = await authRepository.resetPassword(
@@ -391,12 +396,12 @@ class AuthProvider extends ChangeNotifier {
       newPassword,
     );
     result.fold(
-          (failure) {
+      (failure) {
         _resetPasswordLoading = false;
         _resetPasswordErrorMessage = failure.message;
         notifyListeners();
       },
-          (message) {
+      (message) {
         _resetPasswordLoading = false;
         _resetPasswordSuccessMessage = message;
         notifyListeners();
@@ -409,20 +414,128 @@ class AuthProvider extends ChangeNotifier {
     _resetPasswordSuccessMessage = '';
     notifyListeners();
   }
+
   void resetResetPasswordSuccessState() {
     _resetPasswordErrorMessage = '';
     _resetPasswordSuccessMessage = '';
-    _verifyOtpSecretKey="";
-    _forgotPasswordUserID="";
+    _verifyOtpSecretKey = "";
+    _forgotPasswordUserID = "";
+    notifyListeners();
+  }
+
+  bool _settingsToggleLoading = false;
+  bool get settingsToggleLoading => _settingsToggleLoading;
+
+  String _settingsToggleErrorMessage = "";
+  String get settingsToggleErrorMessage => _settingsToggleErrorMessage;
+
+
+  Future<bool> settingsToggleUpdate(String settingKey, bool newValue) async {
+    _settingsToggleLoading = true;
+    notifyListeners();
+    final result = await authRepository.settingsToggleUpdate(settingKey, newValue,);
+    return result.fold(
+      (failure) {
+        _settingsToggleLoading = false;
+        _settingsToggleErrorMessage = failure.message;
+        notifyListeners();
+        return !newValue;
+      },
+      (success) {
+        _settingsToggleLoading = false;
+
+        if (settingKey == "notification_on_new_match") {
+          _userModel!.notificationOnNewMatch = newValue;
+        } else if (settingKey == "notification_on_new_message") {
+          _userModel!.notificationOnNewMessage = newValue;
+        } else if (settingKey == "notification_on_new_prayer") {
+          _userModel!.notificationOnNewPrayer = newValue;
+        } else if (settingKey == "show_age") {
+          _userModel!.showAge = newValue;
+        } else if (settingKey == "show_location") {
+          _userModel!.showLocation = newValue;
+        } else if (settingKey == "show_online_status") {
+          _userModel!.showOnlineStatus = newValue;
+        }else if (settingKey == "date_ready_mode") {
+          _userModel!.dateReadyMode = newValue;
+        }
+
+        notifyListeners();
+        return newValue;
+      },
+    );
+  }
+
+  void resetSettingsToggleState() {
+    _settingsToggleErrorMessage = '';
+    notifyListeners();
+  }
+
+  bool _changePasswordLoading = false;
+  bool get changePasswordLoading => _changePasswordLoading;
+  String _changePasswordErrorMessage = "";
+  String get changePasswordErrorMessage => _changePasswordErrorMessage;
+  String _changePasswordSuccessMessage = "";
+  String get changePasswordSuccessMessage => _changePasswordSuccessMessage;
+
+  Future<void> changePassword(ChangePasswordDto changePasswordDto) async {
+    _changePasswordLoading = true;
+    notifyListeners();
+    final result = await authRepository.changePassword(changePasswordDto);
+    result.fold(
+      (failure) {
+        _changePasswordLoading = false;
+        _changePasswordErrorMessage = failure.message;
+        notifyListeners();
+      },
+      (message) {
+        _changePasswordLoading = false;
+        _changePasswordSuccessMessage = message;
+        notifyListeners();
+      },
+    );
+  }
+
+  void resetChangePasswordState() {
+    _changePasswordErrorMessage = '';
+    _changePasswordSuccessMessage = '';
     notifyListeners();
   }
 
 
 
+  bool _logOutLoading = false;
+  bool get logOutLoading => _logOutLoading;
+  String _logOutErrorMessage = "";
+  String get logOutErrorMessage => _logOutErrorMessage;
+
+  Future<bool> logOut() async {
+    _logOutLoading = true;
+    notifyListeners();
+    final result = await authRepository.logOut();
+    return result.fold(
+      (failure) {
+        _logOutLoading = false;
+        _logOutErrorMessage = failure.message;
+        notifyListeners();
+        return false;
+      },
+      (success) {
+        _logOutLoading = false;
+        socketService.disconnect();
+        notifyListeners();
+        return true;
+      },
+    );
+  }
 
 
 
 
+  void resetLogOutState() {
+    _logOutErrorMessage = '';
+    notifyListeners();
+  }
 
 
 

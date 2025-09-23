@@ -64,10 +64,10 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
   String? _selectedRelationOption;
 
   List<String> _relationOptions = [
-    'Long-term dating',
+    'Long-Term Dating',
     'Marriage',
     'Friendship',
-    'Still exploring',
+    'Still Exploring',
   ];
 
   String? _selectedFaithChurchOption;

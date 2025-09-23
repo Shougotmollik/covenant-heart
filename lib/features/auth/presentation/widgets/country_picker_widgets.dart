@@ -248,4 +248,3 @@ class _CountryPickerWidgetState extends State<CountryPickerWidget> {
     );
   }
 }
-

@@ -17,8 +17,16 @@ class UserModel {
   bool isSubscribed;
   bool isVerified;
   String role;
+  DateTime createdAt;
   Profile profile;
   List<Image> images;
+  bool notificationOnNewMatch;
+  bool notificationOnNewMessage;
+  bool notificationOnNewPrayer;
+  bool showAge;
+  bool showLocation;
+  bool showOnlineStatus;
+  bool dateReadyMode;
   String scripture;
 
   UserModel({
@@ -30,8 +38,16 @@ class UserModel {
     required this.isSubscribed,
     required this.isVerified,
     required this.role,
+    required this.createdAt,
     required this.profile,
     required this.images,
+    required this.notificationOnNewMatch,
+    required this.notificationOnNewMessage,
+    required this.notificationOnNewPrayer,
+    required this.showAge,
+    required this.showLocation,
+    required this.showOnlineStatus,
+    required this.dateReadyMode,
     required this.scripture,
   });
 
@@ -44,9 +60,17 @@ class UserModel {
     isSubscribed: json["is_subscribed"],
     isVerified: json["is_verified"],
     role: json["role"],
+    createdAt: DateTime.parse(json["created_at"]),
     profile: Profile.fromJson(json["profile"]),
     images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
-    scripture: json["scripture"] ,
+    notificationOnNewMatch: json["notification_on_new_match"],
+    notificationOnNewMessage: json["notification_on_new_message"],
+    notificationOnNewPrayer: json["notification_on_new_prayer"],
+    showAge: json["show_age"],
+    showLocation: json["show_location"],
+    showOnlineStatus: json["show_online_status"],
+    dateReadyMode: json["date_ready_mode"],
+    scripture: json["scripture"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -58,8 +82,16 @@ class UserModel {
     "is_subscribed": isSubscribed,
     "is_verified": isVerified,
     "role": role,
+    "created_at": createdAt.toIso8601String(),
     "profile": profile.toJson(),
     "images": List<dynamic>.from(images.map((x) => x.toJson())),
+    "notification_on_new_match": notificationOnNewMatch,
+    "notification_on_new_message": notificationOnNewMessage,
+    "notification_on_new_prayer": notificationOnNewPrayer,
+    "show_age": showAge,
+    "show_location": showLocation,
+    "show_online_status": showOnlineStatus,
+    "date_ready_mode": dateReadyMode,
     "scripture": scripture,
   };
 }
@@ -90,6 +122,8 @@ class Image {
 
 class Profile {
   int id;
+  DateTime createdAt;
+  DateTime updatedAt;
   String bio;
   List<String> hobbies;
   String gender;
@@ -109,6 +143,8 @@ class Profile {
 
   Profile({
     required this.id,
+    required this.createdAt,
+    required this.updatedAt,
     required this.bio,
     required this.hobbies,
     required this.gender,
@@ -129,6 +165,8 @@ class Profile {
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
     id: json["id"],
+    createdAt: DateTime.parse(json["created_at"]),
+    updatedAt: DateTime.parse(json["updated_at"]),
     bio: json["bio"],
     hobbies: List<String>.from(json["hobbies"].map((x) => x)),
     gender: json["gender"],
@@ -149,6 +187,8 @@ class Profile {
 
   Map<String, dynamic> toJson() => {
     "id": id,
+    "created_at": createdAt.toIso8601String(),
+    "updated_at": updatedAt.toIso8601String(),
     "bio": bio,
     "hobbies": List<dynamic>.from(hobbies.map((x) => x)),
     "gender": gender,

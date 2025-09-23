@@ -19,10 +19,10 @@ import 'package:christian_dating_app/features/prayer/presentation/screen/create_
 import 'package:christian_dating_app/features/prayer/presentation/screen/prayer_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/block_list.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/edit_profile.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/change_password.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/change_password.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/community_guideline.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/pribacy_policy.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/settings.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/settings.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/settings/terms_condition.dart';
 import 'package:christian_dating_app/view/home_navigator/profile/subscription.dart';
 import 'package:christian_dating_app/view/splash_screen.dart';

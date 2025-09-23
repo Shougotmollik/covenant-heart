@@ -1,7 +1,6 @@
-
 import 'dart:developer';
 import 'dart:typed_data';
-
+import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/complete_profile_model.dart';
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
@@ -81,13 +80,12 @@ class AuthRepositoryImpl implements AuthRepository {
         ),
       );
       if (response.statusCode == 200) {
-
         final loginResponse = LoginResponse.fromJson(response.data);
+
           appPreferences.saveCredentials(
             accessToken: loginResponse.accessToken,
             refreshToken: loginResponse.refreshToken,
           );
-
         tokenManager.setToken(
           TokenStore(
             accessToken: loginResponse.accessToken,
@@ -167,8 +165,6 @@ class AuthRepositoryImpl implements AuthRepository {
 
   }
 
-
-
   @override
   Future<Either<Failure, String>> verifyOtp(String userId, String otpCode)async {
 
@@ -188,6 +184,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ErrorHandler.handle(error).failure);
     }
   }
+
   @override
   Future<Either<Failure, String>> resendOTP(String userId) async {
     try {
@@ -206,11 +203,6 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ErrorHandler.handle(error).failure);
     }
   }
-
-
-
-
-
 
   @override
   Future<Either<Failure, String>> resetPassword(String userID, String secretKey, String newPassword) async{
@@ -235,6 +227,60 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ErrorHandler.handle(error).failure);
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> settingsToggleUpdate(String settingKey, bool newValue) async{
+
+    try {
+      final response = await _apiService.post(
+        endPoint: "user/update-settings/",
+        requiresToken: true,
+        data: {
+          settingKey: newValue,
+        },
+      );
+      if (response.statusCode == 201) {
+        return Right(true);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, String>> changePassword(ChangePasswordDto changePasswordDto) async{
+
+    try {
+      final response = await _apiService.post(
+        endPoint: "auth/change-password/",
+        requiresToken: true,
+        data: changePasswordDto.toJson(),
+      );
+      if (response.statusCode == 200) {
+        return Right(response.data["message"]);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, bool>> logOut() async{
+    try {
+      await appPreferences.clearCredentials();
+      return Right(true);
+    } catch (error) {
+      log(error.toString());
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
 
 
 

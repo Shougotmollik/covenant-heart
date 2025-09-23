@@ -52,7 +52,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final authProvider=context.watch<AuthProvider>();
     final homeProvider=context.watch<HomeProvider>();
-
     final size=MediaQuery.sizeOf(context);
 
     return Container(
@@ -101,6 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(color: AppColors.text, fontSize: 16.sp),
               ),
             ),
+
+
+
             // Padding(
             //   padding: EdgeInsets.symmetric(horizontal: 20.w),
             //   child: Text(
@@ -112,6 +114,9 @@ class _HomeScreenState extends State<HomeScreen> {
             //     ),
             //   ),
             // ),
+
+
+
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(

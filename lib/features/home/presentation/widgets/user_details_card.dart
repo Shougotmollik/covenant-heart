@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../auth/presentation/provider/auth_provider.dart';
 import '../../data/model/profile_card_model.dart';
 
 class UserDetailsCard extends StatefulWidget {
@@ -58,10 +60,11 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
     });
   }
 
-  List<String> chipList = ["Music", "Cooking", "Reading"];
 
   @override
   Widget build(BuildContext context) {
+
+    final authProvider=context.watch<AuthProvider>();
     return GestureDetector(
       onTapUp: (details) => _handleTap(details, context),
       child: ClipRRect(
@@ -137,21 +140,22 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "${widget.profileCardModel.fullName}, ${widget.profileCardModel.age}",
+                      "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
+
+                    authProvider.userModel!.showLocation?  Text(
                       "${widget.profileCardModel.location}",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
-                    ),
+                    ):SizedBox.shrink(),
                     Text(
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
                       style: TextStyle(
@@ -166,7 +170,7 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 10,
                       children: [
-                        ...chipList.map(
+                        ...widget.profileCardModel.hobbies.map(
                               (text) => Container(
                             padding: EdgeInsets.all(5),
                             decoration: BoxDecoration(

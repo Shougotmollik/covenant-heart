@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:christian_dating_app/core/network/failure.dart';
 import 'package:christian_dating_app/features/match/data/model/like_request_user_model.dart';
 import 'package:christian_dating_app/features/match/data/model/match_user_model.dart';
@@ -80,17 +82,17 @@ class MatchRepositoryImpl implements MatchRepository{
   Future<Either<Failure, bool>> acceptLikeRequest(int id)async {
 
     try{
-
-      final response = await _apiService.post(
+      final response = await _apiService.put(
         endPoint: "match/accept-request/$id/",
         requiresToken: true,
       );
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200) {
         return Right(true);
       } else {
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
+      log(error.toString());
       return Left(ErrorHandler.handle(error).failure);
     }
 

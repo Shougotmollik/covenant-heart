@@ -119,7 +119,7 @@ extension CompleteProfileFormData on CompleteProfileModel {
     final formMap = <String, dynamic>{
       'user_id': userId,
       'profile_data': jsonEncode(profileData?.toJson()),
-      'pre_date_questions_and_answers': questionAndAnswer?.map((qa) => qa.toJson()).toList(),
+      'pre_date_questions_and_answers': jsonEncode(questionAndAnswer?.map((qa) => qa.toJson()).toList()),
     };
 
     if (verificationPhoto != null) {

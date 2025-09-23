@@ -3,7 +3,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:christian_dating_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+import '../../../auth/presentation/provider/auth_provider.dart';
 import '../../data/model/profile_card_model.dart';
 
 class SwipeCard extends StatefulWidget {
@@ -75,6 +77,11 @@ class _SwipeCardState extends State<SwipeCard> {
 
   @override
   Widget build(BuildContext context) {
+
+
+   final authProvider=context.watch<AuthProvider>();
+
+
     return GestureDetector(
       onTapUp: (details) => _handleTap(details, context),
       child: ClipRRect(
@@ -152,7 +159,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     GestureDetector(
                       onTap: widget.onUserTapped,
                       child: Text(
-                        "${widget.profileCardModel.fullName}, ${widget.profileCardModel.age}",
+                        "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 16,
@@ -160,14 +167,15 @@ class _SwipeCardState extends State<SwipeCard> {
                         ),
                       ),
                     ),
-                    Text(
+
+                  authProvider.userModel!.showLocation?  Text(
                       "${widget.profileCardModel.location}",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
-                    ),
+                    ):SizedBox.shrink(),
                     Text(
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
                       style: TextStyle(

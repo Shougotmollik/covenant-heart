@@ -1,5 +1,9 @@
 
 
+import 'package:christian_dating_app/features/message/data/repository/message_repo_impl.dart';
+import 'package:christian_dating_app/features/message/domain/message_repository.dart';
+import 'package:christian_dating_app/features/message/presentation/provider/message_provider.dart';
+import 'package:christian_dating_app/features/message/socket_service.dart';
 import 'package:christian_dating_app/features/prayer/data/repository/prayer_repo_impl.dart';
 import 'package:christian_dating_app/features/prayer/domain/prayer_repository.dart';
 import 'package:christian_dating_app/features/prayer/presentation/provider/prayer_provider.dart';
@@ -66,18 +70,18 @@ Future<void> initServiceLocator() async {
   instance.registerFactory<PrayerRepository>(() => PrayerRepositoryImpl(instance()));
   instance.registerFactory<PrayerRepositoryImpl>(() => PrayerRepositoryImpl(instance()));
 
-  // instance.registerFactory<ChatRepository>(() => ChatRepositoryImpl(instance()));
-  // instance.registerFactory<ChatRepositoryImpl>(() => ChatRepositoryImpl(instance()));
+  instance.registerFactory<MessageRepository>(() => MessageRepoImpl(instance()));
+  instance.registerFactory<MessageRepoImpl>(() => MessageRepoImpl(instance()));
 
 
-  // instance.registerLazySingleton<WebSocketService>(() => WebSocketService());
-  // instance.registerLazySingleton<GlobalSocketService>(() => GlobalSocketService());
+  instance.registerLazySingleton<SocketService>(() => SocketService());
+
 
   // Register Providers
-  instance.registerLazySingleton<AuthProvider>(() => AuthProvider(authRepository: instance()));
+  instance.registerLazySingleton<AuthProvider>(() => AuthProvider(authRepository: instance(),socketService: instance()));
   instance.registerLazySingleton<HomeProvider>(() => HomeProvider(instance()));
   instance.registerLazySingleton<MatchProvider>(() => MatchProvider(instance()));
   instance.registerLazySingleton<PrayerProvider>(() => PrayerProvider(instance()));
-  // instance.registerLazySingleton<ChatProvider>(() => ChatProvider( chatRepository:  instance(), webSocketService: instance(), appPreferences: instance()));
+  instance.registerLazySingleton<MessageProvider>(() => MessageProvider( messageRepository: instance()));
 }
 

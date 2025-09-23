@@ -55,7 +55,7 @@ class _MyPrayerScreenState extends State<MyPrayerScreen> {
         children: [
           Text(
             'No Prayer Available !',
-            style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.normal),
             textAlign: TextAlign.center,
           ),
         ],

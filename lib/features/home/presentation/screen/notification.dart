@@ -97,10 +97,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   ? Center(
                       child: Text(
                         'No notifications found',
-                        style: TextStyle(
-                          color: AppColors.hintText,
-                          fontSize: 16.sp,
-                        ),
+                        style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.normal),
                       ),
                     )
                   : ListView.builder(

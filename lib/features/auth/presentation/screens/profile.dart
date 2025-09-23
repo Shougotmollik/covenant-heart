@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
@@ -121,7 +123,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _dateReadyMode() {
+  Widget _dateReadyMode( AuthProvider authProvider) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(12.w),
@@ -159,7 +161,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           SizedBox(width: 12.w),
-          CustomSwitch(),
+          CustomSwitch(
+            value: authProvider.userModel!.dateReadyMode,
+            onToggle: (newValue) {
+              log(newValue.toString());
+              return authProvider.settingsToggleUpdate('date_ready_mode', newValue);
+            },
+          ),
         ],
       ),
     );
@@ -298,7 +306,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             //SafeArea(bottom: false, child: SizedBox(height: 36.h)),
             _mainProfileContainer(authProvider.userModel! ),
             SizedBox(height: 24.h),
-            _dateReadyMode(),
+            _dateReadyMode(authProvider),
             SizedBox(height: 24.h),
             _subscriptionWidget(),
             SizedBox(height: 24.h),

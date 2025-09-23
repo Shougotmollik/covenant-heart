@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import '../../../../core/network/failure.dart';
@@ -17,7 +18,7 @@ abstract class AuthRepository{
   Future<Either<Failure, String>>  verifyOtp(String userId, String otpCode);
   Future<Either<Failure, String>>  resendOTP(String userId);
   Future<Either<Failure, String>>  resetPassword(String userID,String secretKey, String newPassword);
-
-
-
+  Future <Either<Failure,bool>>    settingsToggleUpdate(String settingKey, bool newValue);
+  Future <Either<Failure,String>>    changePassword(ChangePasswordDto changePasswordDto);
+  Future <Either<Failure,bool>>    logOut();
 }
