@@ -47,6 +47,8 @@ class _HomeNavigatorState extends State<HomeNavigator> {
       },
       child: Scaffold(
 
+        backgroundColor: AppColors.surface,
+
         body: SafeArea(
           child: Container(
             width: double.infinity,

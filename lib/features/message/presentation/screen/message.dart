@@ -110,12 +110,12 @@ class _ChatTileState extends State<ChatTile> {
   Widget build(BuildContext context) {
     return ListTile(
       onTap: () {
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (_) => ConversationScreen(name: name, imageUrl: imageUrl),
-        //   ),
-        // );
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ConversationScreen(name: widget.inbox.chatUser.name, imageUrl:widget.inbox.chatUser.photo, inboxID:widget.inbox.inboxId, id:  widget.inbox.id,),
+          ),
+        );
       },
       contentPadding: EdgeInsets.symmetric(vertical: 8.h),
       leading: Container(

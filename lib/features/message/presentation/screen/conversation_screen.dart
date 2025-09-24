@@ -1,20 +1,29 @@
-import 'package:christian_dating_app/routes.dart';
+import 'dart:developer';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:christian_dating_app/features/message/presentation/provider/message_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'dart:math' as math;
-
 import 'package:flutter_svg/svg.dart';
-
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
+import 'package:intl/intl.dart';
+
+import '../widgets/script_bottom_sheet.dart';
 
 class ConversationScreen extends StatefulWidget {
   final String name;
   final String imageUrl;
+  final String inboxID;
+  final int id;
 
   const ConversationScreen({
     super.key,
     required this.name,
     required this.imageUrl,
+    required this.inboxID,
+    required this.id,
   });
 
   @override
@@ -22,140 +31,50 @@ class ConversationScreen extends StatefulWidget {
 }
 
 class _ConversationScreenState extends State<ConversationScreen> {
-  final List<Map<String, dynamic>> messages = [
-    {
-      'text':
-          'Hi Jake, how are you? I saw on the app that we’ve crossed paths several times this week.',
-      'isMe': false,
-      'time': DateTime.now().subtract(const Duration(minutes: 15)),
-    },
-    {
-      'text': 'Hi! How are you? We’ve crossed paths several times this week.',
-      'isMe': true,
-      'time': DateTime.now().subtract(const Duration(minutes: 14)),
-    },
-  ];
-
   final TextEditingController _controller = TextEditingController();
-  final FocusNode _focusNode = FocusNode();
+  int? userID;
 
   @override
   void initState() {
     super.initState();
+    final messageProvider = context.read<MessageProvider>();
+    userID = context.read<AuthProvider>().userModel!.userId;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _focusNode.requestFocus();
+      messageProvider.clearMessages();
+      messageProvider.retrieveMessages(widget.inboxID);
     });
+  }
+
+  String formatChatTimestamp(DateTime dateTime) {
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+
+    if (difference.inDays == 0 && dateTime.day == now.day) {
+      return DateFormat('h:mm a').format(dateTime);
+    } else if (difference.inDays == 1) {
+      return "Yesterday, ${DateFormat('h:mm a').format(dateTime)}";
+    } else if (difference.inDays < 7) {
+      return DateFormat('EEE, h:mm a').format(dateTime);
+    } else {
+      return DateFormat('MMM d, h:mm a').format(dateTime);
+    }
   }
 
   @override
   void dispose() {
     _controller.dispose();
-    _focusNode.dispose();
     super.dispose();
   }
 
-  void _sendMessage() {
-    if (_controller.text.trim().isEmpty) return;
-
-    setState(() {
-      messages.add({
-        'text': _controller.text.trim(),
-        'isMe': true,
-        'time': DateTime.now(),
-      });
-    });
-
-    _controller.clear();
-    _focusNode.requestFocus();
-  }
-
-  void _showOptionsDialog() {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          elevation: 8,
-          backgroundColor: Theme.of(context).colorScheme.surface,
-          insetPadding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-          child: Container(
-            padding: EdgeInsets.symmetric(vertical: 8.h),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 6.h,
-                    horizontal: 10.w,
-                  ),
-                ),
-                ListTile(
-                  leading: Icon(Icons.person, size: 24.sp),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 4.h,
-                  ),
-                  title: Text(
-                    'View Profile',
-                    style: TextStyle(fontSize: 16.sp),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('View Profile clicked')),
-                    );
-                  },
-                ),
-                ListTile(
-                  leading: Icon(Icons.block, size: 24.sp),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 4.h,
-                  ),
-                  title: Text('Block', style: TextStyle(fontSize: 16.sp)),
-                  onTap: () {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Block clicked')),
-                    );
-                  },
-                ),
-                ListTile(
-                  leading: Icon(Icons.delete, size: 24.sp, color: Colors.red),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 20.w,
-                    vertical: 4.h,
-                  ),
-                  title: Text(
-                    'Delete',
-                    style: TextStyle(fontSize: 16.sp, color: Colors.red),
-                  ),
-                  onTap: () {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Delete clicked')),
-                    );
-                  },
-                ),
-                SizedBox(height: 8.h),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _header() {
+  Widget _header(MessageProvider messageProvider) {
     return SafeArea(
       bottom: false,
       child: Row(
         children: [
           GestureDetector(
             onTap: () {
-              myRoutes.pop();
+              messageProvider.leaveChat(widget.inboxID);
+              context.pop();
             },
             child: Icon(Icons.arrow_back_ios_rounded, size: 20.w),
           ),
@@ -173,7 +92,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 shape: BoxShape.circle,
               ),
               child: CircleAvatar(
-                backgroundImage: NetworkImage(widget.imageUrl),
+                backgroundImage: CachedNetworkImageProvider(widget.imageUrl),
                 radius: 19.r,
               ),
             ),
@@ -211,13 +130,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
               ],
             ),
           ),
-          Icon(Icons.more_vert_rounded, size: 24.w, color: AppColors.hintText),
         ],
       ),
     );
   }
 
-  Widget _messageBox() {
+  Widget _messageBox(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(top: 6.h),
       child: SafeArea(
@@ -237,7 +155,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     Expanded(
                       child: TextField(
                         controller: _controller,
-                        focusNode: _focusNode,
                         decoration: InputDecoration(
                           isDense: true,
                           hintText: 'message...',
@@ -257,10 +174,21 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       ),
                     ),
                     SizedBox(width: 12.w),
-                    SvgPicture.asset(
-                      'assets/icons/sent.svg',
-                      width: 24.w,
-                      height: 24.w,
+                    InkWell(
+                      onTap: () {
+                        if (_controller.text.trim().isEmpty) return;
+                        context.read<MessageProvider>().sendMessage(
+                          _controller.text.trim(),
+                          widget.id,
+                          "Text",
+                        );
+                        _controller.clear();
+                      },
+                      child: SvgPicture.asset(
+                        'assets/icons/sent.svg',
+                        width: 24.w,
+                        height: 24.w,
+                      ),
                     ),
                     SizedBox(width: 12.w),
                   ],
@@ -268,10 +196,30 @@ class _ConversationScreenState extends State<ConversationScreen> {
               ),
             ),
             SizedBox(width: 12.w),
-            SvgPicture.asset(
-              'assets/icons/options.svg',
-              width: 24.w,
-              height: 24.w,
+            InkWell(
+              onTap: () {
+                showModalBottomSheet(
+                  // isDismissible: false,
+                  // enableDrag: false,
+                  isScrollControlled: true,
+                  context: context,
+                  backgroundColor: AppColors.surface,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                  elevation: 5,
+                  builder: (context) {
+                    return ScriptBottomSheet(id: widget.id,);
+                  },
+                );
+              },
+              child: SvgPicture.asset(
+                'assets/icons/options.svg',
+                width: 24.w,
+                height: 24.w,
+              ),
             ),
           ],
         ),
@@ -281,76 +229,93 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final messageProvider = context.watch<MessageProvider>();
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: AppColors.surface,
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          children: [
-            _header(),
-            Expanded(
-              child: Container(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      SizedBox(height: 36.h),
-                      ...messages.map((msg) {
-                        return Align(
-                          alignment: msg['isMe']
-                              ? Alignment.centerRight
-                              : Alignment.centerLeft,
-                          child: Column(
-                            crossAxisAlignment: msg['isMe']
-                                ? CrossAxisAlignment.end
-                                : CrossAxisAlignment.start,
-                            children: [
-                              Container(
+      backgroundColor: AppColors.surface,
+      body: Builder(
+        builder: (BuildContext newContext) {
+          return Container(
+            width: double.infinity,
+            height: double.infinity,
+            color: AppColors.surface,
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Column(
+              children: [
+                _header(messageProvider),
+                Expanded(
+                  child: messageProvider.messageLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : messageProvider.messageError.isNotEmpty
+                      ? Center(child: Text(messageProvider.messageError))
+                      : messageProvider.messages.isEmpty
+                      ? const Center(child: Text("No messages yet. Say hi!"))
+                      : ListView.builder(
+                          reverse: true,
+                          padding: EdgeInsets.zero,
+                          itemCount: messageProvider.messages.length,
+                          itemBuilder: (context, index) {
+                            final msg = messageProvider.messages[index];
+                            return Align(
+                              alignment: msg.sender.id == userID
+                                  ? Alignment.centerRight
+                                  : Alignment.centerLeft,
+                              child: ConstrainedBox(
                                 constraints: BoxConstraints(
                                   maxWidth:
-                                      MediaQuery.of(context).size.width * 0.65,
+                                      MediaQuery.of(context).size.width * 0.6,
                                 ),
-                                margin: EdgeInsets.symmetric(vertical: 6.h),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 12.w,
-                                  vertical: 10.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: msg['isMe']
-                                      ? Color(0xffFFFFFF)
-                                      : Color(0xffFDDDBA),
-                                  borderRadius: BorderRadius.circular(15.r),
-                                ),
-                                child: Text(
-                                  msg['text'],
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    color: AppColors.text,
-                                    height: 1.6,
+                                child: Container(
+                                  margin: EdgeInsets.symmetric(vertical: 6.h),
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12.w,
+                                    vertical: 10.h,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: msg.sender.id == userID
+                                        ? Colors.white.withValues(alpha: 0.5)
+                                        : const Color(
+                                            0xFFFDDDBA,
+                                          ).withValues(alpha: 0.5),
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: msg.sender.id == userID
+                                        ? CrossAxisAlignment.end
+                                        : CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        msg.text,
+                                        style: TextStyle(
+                                          fontSize: 16.sp,
+                                          color: const Color(0xFF181818),
+                                        ),
+                                      ),
+                                      SizedBox(height: 4.h),
+                                      Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            formatChatTimestamp(msg.timestamp),
+                                            style: TextStyle(
+                                              fontSize: 10.sp,
+                                              color: const Color(0xFF181818),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
-                              Text(
-                                "${msg['time'].hour.toString().padLeft(2, '0')}:${msg['time'].minute.toString().padLeft(2, '0')}",
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: AppColors.hintText,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      }).toList(),
-                    ],
-                  ),
+                            );
+                          },
+                        ),
                 ),
-              ),
+                _messageBox(newContext),
+              ],
             ),
-            _messageBox(),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

@@ -51,6 +51,7 @@ class MatchRepositoryImpl implements MatchRepository{
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
+      log(error.toString());
       return Left(ErrorHandler.handle(error).failure);
     }
   }

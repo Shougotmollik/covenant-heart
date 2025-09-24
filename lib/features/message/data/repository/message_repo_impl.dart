@@ -1,5 +1,7 @@
 import 'package:christian_dating_app/core/network/failure.dart';
 import 'package:christian_dating_app/features/message/data/model/chat_user_model.dart';
+import 'package:christian_dating_app/features/message/data/model/message_model.dart';
+import 'package:christian_dating_app/features/message/data/model/scripture_model.dart';
 import 'package:christian_dating_app/features/message/domain/message_repository.dart';
 import 'package:dartz/dartz.dart';
 
@@ -30,8 +32,44 @@ class MessageRepoImpl implements MessageRepository{
     }
   }
 
+  @override
+  Future<Either<Failure, List<Message>>> retrieveMessages( String inboxID)async {
+    try{
+      final response = await apiService.get(
+        endPoint: "chat/messages/$inboxID/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> data = response.data["messages"];
+        final messages = data.map((e) => Message.fromJson(e)).toList();
+        return Right(messages);
 
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
 
+  @override
+  Future<Either<Failure, List<ScriptureModel>>> getScripture(String key) async{
+    try{
+      final response = await apiService.get(
+        endPoint: "scripture/get-verses/?key=$key",
+        requiresToken: false,
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> data = response.data;
+        final scriptures = data.map((e) => ScriptureModel.fromJson(e)).toList();
+        return Right(scriptures);
+      } else {
+        return Left(Failure(response.statusCode!, response.data));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
 
 
 

@@ -82,6 +82,6 @@ Future<void> initServiceLocator() async {
   instance.registerLazySingleton<HomeProvider>(() => HomeProvider(instance()));
   instance.registerLazySingleton<MatchProvider>(() => MatchProvider(instance()));
   instance.registerLazySingleton<PrayerProvider>(() => PrayerProvider(instance()));
-  instance.registerLazySingleton<MessageProvider>(() => MessageProvider( messageRepository: instance()));
+  instance.registerLazySingleton<MessageProvider>(() => MessageProvider( messageRepository: instance(),socketService: instance()));
 }
 

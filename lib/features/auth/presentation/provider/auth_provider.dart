@@ -184,6 +184,7 @@ class AuthProvider extends ChangeNotifier {
         final token =  _signInResponse?.accessToken;
         if (token != null) {
           socketService.connect(token);
+
         }
         notifyListeners();
       },

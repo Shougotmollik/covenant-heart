@@ -45,6 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
           final token = _appPrefs.accessToken;
           if (token != null) {
            _socketService.connect(token);
+
           }
           if(mounted){
           context.go(CustomRouts.home);
