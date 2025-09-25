@@ -27,21 +27,19 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   void initState() {
     super.initState();
   }
-  //
-  // @override
-  // void dispose() {
-  //   _confirmPasswordController.dispose();
-  //   _newPasswordController.dispose();
-  //   _confirmPasswordController.dispose();
-  //   super.dispose();
-  // }
+
+  @override
+  void dispose() {
+    _currentPasswordController.dispose();
+    _newPasswordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
 
 
   String? _oldPasswordError;
   String?  _newPasswordError;
   String? _confirmPasswordError;
-
-
 
 
 
@@ -106,9 +104,24 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     return;
                   }
 
+                  if (_newPasswordController.text==_currentPasswordController.text) {
+                    setState(() {
+                      _newPasswordError = 'New password cannot be the same';
+                    });
+
+                    Future.delayed(const Duration(seconds: 2), () {
+                      setState(() {
+                        _newPasswordError = null;
+                      });
+                    });
+
+                    return;
+                  }
+
+
                   if (_newPasswordController.text.isEmpty) {
                     setState(() {
-                      _newPasswordError = '* Please enter your new password';
+                      _newPasswordError = 'Please enter your new password';
                     });
 
                     Future.delayed(const Duration(seconds: 2), () {
@@ -122,7 +135,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                   if (_confirmPasswordController.text.isEmpty) {
                     setState(() {
-                      _confirmPasswordError = '* Please confirm your new password';
+                      _confirmPasswordError = 'Please confirm your new password';
                     });
 
                     Future.delayed(const Duration(seconds: 2), () {
@@ -136,7 +149,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
                   if (_newPasswordController.text != _confirmPasswordController.text) {
                     setState(() {
-                      _confirmPasswordError = '* Passwords do not match';
+                      _confirmPasswordError = 'Passwords do not match';
                     });
 
                     Future.delayed(const Duration(seconds: 2), () {

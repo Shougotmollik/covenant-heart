@@ -98,37 +98,202 @@ class _ConversationScreenState extends State<ConversationScreen> {
             ),
           ),
           SizedBox(width: 10.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.name,
-                  style: TextStyle(
-                    color: AppColors.text,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w600,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                widget.name,
+                style: TextStyle(
+                  color: AppColors.text,
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Row(
+                children: [
+                  Container(
+                    width: 8.r,
+                    height: 8.r,
+                    decoration: const BoxDecoration(
+                      color: Colors.green,
+                      shape: BoxShape.circle,
+                    ),
                   ),
-                ),
-                Row(
-                  children: [
-                    Container(
-                      width: 8.r,
-                      height: 8.r,
-                      decoration: const BoxDecoration(
-                        color: Colors.green,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    SizedBox(width: 4.w),
-                    Text(
-                      "Online",
-                      style: TextStyle(fontSize: 12.sp, color: Colors.black54),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                  SizedBox(width: 4.w),
+                  Text(
+                    "Online",
+                    style: TextStyle(fontSize: 12.sp, color: Colors.black54),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Spacer(),
+
+          PopupMenuButton(
+            itemBuilder:
+                (context) => [
+              PopupMenuItem(value: 1, child: Text("View Profile")),
+
+                PopupMenuItem(value: 2, child: Text("Block")),
+            ],
+            onSelected: (value) {
+              if(value==1){
+              //  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewProfile(userId: widget.chatListModel.chatUser.userId),));
+              }
+
+              if(value==2){
+                // showDialog(
+                //   context: context,
+                //   builder: (context) {
+                //     return StatefulBuilder(
+                //         builder: (context,setState) {
+                //           final ChatProvider chatProviders = context.watch<ChatProvider>();
+                //           return AlertDialog(
+                //             backgroundColor: Colors.white,
+                //             shape: RoundedRectangleBorder(
+                //               borderRadius: BorderRadius.circular(15),
+                //             ),
+                //             title: Column(
+                //               mainAxisSize: MainAxisSize.min,
+                //               children: [
+                //                 Text(
+                //                   "Block",
+                //                   textAlign: TextAlign.center,
+                //                   style: TextStyle(
+                //                     fontSize: 20,
+                //                     fontWeight: FontWeight.w500,
+                //                   ),
+                //                 ),
+                //                 const SizedBox(height: 8),
+                //                 Divider(height: 1, color: Colors.grey.shade300),
+                //               ],
+                //             ),
+                //             content:
+                //             chatProviders.isBlockLoading ||chatProviders.isUnBlockLoading ?SizedBox(
+                //               height: 30,
+                //               child: Center(child: CircularProgressIndicator(),),
+                //             ):
+                //
+                //             Text(
+                //               "Are you sure you want to ${widget.chatListModel.blocked? "Unblock":"Block"}?",
+                //               textAlign: TextAlign.center,
+                //               style: TextStyle(
+                //                 fontSize: 18,
+                //                 fontWeight: FontWeight.w400,
+                //               ),
+                //             ),
+                //             actionsAlignment: MainAxisAlignment.spaceEvenly,
+                //             actions: [
+                //               Row(
+                //                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                //                 children: [
+                //                   TextButton(
+                //                     onPressed: () => Navigator.of(context).pop(),
+                //                     child: Container(
+                //                       height: 48.h,
+                //                       width: 100.w,
+                //                       padding: const EdgeInsets.all(
+                //                         1.5,
+                //                       ), // border thickness
+                //                       decoration: BoxDecoration(
+                //                         borderRadius: BorderRadius.circular(30),
+                //                         gradient: const LinearGradient(
+                //                           colors: [
+                //                             Color(0xFFFAB558),
+                //                             Color(0xFFD30579),
+                //                           ],
+                //                         ),
+                //                       ),
+                //                       child: Container(
+                //                         decoration: BoxDecoration(
+                //                           color: Colors.white,
+                //                           borderRadius: BorderRadius.circular(30),
+                //                         ),
+                //                         child: Center(
+                //                           child: Text(
+                //                             "Cancel",
+                //                             style: TextStyle(
+                //                               fontWeight: FontWeight.w500,
+                //                               fontSize: 14,
+                //                               foreground:
+                //                               Paint()
+                //                                 ..shader = const LinearGradient(
+                //                                   colors: [
+                //                                     Color(0xFFFAB558),
+                //                                     Color(0xFFD30579),
+                //                                   ],
+                //                                 ).createShader(
+                //                                   Rect.fromLTWH(0, 0, 100, 20),
+                //                                 ),
+                //                             ),
+                //                           ),
+                //                         ),
+                //                       ),
+                //                     ),
+                //                   ),
+                //                   TextButton(
+                //                     onPressed: ()async {
+                //                       if(widget.chatListModel.blocked){
+                //                         await  context.read<ChatProvider>().unblockUser(widget.chatListModel.id).then((value) {
+                //                           if(chatProvider.unBlockingError.isNotEmpty ){
+                //                             Navigator.pop(context);
+                //                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(chatProvider.unBlockingError)));
+                //                             chatProvider.clearUnblockState();
+                //                           }else{
+                //                             Navigator.pop(context);
+                //                             Navigator.pop(context);
+                //                           }
+                //                         },);
+                //                       }else{
+                //                         await  context.read<ChatProvider>().blockUser(widget.chatListModel.id).then((value) {
+                //                           if(chatProvider.blockingError.isNotEmpty ){
+                //                             Navigator.pop(context);
+                //                             ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(chatProvider.blockingError)));
+                //                             chatProvider.clearBlockState();
+                //                           }else{
+                //                             Navigator.pop(context);
+                //                             Navigator.pop(context);
+                //                           }
+                //                         },);
+                //                       }
+                //
+                //
+                //                     },
+                //                     child: Container(
+                //                       height: 48.h,
+                //                       width: 100.w,
+                //                       decoration: BoxDecoration(
+                //                         borderRadius: BorderRadius.circular(30),
+                //                         gradient: const LinearGradient(
+                //                           colors: [
+                //                             Color(0xFFD30579),
+                //                             Color(0xFFFAB558),
+                //                           ],
+                //                         ),
+                //                       ),
+                //                       child: Center(
+                //                         child: const Text(
+                //                           "Yes",
+                //                           style: TextStyle(
+                //                             fontSize: 16,
+                //                             fontWeight: FontWeight.bold,
+                //                             color: Colors.white,
+                //                           ),
+                //                         ),
+                //                       ),
+                //                     ),
+                //                   ),
+                //                 ],
+                //               ),
+                //             ],
+                //           );
+                //         }
+                //     );
+                //   },
+                // );
+              }
+            },
           ),
         ],
       ),
@@ -191,6 +356,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       ),
                     ),
                     SizedBox(width: 12.w),
+
                   ],
                 ),
               ),
@@ -219,6 +385,98 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 'assets/icons/options.svg',
                 width: 24.w,
                 height: 24.w,
+              ),
+            ),
+            SizedBox(width: 8.w),
+            InkWell(
+              onTap: () {
+                showModalBottomSheet(
+                  isScrollControlled: true,
+                  context: context,
+                  backgroundColor: AppColors.surface,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                  elevation: 5,
+                  builder: (context) {
+                    return Container(
+                      //height: MediaQuery.sizeOf(context).height*0.4,
+                      width: double.infinity,
+                      padding:  EdgeInsets.all(20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 10,
+                        children: [
+                          Container(
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: AppColors.border, width: 2),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: ListTile(title:  Text("🍵Meet a Coffee"),onTap: () {
+                                  context.read<MessageProvider>().sendMessage(
+                                    "🍵Meet a Coffee",
+                                    widget.id,
+                                    "Text",
+                                  );
+                                  context.pop();
+                                },)
+                            ),
+
+                          Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.border, width: 2),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: ListTile(title:  Text("😊 Grab a sweet treat"),onTap: () {
+                                context.read<MessageProvider>().sendMessage(
+                                  "😊 Grab a sweet treat",
+                                  widget.id,
+                                  "Text",
+                                );
+                                context.pop();
+
+                              },)),
+                          Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.border, width: 2),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+
+                              child: ListTile(title:  Text(" 🙌 Visit a new restaurant"),onTap: () {
+                                context.read<MessageProvider>().sendMessage(
+                                  "🙌 Visit a new restaurant",
+                                  widget.id,
+                                  "Text",
+                                );
+                                context.pop();
+                              },)),
+                          Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.border, width: 2),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: ListTile(title:  Text("🧳Go for a scenic stroll"),onTap: () {
+                                context.read<MessageProvider>().sendMessage(
+                                  "🧳Go for a scenic stroll",
+                                  widget.id,
+                                  "Text",
+                                );
+                                context.pop();
+
+                              },)),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              child: SvgPicture.asset(
+                'assets/icons/attachment_outline.svg',
+                width: 24.w,
+                height: 24.w,
+                colorFilter:  ColorFilter.mode(Color(0xFF8B8A8A), BlendMode.srcIn),
               ),
             ),
           ],
@@ -262,7 +520,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               child: ConstrainedBox(
                                 constraints: BoxConstraints(
                                   maxWidth:
-                                      MediaQuery.of(context).size.width * 0.6,
+                                      MediaQuery.of(context).size.width * 0.8,
                                 ),
                                 child: Container(
                                   margin: EdgeInsets.symmetric(vertical: 6.h),
@@ -283,13 +541,26 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                         ? CrossAxisAlignment.end
                                         : CrossAxisAlignment.start,
                                     children: [
+
+                                      msg.messageType=="Text"?
                                       Text(
                                         msg.text,
                                         style: TextStyle(
                                           fontSize: 16.sp,
                                           color: const Color(0xFF181818),
                                         ),
-                                      ),
+                                      ):
+                                      Text(
+                                        msg.text,
+                                        style: TextStyle(
+                                          fontSize: 16.sp,
+                                          color: const Color(0xFF181818),
+                                          fontStyle: FontStyle.italic,
+                                          fontWeight: FontWeight.w500
+                                        ),
+                                      )
+
+                                      ,
                                       SizedBox(height: 4.h),
                                       Row(
                                         mainAxisSize: MainAxisSize.min,

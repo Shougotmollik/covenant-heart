@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -10,6 +12,7 @@ import 'package:provider/provider.dart';
 
 import '../../data/model/complete_profile_model.dart';
 import '../provider/auth_provider.dart';
+import '../widgets/suggestion_text_formfield.dart';
 
 class CompletePreferenceScreen extends StatefulWidget {
   const CompletePreferenceScreen({super.key});
@@ -52,7 +55,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
 
   List<String> _fashionOptions = ['Casual', 'Formal', 'Trendy', 'Classic'];
 
-  String? _selectedFaithLevelOption;
+  TextEditingController _faithLevelController = TextEditingController();
+  TextEditingController _faithCrunchLevelController = TextEditingController();
 
   List<String> _faithLevelOptions = [
     'Very Strong',
@@ -171,32 +175,58 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                     ],
                   ),
                   _titleWidget('Faith Level'),
-                  CustomDropDown(
-                    selectedOption: _selectedFaithLevelOption,
-                    options: _faithLevelOptions,
-                    icon: _dropdownArrow(),
-                    onChanged: (value) {
-                      setState(() {
-                        _selectedFaithLevelOption = value!;
-                      });
+                  SuggestionTextField(
+                    suggestions: _faithLevelOptions,
+                    controller: _faithLevelController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Select or write';
+                      }
+                      return null;
                     },
-                    validator: (value) => value == null ? 'Select' : null,
-                    hintText: Text("Select"),
-                  ),
-                  _titleWidget('Faith & Church'),
-                  CustomDropDown(
-                    selectedOption: _selectedFaithChurchOption,
-                    options: _faithChurchOptions,
-                    icon: _dropdownArrow(),
-                    onChanged: (value) {
-                      setState(() {
-                        _selectedFaithChurchOption = value!;
-                      });
-                    },
-                    validator: (value) => value == null ? 'Select' : null,
-                    hintText: Text("Select"),
+
                   ),
 
+
+                  // CustomDropDown(
+                  //   selectedOption: _selectedFaithLevelOption,
+                  //   options: _faithLevelOptions,
+                  //   icon: _dropdownArrow(),
+                  //   onChanged: (value) {
+                  //     setState(() {
+                  //       _selectedFaithLevelOption = value!;
+                  //     });
+                  //   },
+                  //   validator: (value) => value == null ? 'Select' : null,
+                  //   hintText: Text("Select"),
+                  // ),
+
+
+                  _titleWidget('Faith & Church'),
+                  // CustomDropDown(
+                  //   selectedOption: _selectedFaithChurchOption,
+                  //   options: _faithChurchOptions,
+                  //   icon: _dropdownArrow(),
+                  //   onChanged: (value) {
+                  //     setState(() {
+                  //       _selectedFaithChurchOption = value!;
+                  //     });
+                  //   },
+                  //   validator: (value) => value == null ? 'Select' : null,
+                  //   hintText: Text("Select"),
+                  // ),
+
+                  SuggestionTextField(
+                    suggestions: _faithChurchOptions,
+                    controller: _faithCrunchLevelController,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Select or write';
+                      }
+                      return null;
+                    },
+
+                  ),
                   _titleWidget('Relational Intentions'),
                   CustomDropDown(
                     selectedOption: _selectedRelationOption,
@@ -268,6 +298,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                   PrimaryButton(
                     text: 'Save & Continue',
                     onTap: () {
+
+
                       if (_formKey.currentState!.validate()) {
                         final authProvider = context.read<AuthProvider>();
                         final existingProfileData = authProvider.profileData;
@@ -285,8 +317,8 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                           // Data from this screen
                           smokingChoice: _selectedSmokingOption,
                           drinkingChoice: _selectedDrinkingOption,
-                          faithLevel: _selectedFaithLevelOption,
-                          faithAndChurch: _selectedFaithChurchOption,
+                          faithLevel: _faithLevelController.text,
+                          faithAndChurch: _faithCrunchLevelController.text,
                           relationalIntention: _selectedRelationOption,
                           fashionStyle: _selectedFashionOption,
                           physicalActivity: _selectedPhysicalOption,

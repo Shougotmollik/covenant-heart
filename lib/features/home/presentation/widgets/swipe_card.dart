@@ -142,7 +142,7 @@ class _SwipeCardState extends State<SwipeCard> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
-                height: MediaQuery.sizeOf(context).height * 0.25,
+                height: MediaQuery.sizeOf(context).height * 0.27,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.65),
@@ -156,16 +156,35 @@ class _SwipeCardState extends State<SwipeCard> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    GestureDetector(
-                      onTap: widget.onUserTapped,
-                      child: Text(
-                        "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: widget.onUserTapped,
+                          child: Text(
+                            "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
-                      ),
+                        SizedBox(width: 12.h,),
+                        widget.profileCardModel.dateReadyMode?
+                        Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.surface,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          padding:  EdgeInsets.all(5),
+                          child: Text("Date Ready",style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),),
+                        ):SizedBox.shrink(),
+                      ],
                     ),
 
                   authProvider.userModel!.showLocation?  Text(
@@ -176,6 +195,9 @@ class _SwipeCardState extends State<SwipeCard> {
                         fontWeight: FontWeight.w400,
                       ),
                     ):SizedBox.shrink(),
+
+
+
                     Text(
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
                       style: TextStyle(
@@ -201,7 +223,7 @@ class _SwipeCardState extends State<SwipeCard> {
                               text,
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 12,
+                                fontSize: 10,
                               ),
                             ),
                           ),

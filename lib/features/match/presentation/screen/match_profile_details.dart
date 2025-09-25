@@ -148,6 +148,43 @@ class _MatchProfileDetailsState extends State<MatchProfileDetails> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
+                        'Gender',
+                        style: TextStyle(
+                          color: AppColors.text,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      Text(
+                        matchProvider.matchProfileDetails!.gender,
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 14.sp,
+                          height: 1.6,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 24.h),
+                Container(
+                  width: 1.sw - 40.w,
+                  padding: EdgeInsets.all(12.w),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    color: AppColors.containerBg,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Color(0xff242424).withValues(alpha: 0.1),
+                        blurRadius: 20.w,
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
                         'Faith & Lifestyle',
                         style: TextStyle(
                           color: AppColors.text,

@@ -28,7 +28,7 @@ class ProfileCardModel {
   String physicalActivity;
   String photo;
   List<Image> images;
-  bool? dateReadyMode;
+  bool dateReadyMode;
 
   ProfileCardModel({
     required this.userId,
@@ -50,7 +50,7 @@ class ProfileCardModel {
     required this.physicalActivity,
     required this.photo,
     required this.images,
-     this.dateReadyMode =false,
+    required this.dateReadyMode,
   });
 
   factory ProfileCardModel.fromJson(Map<String, dynamic> json) => ProfileCardModel(
@@ -73,7 +73,7 @@ class ProfileCardModel {
     physicalActivity: json["physical_activity"],
     photo: json["photo"],
     images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
-    dateReadyMode: json["date_ready_mode"],
+    dateReadyMode: json["date_ready_mode"]??false,
   );
 
   Map<String, dynamic> toJson() => {
