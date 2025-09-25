@@ -60,6 +60,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
     }
   }
 
+  List <String> predateMessage=[
+    "🍵 Meet a Coffee",
+    "😊 Grab a sweet treat",
+    "🙌 Visit a new restaurant",
+    "🙌 Visit a new restaurant"
+  ];
+
+
+
+
   @override
   void dispose() {
     _controller.dispose();
@@ -365,8 +375,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
             InkWell(
               onTap: () {
                 showModalBottomSheet(
-                  // isDismissible: false,
-                  // enableDrag: false,
                   isScrollControlled: true,
                   context: context,
                   backgroundColor: AppColors.surface,
@@ -409,63 +417,21 @@ class _ConversationScreenState extends State<ConversationScreen> {
                         mainAxisSize: MainAxisSize.min,
                         spacing: 10,
                         children: [
-                          Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: AppColors.border, width: 2),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: ListTile(title:  Text("🍵Meet a Coffee"),onTap: () {
-                                  context.read<MessageProvider>().sendMessage(
-                                    "🍵Meet a Coffee",
-                                    widget.id,
-                                    "Text",
-                                  );
-                                  context.pop();
-                                },)
-                            ),
-
-                          Container(
+                          ...predateMessage.map((e)=>   Container(
                               decoration: BoxDecoration(
                                 border: Border.all(color: AppColors.border, width: 2),
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              child: ListTile(title:  Text("😊 Grab a sweet treat"),onTap: () {
+                              child: ListTile(title:  Text(e),onTap: () {
                                 context.read<MessageProvider>().sendMessage(
-                                  "😊 Grab a sweet treat",
+                                  e,
                                   widget.id,
                                   "Text",
                                 );
                                 context.pop();
-
-                              },)),
-                          Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.border, width: 2),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-
-                              child: ListTile(title:  Text(" 🙌 Visit a new restaurant"),onTap: () {
-                                context.read<MessageProvider>().sendMessage(
-                                  "🙌 Visit a new restaurant",
-                                  widget.id,
-                                  "Text",
-                                );
-                                context.pop();
-                              },)),
-                          Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.border, width: 2),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: ListTile(title:  Text("🧳Go for a scenic stroll"),onTap: () {
-                                context.read<MessageProvider>().sendMessage(
-                                  "🧳Go for a scenic stroll",
-                                  widget.id,
-                                  "Text",
-                                );
-                                context.pop();
-
-                              },)),
+                              },)
+                          ),
+                          )
                         ],
                       ),
                     );
@@ -473,7 +439,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 );
               },
               child: SvgPicture.asset(
-                'assets/icons/attachment_outline.svg',
+                'assets/icons/idea.svg',
                 width: 24.w,
                 height: 24.w,
                 colorFilter:  ColorFilter.mode(Color(0xFF8B8A8A), BlendMode.srcIn),
@@ -484,7 +450,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       ),
     );
   }
-
+  String addQuotes(String text) {
+    return '“$text”';
+  }
   @override
   Widget build(BuildContext context) {
     final messageProvider = context.watch<MessageProvider>();
@@ -551,16 +519,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                         ),
                                       ):
                                       Text(
-                                        msg.text,
+                                        addQuotes(msg.text),
                                         style: TextStyle(
                                           fontSize: 16.sp,
                                           color: const Color(0xFF181818),
                                           fontStyle: FontStyle.italic,
                                           fontWeight: FontWeight.w500
                                         ),
-                                      )
-
-                                      ,
+                                      ),
                                       SizedBox(height: 4.h),
                                       Row(
                                         mainAxisSize: MainAxisSize.min,

@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:numeric_selector/numeric_selector.dart';
 import 'package:textfield_tags/textfield_tags.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -32,12 +34,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   TextEditingController _aboutController = TextEditingController();
   TextEditingController _ageController = TextEditingController();
   TextEditingController _locationController = TextEditingController();
-  TextEditingController _heightController = TextEditingController();
   List<CountryModel> allCountries=[];
   String selectedGender = 'Male';
   String selectedKid = 'Yes';
 
-
+  int heightSelectedValue=150;
+  late PageController _pageController;
   final _hobbiesController = StringTagController();
 
 
@@ -47,16 +49,28 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     return data.map((e) => CountryModel.fromJson(e)).toList();
   }
 
+
   @override
   void initState() {
     super.initState();
+    _pageController=  PageController(
+      initialPage: heightSelectedValue,
+      viewportFraction: 0.2,
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+
       final countries = await loadCountries();
       setState(() {
         allCountries = countries;
       });
+
+
+
     });
   }
+
+
+
 
   @override
   void dispose() {
@@ -64,14 +78,15 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     _hobbiesController.dispose();
     _ageController.dispose();
     _locationController.dispose();
+    _pageController.dispose();
     super.dispose();
   }
+
 
   String? _aboutError;
   String? _hobbiesError;
   String? _ageError;
   String? _locationError;
-  String? _heightError;
   String? _countryError;
 
   CountryModel? selectedCountry;
@@ -120,13 +135,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-    if (_heightController.text.trim().isEmpty) {
-      setState(() => _heightError = '* Please enter your height');
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted) setState(() => _heightError = null);
-      });
-      hasError = true;
-    }
+
 
     if (!hasError) {
       if (!hasError) {
@@ -137,7 +146,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         age: int.tryParse(_ageController.text.trim()),
         country: selectedCountry?.name,
         location: _locationController.text.trim(),
-        height: double.tryParse(_heightController.text.trim()),
+        height: double.tryParse(heightSelectedValue.toString()),
       );
       context.read<AuthProvider>().setProfileData(profileData);
       context.push(CustomRouts.completePreference);
@@ -148,15 +157,99 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
   }
 
-  final List<String> hobbySuggestions = [
-    'Football',
-    'Reading',
-    'Cooking',
-    'Traveling',
-    'Photography',
-    'Music',
-    'Gardening',
+
+
+  List<String> hobbySuggestions = [
+    "Acting",
+    "Archery",
+    "Anime",
+    "Astronomy",
+    "Astrology",
+    "Baking",
+    "Beading",
+    "Birdwatching",
+    "Boardgames",
+    "Blogging",
+    "Bodybuilding",
+    "Bowling",
+    "Boxing",
+    "Camping",
+    "Cards",
+    "Carving",
+    "Chess",
+    "Coding",
+    "Comics",
+    "Collecting",
+    "Coins",
+    "Cooking",
+    "Crossfit",
+    "Cycling",
+    "Dancing",
+    "DJing",
+    "Drawing",
+    "Drumming",
+    "Editing",
+    "Electronics",
+    "Exploring",
+    "Fashion",
+    "Filmmaking",
+    "Fitness",
+    "Fishing",
+    "Gaming",
+    "Gardening",
+    "Guitar",
+    "Glassblowing",
+    "Hiking",
+    "Hunting",
+    "Journaling",
+    "Judo",
+    "Karate",
+    "Knitting",
+    "Languages",
+    "Makeup",
+    "Meditation",
+    "Models",
+    "Manga",
+    "Music",
+    "Novels",
+    "Origami",
+    "Painting",
+    "Pilates",
+    "Photography",
+    "Poetry",
+    "Podcasting",
+    "Pottery",
+    "Puzzles",
+    "Reading",
+    "Robotics",
+    "Running",
+    "Saxophone",
+    "Scrapbook",
+    "Sculpting",
+    "Sewing",
+    "Shopping",
+    "Sketching",
+    "Skating",
+    "Skincare",
+    "Skiing",
+    "Snowboarding",
+    "Stories",
+    "Surfing",
+    "Taekwondo",
+    "Tattooing",
+    "Traveling",
+    "Trumpet",
+    "Ukulele",
+    "Vlogging",
+    "Violin",
+    "Volunteering",
+    "Weightlifting",
+    "Woodworking",
+    "Writing",
+    "Yoga"
   ];
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -436,14 +529,62 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   controller: _ageController,
                   error: _ageError,
                 ),
-
-                InputFieldVTwo(
-                  hintText: 'Enter your height in cm',
-                  title: 'Height',
-                  controller: _heightController,
-                  error: _heightError,
+                Text(
+                  "Height (cm)",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-
+                SizedBox(height: 3.h),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                      height: 50,
+                      width: MediaQuery.sizeOf(context).width,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: PageView.builder(
+                          controller: _pageController,
+                          scrollDirection: Axis.horizontal,
+                        itemCount:  300,
+                        onPageChanged: (value) {
+                          setState(() {
+                            heightSelectedValue = value;
+                          });
+                        },
+                        itemBuilder: (context, index) {
+                          return Center(
+                            child: Text(
+                                index.toString(),
+                              style:heightSelectedValue== index?
+                              TextStyle(
+                                color: Colors.black,
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w600,
+                              )
+                                  :
+                              TextStyle(
+                                color: Colors.grey,
+                                fontSize: 12.sp,
+                                fontWeight: FontWeight.normal,
+                              )
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                    Icon(
+                      Icons.arrow_drop_up,
+                      size: 32,
+                    ),
+                  ],
+                ),
                 InputFieldVTwo(
                   hintText: 'City, State',
                   title: 'Location',

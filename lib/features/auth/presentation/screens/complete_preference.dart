@@ -74,7 +74,6 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
     'Still Exploring',
   ];
 
-  String? _selectedFaithChurchOption;
 
   List<String> _faithChurchOptions = [
     'Christian',

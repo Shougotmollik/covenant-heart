@@ -77,7 +77,7 @@ class _CustomDropDownState extends State<CustomDropDown> {
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
               ),
-          initialValue: widget.selectedOption,
+          value: widget.selectedOption,
           elevation: 0,
           dropdownColor: widget.dropdownColor ?? AppColors.containerBg,
           onChanged: widget.onChanged,

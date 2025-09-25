@@ -15,73 +15,160 @@ class SubscriptionScreen extends StatefulWidget {
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   String? _selectedPackage;
 
-  Widget _subscriptionWidget({
-    required String name,
-    required String type,
-    required double price,
-    required String details,
-    required double height,
-  }) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          _selectedPackage = name;
-        });
-      },
-      child: Container(
-        width: 224.w,
-        height: height,
-        decoration: BoxDecoration(
-          color: AppColors.containerBg,
-          borderRadius: BorderRadius.circular(12.r),
-          border: _selectedPackage == name
-              ? Border.all(color: AppColors.primary)
-              : null,
-          boxShadow: [
-            BoxShadow(
-              color: Color(0xff242424).withValues(alpha: 0.1),
-              blurRadius: 20.w,
-            ),
-          ],
-        ),
-        margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
-        padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              name,
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(height: 6.h),
-            Text(
-              '\$$price/$type',
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 18.sp,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: 18.h),
-            Text(
-              details,
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 13.sp,
-                height: 1.5,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  // Widget _subscriptionWidget({
+  //   required String name,
+  //   required String type,
+  //   required double price,
+  //   required List<String> details,
+  //   required double height,
+  // }) {
+  //   return GestureDetector(
+  //     onTap: () {
+  //       setState(() {
+  //         _selectedPackage = name;
+  //       });
+  //     },
+  //     child: Container(
+  //       width: 224.w,
+  //       height: height,
+  //       decoration: BoxDecoration(
+  //         color: AppColors.containerBg,
+  //         borderRadius: BorderRadius.circular(12.r),
+  //         border: _selectedPackage == name
+  //             ? Border.all(color: AppColors.primary)
+  //             : null,
+  //         boxShadow: [
+  //           BoxShadow(
+  //             color: Color(0xff242424).withValues(alpha: 0.1),
+  //             blurRadius: 20.w,
+  //           ),
+  //         ],
+  //       ),
+  //       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
+  //       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.center,
+  //         mainAxisAlignment: MainAxisAlignment.start,
+  //         children: [
+  //           Text(
+  //             name,
+  //             style: TextStyle(
+  //               color: AppColors.text,
+  //               fontSize: 14.sp,
+  //               fontWeight: FontWeight.w500,
+  //             ),
+  //           ),
+  //           SizedBox(height: 6.h),
+  //           Text(
+  //             '\$$price/$type',
+  //             style: TextStyle(
+  //               color: AppColors.text,
+  //               fontSize: 18.sp,
+  //               fontWeight: FontWeight.w600,
+  //             ),
+  //           ),
+  //           SizedBox(height: 18.h),
+  //           Text(
+  //             details,
+  //             style: TextStyle(
+  //               color: AppColors.text,
+  //               fontSize: 13.sp,
+  //               height: 1.5,
+  //             ),
+  //             textAlign: TextAlign.center,
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
+
+
+  final starterDetails = [
+    {
+      "status":true,
+      "text": "Unlimited Likes",
+    },
+    {
+      "status":false,
+      "text": "See who Liked You",
+    },
+    {
+      "status":false,
+      "text": "Read Receipts",
+    },
+    {
+      "status":false,
+      "text": "Advance Filters",
+    },
+    {
+      "status":false,
+      "text": "Premium features",
+    },
+  ];
+  final standardDetails = [
+    {
+      "status":true,
+      "text": "Unlimited Likes",
+    },
+    {
+      "status":true,
+      "text": "See who Liked You",
+    },
+    {
+      "status":true,
+      "text": "Read Receipts",
+    },
+    {
+      "status":true,
+      "text": "Advance Filters",
+    },
+    {
+      "status":false,
+      "text": "Premium features",
+    },
+  ];
+  final premiumDetails = [
+    {
+      "status":true,
+      "text": "Unlimited Likes",
+    },
+    {
+      "status":true,
+      "text": "See who Liked You",
+    },
+    {
+      "status":true,
+      "text": "Read Receipts",
+    },
+    {
+      "status":true,
+      "text": "Advance Filters",
+    },
+    {
+      "status":true,
+      "text": "Premium features",
+    },
+  ];
+  final covenantDetails = [
+    {
+      "status":true,
+      "text": "Everything in premium",
+    },
+    {
+      "status":true,
+      "text": "Priority support",
+    },
+    {
+      "status":true,
+      "text": "Early access to new features",
+    },
+    {
+      "status":true,
+      "text": "Boosted visibility",
+    },
+
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +178,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         height: double.infinity,
         color: AppColors.surface,
         child: Column(
+          spacing: 20.h,
           children: [
             PrimaryAppBar(
               title: 'Chose Your Plan',
@@ -142,38 +230,274 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: [
-                  SizedBox(width: 20.w),
-                  _subscriptionWidget(
-                    name: 'Starter',
-                    price: 9.99,
-                    type: 'month',
-                    details:
-                        'Perfect for beginner, try this option to get to know the app better.',
-                    height: 212.h,
-                  ),
-                  _subscriptionWidget(
-                    name: 'Standard',
-                    price: 49.99,
-                    type: '6 month',
-                    details:
-                        'For users who are more comfortable with our service, also get a discount 😉',
-                    height: 248.h,
-                  ),
-                  _subscriptionWidget(
-                    height: 212.h,
-                    name: 'Premium',
-                    price: 90.99,
-                    type: 'year',
-                    details:
-                        'For our most committed users, And also the most amount of discount.',
-                  ),
-                  SizedBox(width: 20.w),
+                Container(
+                      width: 224.w,
+                      height: 200.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.containerBg,
+                        borderRadius: BorderRadius.circular(12.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xff242424).withValues(alpha: 0.1),
+                            blurRadius: 20.w,
+                          ),
+                        ],
+                      ),
+                       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
+                      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Starter",
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: 6.h),
+                          Text(
+                            '\$9.99/month',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 18.h),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                ...starterDetails.map((e) => Row(
+                                  children: [
+                                    Icon(
+                                      e["status"] == true ? Icons.check_circle : Icons.cancel,
+                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      size: 16.w,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Expanded(
+                                      child: Text(
+                                        e["text"].toString(),
+                                        style: TextStyle(
+                                          color: AppColors.text,
+                                          fontSize: 13.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )).toList(),
+
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                Container(
+                      width: 224.w,
+                      height: 200.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.containerBg,
+                        borderRadius: BorderRadius.circular(12.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xff242424).withValues(alpha: 0.1),
+                            blurRadius: 20.w,
+                          ),
+                        ],
+                      ),
+                       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
+                      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Standard",
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: 6.h),
+                          Text(
+                            '\$19.99/month',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 18.h),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                ...standardDetails.map((e) => Row(
+                                  children: [
+                                    Icon(
+                                      e["status"] == true ? Icons.check_circle : Icons.cancel,
+                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      size: 16.w,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Expanded(
+                                      child: Text(
+                                        e["text"].toString(),
+                                        style: TextStyle(
+                                          color: AppColors.text,
+                                          fontSize: 13.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )).toList(),
+
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                Container(
+                      width: 224.w,
+                      height: 200.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.containerBg,
+                        borderRadius: BorderRadius.circular(12.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xff242424).withValues(alpha: 0.1),
+                            blurRadius: 20.w,
+                          ),
+                        ],
+                      ),
+                       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
+                      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Premium",
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: 6.h),
+                          Text(
+                            '\$49.99/6 month',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 18.h),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                ...premiumDetails.map((e) => Row(
+                                  children: [
+                                    Icon(
+                                      e["status"] == true ? Icons.check_circle : Icons.cancel,
+                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      size: 16.w,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Expanded(
+                                      child: Text(
+                                        e["text"].toString(),
+                                        style: TextStyle(
+                                          color: AppColors.text,
+                                          fontSize: 13.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )).toList(),
+
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                Container(
+                      width: 224.w,
+                      height: 200.h,
+                      decoration: BoxDecoration(
+                        color: AppColors.containerBg,
+                        borderRadius: BorderRadius.circular(12.r),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color(0xff242424).withValues(alpha: 0.1),
+                            blurRadius: 20.w,
+                          ),
+                        ],
+                      ),
+                       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
+                      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            "Covenant plus",
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          SizedBox(height: 6.h),
+                          Text(
+                            '\$90.99/year',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 18.sp,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(height: 18.h),
+                          Expanded(
+                            child: ListView(
+                              children: [
+                                ...covenantDetails.map((e) => Row(
+                                  children: [
+                                    Icon(
+                                      e["status"] == true ? Icons.check_circle : Icons.cancel,
+                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      size: 16.w,
+                                    ),
+                                    SizedBox(width: 8.w),
+                                    Expanded(
+                                      child: Text(
+                                        e["text"].toString(),
+                                        style: TextStyle(
+                                          color: AppColors.text,
+                                          fontSize: 13.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                )).toList(),
+
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),
-            SizedBox(height: 36.h),
             PrimaryButton(text: 'Upgrade & Connect', width: 1.sw - 40.w),
-            SizedBox(height: 36.h),
           ],
         ),
       ),
