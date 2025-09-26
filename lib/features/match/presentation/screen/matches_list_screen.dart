@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../auth/presentation/provider/auth_provider.dart';
+import '../../../message/presentation/screen/conversation_screen.dart';
 import '../provider/match_provider.dart';
 import '../widget/matches_list_widget.dart';
 
@@ -47,6 +48,14 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
             matchUser: profile,
             onViewProfile: () {
               context.push(CustomRouts.matchProfileDetails,extra: authProvider.userModel!.userId == profile.sender.id? profile.receiver.id : profile.sender.id);
+            },
+            onMessage: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ConversationScreen(name: authProvider.userModel!.userId == profile.sender.id?profile.receiver.fullName : profile.sender.fullName, imageUrl:authProvider.userModel!.userId == profile.sender.id?profile.receiver.photo : profile.sender.photo, inboxID:profile.inboxId, id:  profile.id,isBlocked: profile.blocked,),
+                ),
+              );
             },
           );
         },

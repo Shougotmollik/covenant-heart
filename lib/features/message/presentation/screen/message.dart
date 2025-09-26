@@ -9,8 +9,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../data/model/chat_user_model.dart';
 import 'conversation_screen.dart';
 
-
-
 class MessageScreen extends StatefulWidget {
   const MessageScreen({super.key});
 
@@ -19,18 +17,15 @@ class MessageScreen extends StatefulWidget {
 }
 
 class _MessageScreenState extends State<MessageScreen> {
-
-
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final matchProvider = context.read<MessageProvider>();
       matchProvider.clearInboxes();
       matchProvider.retrieveInboxes();
-    },);
+    });
     super.initState();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -44,24 +39,21 @@ class _MessageScreenState extends State<MessageScreen> {
         children: [
           PrimaryAppBar(title: 'Chat', hasBackButton: false),
 
-
           Expanded(
-              child:
-              messageProvider.inboxesLoading? Center(child: CircularProgressIndicator(),):
-              messageProvider.inboxesError.isNotEmpty? Center(
-                child: Text(messageProvider.inboxesError),
-              ):
-              messageProvider.inboxes.isEmpty? Center(
-                child: Text('No Chats Available !'),
-              ):
-              ListView.builder(
-                itemCount:  messageProvider.inboxes.length,
-              itemBuilder: (context, index) {
-                final inbox = messageProvider.inboxes[index];
-                return ChatTile(inbox: inbox);
-
-              },
-          ))
+            child: messageProvider.inboxesLoading
+                ? Center(child: CircularProgressIndicator())
+                : messageProvider.inboxesError.isNotEmpty
+                ? Center(child: Text(messageProvider.inboxesError))
+                : messageProvider.inboxes.isEmpty
+                ? Center(child: Text('No Chats Available !'))
+                : ListView.builder(
+                    itemCount: messageProvider.inboxes.length,
+                    itemBuilder: (context, index) {
+                      final inbox = messageProvider.inboxes[index];
+                      return ChatTile(inbox: inbox);
+                    },
+                  ),
+          ),
         ],
       ),
     );
@@ -71,17 +63,13 @@ class _MessageScreenState extends State<MessageScreen> {
 class ChatTile extends StatefulWidget {
   final InboxModel inbox;
 
-  const ChatTile({
-    super.key,
-    required this.inbox
-  });
+  const ChatTile({super.key, required this.inbox});
 
   @override
   State<ChatTile> createState() => _ChatTileState();
 }
 
 class _ChatTileState extends State<ChatTile> {
-
   String formatChatTimestamp(DateTime dateTime) {
     final now = DateTime.now();
     final difference = now.difference(dateTime);
@@ -105,7 +93,6 @@ class _ChatTileState extends State<ChatTile> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return ListTile(
@@ -113,7 +100,14 @@ class _ChatTileState extends State<ChatTile> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => ConversationScreen(name: widget.inbox.chatUser.name, imageUrl:widget.inbox.chatUser.photo, inboxID:widget.inbox.inboxId, id:  widget.inbox.id,),
+            builder: (_) => ConversationScreen(
+              name: widget.inbox.chatUser.name,
+              imageUrl: widget.inbox.chatUser.photo,
+              inboxID: widget.inbox.inboxId,
+              id: widget.inbox.id,
+              isBlocked:  widget.inbox.blocked,
+
+            ),
           ),
         );
       },
@@ -132,7 +126,9 @@ class _ChatTileState extends State<ChatTile> {
           ),
           child: CircleAvatar(
             radius: 24.r,
-            backgroundImage: CachedNetworkImageProvider(widget.inbox.chatUser.photo),
+            backgroundImage: CachedNetworkImageProvider(
+              widget.inbox.chatUser.photo,
+            ),
             backgroundColor: Colors.white,
           ),
         ),
@@ -150,29 +146,36 @@ class _ChatTileState extends State<ChatTile> {
               color: AppColors.text,
             ),
           ),
-          widget.inbox.lastMessage!=null? Text(
-            formatChatTimestamp(widget.inbox.lastMessage!.timestamp),
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 12.sp,
-              color: Colors.grey,
-            ),
-          ):SizedBox.shrink(),
+          widget.inbox.lastMessage != null
+              ? Text(
+                  formatChatTimestamp(widget.inbox.lastMessage!.timestamp),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 12.sp,
+                    color: Colors.grey,
+                  ),
+                )
+              : SizedBox.shrink(),
         ],
       ),
 
       subtitle: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          widget.inbox.lastMessage!=null?Expanded(
-            child: Text(
-              widget.inbox.lastMessage!.message,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w400,overflow: TextOverflow.ellipsis),
-
-            ),
-          ):SizedBox.shrink(),
+          widget.inbox.lastMessage != null
+              ? Expanded(
+                  child: Text(
+                    widget.inbox.lastMessage!.message,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w400,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                )
+              : SizedBox.shrink(),
           if (widget.inbox.unseenCount > 0)
             Container(
               margin: EdgeInsets.only(left: 10.w),

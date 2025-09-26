@@ -15,73 +15,6 @@ class SubscriptionScreen extends StatefulWidget {
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   String? _selectedPackage;
 
-  // Widget _subscriptionWidget({
-  //   required String name,
-  //   required String type,
-  //   required double price,
-  //   required List<String> details,
-  //   required double height,
-  // }) {
-  //   return GestureDetector(
-  //     onTap: () {
-  //       setState(() {
-  //         _selectedPackage = name;
-  //       });
-  //     },
-  //     child: Container(
-  //       width: 224.w,
-  //       height: height,
-  //       decoration: BoxDecoration(
-  //         color: AppColors.containerBg,
-  //         borderRadius: BorderRadius.circular(12.r),
-  //         border: _selectedPackage == name
-  //             ? Border.all(color: AppColors.primary)
-  //             : null,
-  //         boxShadow: [
-  //           BoxShadow(
-  //             color: Color(0xff242424).withValues(alpha: 0.1),
-  //             blurRadius: 20.w,
-  //           ),
-  //         ],
-  //       ),
-  //       margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
-  //       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
-  //       child: Column(
-  //         crossAxisAlignment: CrossAxisAlignment.center,
-  //         mainAxisAlignment: MainAxisAlignment.start,
-  //         children: [
-  //           Text(
-  //             name,
-  //             style: TextStyle(
-  //               color: AppColors.text,
-  //               fontSize: 14.sp,
-  //               fontWeight: FontWeight.w500,
-  //             ),
-  //           ),
-  //           SizedBox(height: 6.h),
-  //           Text(
-  //             '\$$price/$type',
-  //             style: TextStyle(
-  //               color: AppColors.text,
-  //               fontSize: 18.sp,
-  //               fontWeight: FontWeight.w600,
-  //             ),
-  //           ),
-  //           SizedBox(height: 18.h),
-  //           Text(
-  //             details,
-  //             style: TextStyle(
-  //               color: AppColors.text,
-  //               fontSize: 13.sp,
-  //               height: 1.5,
-  //             ),
-  //             textAlign: TextAlign.center,
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
 
 
   final starterDetails = [
@@ -266,9 +199,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 18.h),
+                          SizedBox(height: 10.h),
                           Expanded(
-                            child: ListView(
+                            child: Column(
                               children: [
                                 ...starterDetails.map((e) => Row(
                                   children: [
@@ -298,7 +231,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                 Container(
                       width: 224.w,
-                      height: 200.h,
+                       height: 200.h,
                       decoration: BoxDecoration(
                         color: AppColors.containerBg,
                         borderRadius: BorderRadius.circular(12.r),
@@ -332,9 +265,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 18.h),
+                          SizedBox(height: 10.h),
                           Expanded(
-                            child: ListView(
+                            child: Column(
                               children: [
                                 ...standardDetails.map((e) => Row(
                                   children: [
@@ -398,9 +331,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 18.h),
+                          SizedBox(height: 10.h),
                           Expanded(
-                            child: ListView(
+                            child: Column(
                               children: [
                                 ...premiumDetails.map((e) => Row(
                                   children: [
@@ -464,9 +397,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 18.h),
+                          SizedBox(height: 10.h),
                           Expanded(
-                            child: ListView(
+                            child: Column(
                               children: [
                                 ...covenantDetails.map((e) => Row(
                                   children: [

@@ -10,7 +10,8 @@ import '../../data/model/match_user_model.dart';
 class MatchesListWidget extends StatefulWidget {
   final MatchUser matchUser;
   final void Function() onViewProfile;
-  const MatchesListWidget({super.key, required this.matchUser, required this.onViewProfile});
+  final void Function()? onMessage;
+  const MatchesListWidget({super.key, required this.matchUser, required this.onViewProfile, this.onMessage});
 
   @override
   State<MatchesListWidget> createState() => _MatchesListWidgetState();
@@ -91,15 +92,23 @@ class _MatchesListWidgetState extends State<MatchesListWidget> {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    Text("Male",
+                      style: TextStyle(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+
                   ],
                 ),
               ],
             ),
             SizedBox(height: 10.h),
-            Text(
-              'Mutual Interest:',
+            widget.matchUser.mutualInterests.isNotEmpty?Text(
+              'Mutual Interest: ',
               style: TextStyle(color: AppColors.text, fontSize: 12.sp),
-            ),
+            ):SizedBox.shrink(),
             SizedBox(height: 6.h),
             Wrap(
               runSpacing: 12.w,
@@ -153,28 +162,31 @@ class _MatchesListWidgetState extends State<MatchesListWidget> {
                   ),
                 ),
                 SizedBox(width: 12.w),
-                Container(
-                  width: (1.sw - 40.w - 24.w - 12.w) / 2,
-                  padding: EdgeInsets.symmetric(vertical: 8.w),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6.r),
-                    color: AppColors.primary,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        'assets/icons/bottom_nav/message.svg',
-                        width: 20.w,
-                        height: 20.w,
-                        color: AppColors.white,
-                      ),
-                      SizedBox(width: 8.w),
-                      Text(
-                        'Message',
-                        style: TextStyle(color: AppColors.white, fontSize: 12.sp),
-                      ),
-                    ],
+                InkWell(
+                  onTap: widget.onMessage,
+                  child: Container(
+                    width: (1.sw - 40.w - 24.w - 12.w) / 2,
+                    padding: EdgeInsets.symmetric(vertical: 8.w),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6.r),
+                      color: AppColors.primary,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SvgPicture.asset(
+                          'assets/icons/bottom_nav/message.svg',
+                          width: 20.w,
+                          height: 20.w,
+                          color: AppColors.white,
+                        ),
+                        SizedBox(width: 8.w),
+                        Text(
+                          'Message',
+                          style: TextStyle(color: AppColors.white, fontSize: 12.sp),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],

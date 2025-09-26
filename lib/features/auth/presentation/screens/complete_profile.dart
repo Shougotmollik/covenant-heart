@@ -1,12 +1,7 @@
 import 'dart:convert';
-import 'dart:developer';
-
-import 'package:christian_dating_app/features/auth/presentation/screens/complete_preference.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-import 'package:numeric_selector/numeric_selector.dart';
 import 'package:textfield_tags/textfield_tags.dart';
-
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/input_field_v_two.dart';
@@ -14,7 +9,6 @@ import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import '../../data/model/country_model.dart';
 import '../../data/model/complete_profile_model.dart';
 import '../widgets/country_picker_widgets.dart';
@@ -36,7 +30,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   TextEditingController _locationController = TextEditingController();
   List<CountryModel> allCountries=[];
   String selectedGender = 'Male';
-  String selectedKid = 'Yes';
+  String selectedKid = 'No';
 
   int heightSelectedValue=150;
   late PageController _pageController;
@@ -537,7 +531,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 3.h),
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,

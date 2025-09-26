@@ -17,6 +17,7 @@ class ConversationScreen extends StatefulWidget {
   final String imageUrl;
   final String inboxID;
   final int id;
+  final bool isBlocked;
 
   const ConversationScreen({
     super.key,
@@ -24,6 +25,7 @@ class ConversationScreen extends StatefulWidget {
     required this.imageUrl,
     required this.inboxID,
     required this.id,
+    required this.isBlocked,
   });
 
   @override
@@ -60,15 +62,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
     }
   }
 
-  List <String> predateMessage=[
+  List<String> predateMessage = [
     "🍵 Meet a Coffee",
     "😊 Grab a sweet treat",
     "🙌 Visit a new restaurant",
-    "🙌 Visit a new restaurant"
+    "🧳 Go for a scenic stroll",
   ];
-
-
-
 
   @override
   void dispose() {
@@ -141,18 +140,18 @@ class _ConversationScreenState extends State<ConversationScreen> {
           Spacer(),
 
           PopupMenuButton(
-            itemBuilder:
-                (context) => [
+            color: AppColors.surface,
+            itemBuilder: (context) => [
               PopupMenuItem(value: 1, child: Text("View Profile")),
-
+              if (!widget.isBlocked)
                 PopupMenuItem(value: 2, child: Text("Block")),
             ],
             onSelected: (value) {
-              if(value==1){
-              //  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewProfile(userId: widget.chatListModel.chatUser.userId),));
+              if (value == 1) {
+                //  Navigator.push(context, MaterialPageRoute(builder: (context) => ViewProfile(userId: widget.chatListModel.chatUser.userId),));
               }
 
-              if(value==2){
+              if (value == 2) {
                 // showDialog(
                 //   context: context,
                 //   builder: (context) {
@@ -315,144 +314,158 @@ class _ConversationScreenState extends State<ConversationScreen> {
       padding: EdgeInsets.only(top: 6.h),
       child: SafeArea(
         top: false,
-        child: Row(
-          children: [
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                height: 48.h,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border),
-                  borderRadius: BorderRadius.circular(6.r),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        decoration: InputDecoration(
-                          isDense: true,
-                          hintText: 'message...',
-                          hintStyle: TextStyle(
-                            color: AppColors.border,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                          ),
-                          border: InputBorder.none,
-                          errorBorder: InputBorder.none,
-                          disabledBorder: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 12.w),
-                    InkWell(
-                      onTap: () {
-                        if (_controller.text.trim().isEmpty) return;
-                        context.read<MessageProvider>().sendMessage(
-                          _controller.text.trim(),
-                          widget.id,
-                          "Text",
-                        );
-                        _controller.clear();
-                      },
-                      child: SvgPicture.asset(
-                        'assets/icons/sent.svg',
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                    ),
-                    SizedBox(width: 12.w),
-
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(width: 12.w),
-            InkWell(
-              onTap: () {
-                showModalBottomSheet(
-                  isScrollControlled: true,
-                  context: context,
-                  backgroundColor: AppColors.surface,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(20),
-                    ),
-                  ),
-                  elevation: 5,
-                  builder: (context) {
-                    return ScriptBottomSheet(id: widget.id,);
-                  },
-                );
-              },
-              child: SvgPicture.asset(
-                'assets/icons/options.svg',
-                width: 24.w,
-                height: 24.w,
-              ),
-            ),
-            SizedBox(width: 8.w),
-            InkWell(
-              onTap: () {
-                showModalBottomSheet(
-                  isScrollControlled: true,
-                  context: context,
-                  backgroundColor: AppColors.surface,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(20),
-                    ),
-                  ),
-                  elevation: 5,
-                  builder: (context) {
-                    return Container(
-                      //height: MediaQuery.sizeOf(context).height*0.4,
+        child: widget.isBlocked
+            ? Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: Center(child: Text("You can not reply this conversation")),
+            )
+            : Row(
+                children: [
+                  Expanded(
+                    child: Container(
                       width: double.infinity,
-                      padding:  EdgeInsets.all(20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: 10,
+                      height: 48.h,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.border),
+                        borderRadius: BorderRadius.circular(6.r),
+                      ),
+                      child: Row(
                         children: [
-                          ...predateMessage.map((e)=>   Container(
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.border, width: 2),
-                                borderRadius: BorderRadius.circular(10),
+                          Expanded(
+                            child: TextField(
+                              controller: _controller,
+                              decoration: InputDecoration(
+                                isDense: true,
+                                hintText: 'message...',
+                                hintStyle: TextStyle(
+                                  color: AppColors.border,
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 12.w,
+                                ),
+                                border: InputBorder.none,
+                                errorBorder: InputBorder.none,
+                                disabledBorder: InputBorder.none,
+                                enabledBorder: InputBorder.none,
                               ),
-                              child: ListTile(title:  Text(e),onTap: () {
-                                context.read<MessageProvider>().sendMessage(
-                                  e,
-                                  widget.id,
-                                  "Text",
-                                );
-                                context.pop();
-                              },)
+                            ),
                           ),
-                          )
+                          SizedBox(width: 12.w),
+                          InkWell(
+                            onTap: () {
+                              if (_controller.text.trim().isEmpty) return;
+                              context.read<MessageProvider>().sendMessage(
+                                _controller.text.trim(),
+                                widget.id,
+                                "Text",
+                              );
+                              _controller.clear();
+                            },
+                            child: SvgPicture.asset(
+                              'assets/icons/sent.svg',
+                              width: 24.w,
+                              height: 24.w,
+                            ),
+                          ),
+                          SizedBox(width: 12.w),
                         ],
                       ),
-                    );
-                  },
-                );
-              },
-              child: SvgPicture.asset(
-                'assets/icons/idea.svg',
-                width: 24.w,
-                height: 24.w,
-                colorFilter:  ColorFilter.mode(Color(0xFF8B8A8A), BlendMode.srcIn),
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        backgroundColor: AppColors.surface,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
+                        ),
+                        elevation: 5,
+                        builder: (context) {
+                          return ScriptBottomSheet(id: widget.id);
+                        },
+                      );
+                    },
+                    child: SvgPicture.asset(
+                      'assets/icons/options.svg',
+                      width: 24.w,
+                      height: 24.w,
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  InkWell(
+                    onTap: () {
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                        context: context,
+                        backgroundColor: AppColors.surface,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(20),
+                          ),
+                        ),
+                        elevation: 5,
+                        builder: (context) {
+                          return Container(
+                            //height: MediaQuery.sizeOf(context).height*0.4,
+                            width: double.infinity,
+                            padding: EdgeInsets.all(20),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              spacing: 10,
+                              children: [
+                                ...predateMessage.map(
+                                  (e) => Container(
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: AppColors.border,
+                                        width: 2,
+                                      ),
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    child: ListTile(
+                                      title: Text(e),
+                                      onTap: () {
+                                        context
+                                            .read<MessageProvider>()
+                                            .sendMessage(e, widget.id, "Text");
+                                        context.pop();
+                                      },
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: SvgPicture.asset(
+                      'assets/icons/idea.svg',
+                      width: 24.w,
+                      height: 24.w,
+                      colorFilter: ColorFilter.mode(
+                        Color(0xFF8B8A8A),
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
+
   String addQuotes(String text) {
     return '“$text”';
   }
+
   @override
   Widget build(BuildContext context) {
     final messageProvider = context.watch<MessageProvider>();
@@ -498,7 +511,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: msg.sender.id == userID
-                                        ? Colors.white.withValues(alpha: 0.5)
+                                        ? Colors.white
                                         : const Color(
                                             0xFFFDDDBA,
                                           ).withValues(alpha: 0.5),
@@ -509,24 +522,23 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                         ? CrossAxisAlignment.end
                                         : CrossAxisAlignment.start,
                                     children: [
-
-                                      msg.messageType=="Text"?
-                                      Text(
-                                        msg.text,
-                                        style: TextStyle(
-                                          fontSize: 16.sp,
-                                          color: const Color(0xFF181818),
-                                        ),
-                                      ):
-                                      Text(
-                                        addQuotes(msg.text),
-                                        style: TextStyle(
-                                          fontSize: 16.sp,
-                                          color: const Color(0xFF181818),
-                                          fontStyle: FontStyle.italic,
-                                          fontWeight: FontWeight.w500
-                                        ),
-                                      ),
+                                      msg.messageType == "Text"
+                                          ? Text(
+                                              msg.text,
+                                              style: TextStyle(
+                                                fontSize: 16.sp,
+                                                color: const Color(0xFF181818),
+                                              ),
+                                            )
+                                          : Text(
+                                              addQuotes(msg.text),
+                                              style: TextStyle(
+                                                fontSize: 16.sp,
+                                                color: const Color(0xFF181818),
+                                                fontStyle: FontStyle.italic,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
                                       SizedBox(height: 4.h),
                                       Row(
                                         mainAxisSize: MainAxisSize.min,

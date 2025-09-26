@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -27,16 +28,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _confirmPasswordController = TextEditingController(text: "344133");
   final _formKey = GlobalKey<FormState>();
 
-
+  late final TapGestureRecognizer _termsRecognizer;
+  late final TapGestureRecognizer _privacyRecognizer;
 
   bool _termsAgreed = false;
-
-
 
   String? _nameError;
   String? _emailError;
   String? _passwordError;
   String? _confirmPasswordError;
+
+  @override
+  void initState() {
+    _termsRecognizer = TapGestureRecognizer()
+      ..onTap = () {
+        context.push(CustomRouts.termsServices);
+      };
+    _privacyRecognizer = TapGestureRecognizer()
+      ..onTap = () {
+        context.push(CustomRouts.privacyPolicy);
+      };
+    super.initState();
+  }
 
   @override
   void dispose() {
@@ -244,6 +257,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: AppColors.primary,
                               fontSize: 16.sp,
                             ),
+                            recognizer: _termsRecognizer,
                           ),
                           TextSpan(
                             text: 'and ',
@@ -258,6 +272,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               color: AppColors.primary,
                               fontSize: 16.sp,
                             ),
+                            recognizer: _privacyRecognizer,
                           ),
                         ],
                       ),

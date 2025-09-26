@@ -187,6 +187,16 @@ class _SwipeCardState extends State<SwipeCard> {
                       ],
                     ),
 
+                    Text(
+                      "${widget.profileCardModel.gender}",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+
+
                   authProvider.userModel!.showLocation?  Text(
                       "${widget.profileCardModel.location}",
                       style: TextStyle(
@@ -238,7 +248,7 @@ class _SwipeCardState extends State<SwipeCard> {
                           child: ElevatedButton(
                             onPressed: widget.onDisLicked,
                             child: Icon(
-                              Icons.clear_outlined,
+                              Icons.heart_broken,
                               color: AppColors.primary,
                             ),
                             style: ElevatedButton.styleFrom(
