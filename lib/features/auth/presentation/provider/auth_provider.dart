@@ -7,8 +7,11 @@ import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/message/socket_service.dart';
 import 'package:christian_dating_app/service_locator.dart';
 import 'package:flutter/cupertino.dart';
+import '../../data/model/block_list_model.dart';
 import '../../data/model/complete_profile_model.dart';
 import '../../data/model/sign_up_request_dto.dart';
+import '../../data/model/site_model.dart';
+import '../../data/model/use_model_dto.dart';
 import '../../domain/repository/auth_repository.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -531,12 +534,131 @@ class AuthProvider extends ChangeNotifier {
   }
 
 
-
-
   void resetLogOutState() {
     _logOutErrorMessage = '';
     notifyListeners();
   }
+
+
+  bool _blockListLoading = false;
+  bool get blockListLoading => _blockListLoading;
+  String _blockListErrorMessage = "";
+  String get blockListErrorMessage => _blockListErrorMessage;
+  List<BlockListResponse> _blockList = [];
+  List<BlockListResponse> get blockList => _blockList;
+
+
+
+  Future<void> getBlockList() async {
+    _blockListLoading = true;
+    _blockListErrorMessage="";
+    _blockList=[];
+    notifyListeners();
+    final result = await authRepository.getBlockList();
+    result.fold(
+      (failure) {
+        _blockListLoading = false;
+        _blockListErrorMessage = failure.message;
+        notifyListeners();
+      },
+      (blockListResponse) {
+        _blockListLoading = false;
+        _blockList = blockListResponse;
+        notifyListeners();
+      },
+    );
+  }
+
+
+  bool _unblockLoading = false;
+  bool get unblockLoading => _unblockLoading;
+  String _unblockErrorMessage = "";
+  String get unblockErrorMessage => _unblockErrorMessage;
+  String _unblockSuccessMessage = "";
+  String get unblockSuccessMessage => _unblockSuccessMessage;
+
+
+
+
+  Future<void> unblockUser(int blockedUserId) async {
+    _unblockLoading = true;
+    _unblockErrorMessage = "";
+    _unblockSuccessMessage = "";
+    notifyListeners();
+    final result = await authRepository.unblockById(blockedUserId);
+    result.fold(
+      (failure) {
+        _unblockLoading = false;
+        _unblockErrorMessage = failure.message;
+        notifyListeners();
+      },
+      (message) {
+        _unblockLoading = false;
+        _unblockSuccessMessage = message;
+       _blockList.removeWhere((element) => element.id == blockedUserId);
+        notifyListeners();
+      },
+    );
+  }
+
+
+
+  bool _siteSettingsLoading = false;
+  bool get siteSettingsLoading => _siteSettingsLoading;
+  String _siteSettingsErrorMessage = "";
+  String get siteSettingsErrorMessage => _siteSettingsErrorMessage;
+  SiteResponse? _siteResponse;
+  SiteResponse? get siteResponse => _siteResponse;
+
+  Future<void> getSiteSettings() async {
+    _siteSettingsLoading = true;
+    _siteSettingsErrorMessage="";
+    _siteResponse=null;
+    notifyListeners();
+    final result = await authRepository.getSiteSettings();
+    result.fold(
+          (failure) {
+        _siteSettingsLoading = false;
+        _siteSettingsErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (siteResponse) {
+        _siteSettingsLoading = false;
+        _siteResponse = siteResponse;
+        notifyListeners();
+      },
+    );
+  }
+
+
+  bool _updateProfileLoading = false;
+  bool get updateProfileLoading => _updateProfileLoading;
+  String _updateProfileErrorMessage = "";
+  String get updateProfileErrorMessage => _updateProfileErrorMessage;
+  String _updateProfileSuccessMessage = "";
+  String get updateProfileSuccessMessage => _updateProfileSuccessMessage;
+  Future<void> updateUserProfile( UserProfileDto userProfileDto) async {
+    _updateProfileLoading = true;
+    _updateProfileErrorMessage = "";
+    _updateProfileSuccessMessage = "";
+    notifyListeners();
+    final result = await authRepository.updateUserProfile(userProfileDto);
+    result.fold(
+          (failure) {
+        _updateProfileLoading = false;
+        _updateProfileErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (message) {
+        _updateProfileLoading = false;
+        _updateProfileSuccessMessage = message;
+        retrieveUserProfile();
+        notifyListeners();
+      },
+    );
+  }
+
+
 
 
 

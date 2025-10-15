@@ -1,4 +1,4 @@
-import '../../../core/constants/app_colors.dart';
+import '../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
@@ -114,7 +114,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           spacing: 20.h,
           children: [
             PrimaryAppBar(
-              title: 'Chose Your Plan',
+              title: 'Choose Your Plan',
               padding: EdgeInsets.only(
                 left: 20.w,
                 right: 20.w,
@@ -165,7 +165,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 children: [
                 Container(
                       width: 224.w,
-                      height: 200.h,
+                      height: 250.h,
                       decoration: BoxDecoration(
                         color: AppColors.containerBg,
                         borderRadius: BorderRadius.circular(12.r),
@@ -179,6 +179,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                        margin: EdgeInsets.only(right: 18.w, top: 24.h, bottom: 24.h),
                       padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 24.w),
                       child: Column(
+
                         crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -202,6 +203,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           SizedBox(height: 10.h),
                           Expanded(
                             child: Column(
+                              spacing: 10,
                               children: [
                                 ...starterDetails.map((e) => Row(
                                   children: [
@@ -231,7 +233,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                 Container(
                       width: 224.w,
-                       height: 200.h,
+                       height: 250.h,
                       decoration: BoxDecoration(
                         color: AppColors.containerBg,
                         borderRadius: BorderRadius.circular(12.r),
@@ -268,6 +270,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           SizedBox(height: 10.h),
                           Expanded(
                             child: Column(
+                              spacing: 10,
                               children: [
                                 ...standardDetails.map((e) => Row(
                                   children: [
@@ -297,7 +300,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                 Container(
                       width: 224.w,
-                      height: 200.h,
+                      height: 250.h,
                       decoration: BoxDecoration(
                         color: AppColors.containerBg,
                         borderRadius: BorderRadius.circular(12.r),
@@ -334,6 +337,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           SizedBox(height: 10.h),
                           Expanded(
                             child: Column(
+                              spacing: 10,
                               children: [
                                 ...premiumDetails.map((e) => Row(
                                   children: [
@@ -363,7 +367,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                 Container(
                       width: 224.w,
-                      height: 200.h,
+                      height: 250.h,
                       decoration: BoxDecoration(
                         color: AppColors.containerBg,
                         borderRadius: BorderRadius.circular(12.r),
@@ -400,6 +404,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           SizedBox(height: 10.h),
                           Expanded(
                             child: Column(
+                              spacing: 10,
                               children: [
                                 ...covenantDetails.map((e) => Row(
                                   children: [

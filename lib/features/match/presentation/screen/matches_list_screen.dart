@@ -23,7 +23,7 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final matchProvider = context.read<MatchProvider>();
       matchProvider.retrieveMatchesProfiles();
-    },);
+    });
     super.initState();
   }
 
@@ -31,15 +31,13 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
   Widget build(BuildContext context) {
     final matchProvider = context.watch<MatchProvider>();
     final authProvider = context.watch<AuthProvider>();
-    if(matchProvider.matchesProfileLoading) {
-      return Center(child: CircularProgressIndicator(),);
+    if (matchProvider.matchesProfileLoading) {
+      return Center(child: CircularProgressIndicator());
     }
-    if(matchProvider.matchesProfilesError.isNotEmpty) {
-      return Center(
-        child: Text(matchProvider.matchesProfilesError),
-      );
+    if (matchProvider.matchesProfilesError.isNotEmpty) {
+      return Center(child: Text(matchProvider.matchesProfilesError));
     }
-    if(matchProvider.matchesProfiles.isNotEmpty){
+    if (matchProvider.matchesProfiles.isNotEmpty) {
       return ListView.builder(
         itemCount: matchProvider.matchesProfiles.length,
         itemBuilder: (context, index) {
@@ -47,13 +45,35 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
           return MatchesListWidget(
             matchUser: profile,
             onViewProfile: () {
-              context.push(CustomRouts.matchProfileDetails,extra: authProvider.userModel!.userId == profile.sender.id? profile.receiver.id : profile.sender.id);
+              context.push(
+                CustomRouts.matchProfileDetails,
+                extra: authProvider.userModel!.userId == profile.sender.id
+                    ? profile.receiver.id
+                    : profile.sender.id,
+              );
             },
             onMessage: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => ConversationScreen(name: authProvider.userModel!.userId == profile.sender.id?profile.receiver.fullName : profile.sender.fullName, imageUrl:authProvider.userModel!.userId == profile.sender.id?profile.receiver.photo : profile.sender.photo, inboxID:profile.inboxId, id:  profile.id,isBlocked: profile.blocked,),
+                  builder: (_) => ConversationScreen(
+                    name: authProvider.userModel!.userId == profile.sender.id
+                        ? profile.receiver.fullName
+                        : profile.sender.fullName,
+                    imageUrl:
+                        authProvider.userModel!.userId == profile.sender.id
+                        ? profile.receiver.photo
+                        : profile.sender.photo,
+                    inboxID: profile.inboxId,
+                    id: profile.id,
+                    isBlocked: profile.blocked,
+                    chatUserID: authProvider.userModel!.userId == profile.sender.id
+                        ? profile.receiver.id
+                        : profile.sender.id,
+                    isOnline: authProvider.userModel!.userId == profile.sender.id
+                        ? profile.receiver.isOnline
+                        : profile.sender.isOnline,
+                  ),
                 ),
               );
             },

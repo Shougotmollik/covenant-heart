@@ -120,11 +120,11 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(
-                'Find your match',
+                'Find your Match',
                 style: TextStyle(
                   color: AppColors.text,
                   fontWeight: FontWeight.w600,
-                  fontSize: 20.sp,
+                  fontSize: 24.sp,
                 ),
               ),
             ),

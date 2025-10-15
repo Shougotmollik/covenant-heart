@@ -130,6 +130,9 @@ class Profile {
   int age;
   String country;
   String location;
+  String placeId;
+  double latitude;
+  double longitude;
   int ageFrom;
   int ageTo;
   String smokingChoice;
@@ -139,7 +142,11 @@ class Profile {
   String relationalIntention;
   String fashionStyle;
   String physicalActivity;
-  double height;
+  String kids;
+  String ethnitity;
+  String educationLevel;
+  int feet;
+  int inch;
 
   Profile({
     required this.id,
@@ -151,6 +158,9 @@ class Profile {
     required this.age,
     required this.country,
     required this.location,
+    required this.placeId,
+    required this.latitude,
+    required this.longitude,
     required this.ageFrom,
     required this.ageTo,
     required this.smokingChoice,
@@ -160,7 +170,11 @@ class Profile {
     required this.relationalIntention,
     required this.fashionStyle,
     required this.physicalActivity,
-    required this.height,
+    required this.kids,
+    required this.ethnitity,
+    required this.educationLevel,
+    required this.feet,
+    required this.inch,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
@@ -173,6 +187,9 @@ class Profile {
     age: json["age"],
     country: json["country"],
     location: json["location"],
+    placeId: json["place_id"],
+    latitude: json["latitude"],
+    longitude: json["longitude"],
     ageFrom: json["age_from"],
     ageTo: json["age_to"],
     smokingChoice: json["smoking_choice"],
@@ -182,7 +199,11 @@ class Profile {
     relationalIntention: json["relational_intention"],
     fashionStyle: json["fashion_style"],
     physicalActivity: json["physical_activity"],
-    height: json["height"],
+    kids: json["kids"],
+    ethnitity: json["ethnitity"],
+    educationLevel: json["education_level"],
+    feet: json["feet"],
+    inch: json["inch"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -195,6 +216,9 @@ class Profile {
     "age": age,
     "country": country,
     "location": location,
+    "place_id": placeId,
+    "latitude": latitude,
+    "longitude": longitude,
     "age_from": ageFrom,
     "age_to": ageTo,
     "smoking_choice": smokingChoice,
@@ -204,6 +228,10 @@ class Profile {
     "relational_intention": relationalIntention,
     "fashion_style": fashionStyle,
     "physical_activity": physicalActivity,
-    "height": height,
+    "kids": kids,
+    "ethnitity": ethnitity,
+    "education_level": educationLevel,
+    "feet": feet,
+    "inch": inch,
   };
 }

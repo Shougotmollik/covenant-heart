@@ -9,6 +9,7 @@ List<ProfileCardModel> profileCardModelFromJson(String str) => List<ProfileCardM
 String profileCardModelToJson(List<ProfileCardModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class ProfileCardModel {
+  int id;
   int userId;
   String fullName;
   String bio;
@@ -17,6 +18,9 @@ class ProfileCardModel {
   int age;
   String country;
   String location;
+  String placeId;
+  double latitude;
+  double longitude;
   int ageFrom;
   int ageTo;
   String smokingChoice;
@@ -26,11 +30,19 @@ class ProfileCardModel {
   String relationalIntention;
   String fashionStyle;
   String physicalActivity;
+  String kids;
+  String ethnitity;
+  String educationLevel;
+  int feet;
+  int inch;
   String photo;
   List<Image> images;
+  bool showAge;
+  bool showLocation;
   bool dateReadyMode;
 
   ProfileCardModel({
+    required this.id,
     required this.userId,
     required this.fullName,
     required this.bio,
@@ -39,6 +51,9 @@ class ProfileCardModel {
     required this.age,
     required this.country,
     required this.location,
+    required this.placeId,
+    required this.latitude,
+    required this.longitude,
     required this.ageFrom,
     required this.ageTo,
     required this.smokingChoice,
@@ -48,12 +63,20 @@ class ProfileCardModel {
     required this.relationalIntention,
     required this.fashionStyle,
     required this.physicalActivity,
+    required this.kids,
+    required this.ethnitity,
+    required this.educationLevel,
+    required this.feet,
+    required this.inch,
     required this.photo,
     required this.images,
     required this.dateReadyMode,
+    required this.showAge,
+    required this.showLocation,
   });
 
   factory ProfileCardModel.fromJson(Map<String, dynamic> json) => ProfileCardModel(
+    id: json["id"],
     userId: json["user_id"],
     fullName: json["full_name"],
     bio: json["bio"],
@@ -62,6 +85,9 @@ class ProfileCardModel {
     age: json["age"],
     country: json["country"],
     location: json["location"],
+    placeId: json["place_id"],
+    latitude: json["latitude"],
+    longitude: json["longitude"],
     ageFrom: json["age_from"],
     ageTo: json["age_to"],
     smokingChoice: json["smoking_choice"],
@@ -71,12 +97,20 @@ class ProfileCardModel {
     relationalIntention: json["relational_intention"],
     fashionStyle: json["fashion_style"],
     physicalActivity: json["physical_activity"],
+    kids: json["kids"],
+    ethnitity: json["ethnitity"],
+    educationLevel: json["education_level"],
+    feet: json["feet"],
+    inch: json["inch"],
     photo: json["photo"],
     images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
-    dateReadyMode: json["date_ready_mode"]??false,
+    showAge: json["show_age"],
+    showLocation: json["show_location"],
+    dateReadyMode: json["date_ready_mode"],
   );
 
   Map<String, dynamic> toJson() => {
+    "id": id,
     "user_id": userId,
     "full_name": fullName,
     "bio": bio,
@@ -85,6 +119,9 @@ class ProfileCardModel {
     "age": age,
     "country": country,
     "location": location,
+    "place_id": placeId,
+    "latitude": latitude,
+    "longitude": longitude,
     "age_from": ageFrom,
     "age_to": ageTo,
     "smoking_choice": smokingChoice,
@@ -94,9 +131,16 @@ class ProfileCardModel {
     "relational_intention": relationalIntention,
     "fashion_style": fashionStyle,
     "physical_activity": physicalActivity,
+    "kids": kids,
+    "ethnitity": ethnitity,
+    "education_level": educationLevel,
+    "feet": feet,
+    "inch": inch,
     "photo": photo,
     "images": List<dynamic>.from(images.map((x) => x.toJson())),
     "date_ready_mode": dateReadyMode,
+    "show_age": showAge,
+    "show_location": showLocation,
   };
 }
 

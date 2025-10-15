@@ -11,7 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../utils.dart' as utils;
-import '../../../../view/home_navigator/profile/widgets/switch.dart';
+import '../widgets/switch.dart';
 import '../provider/auth_provider.dart';
 
 

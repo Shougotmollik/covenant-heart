@@ -1,16 +1,17 @@
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:christian_dating_app/features/message/socket_service.dart';
-import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import '../core/app/app_prefs.dart';
-import '../core/constants/app_colors.dart';
+import '../../core/app/app_prefs.dart';
+import '../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:flutter_svg/svg.dart';
-import '../service_locator.dart';
+import '../../service_locator.dart';
+
+
 
 
 
@@ -41,11 +42,9 @@ class _SplashScreenState extends State<SplashScreen> {
         final authProvider = context.read<AuthProvider>();
         await authProvider.retrieveUserProfile();
         if (authProvider.retrieveUserModelError.isEmpty && authProvider.userModel != null && !authProvider.retrieveUserModelLoading ){
-
           final token = _appPrefs.accessToken;
           if (token != null) {
            _socketService.connect(token);
-
           }
           if(mounted){
           context.go(CustomRouts.home);

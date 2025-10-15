@@ -33,15 +33,14 @@ class MessageRepoImpl implements MessageRepository{
   }
 
   @override
-  Future<Either<Failure, List<Message>>> retrieveMessages( String inboxID)async {
+  Future<Either<Failure, MessageModel>> retrieveMessages( String inboxID)async {
     try{
       final response = await apiService.get(
         endPoint: "chat/messages/$inboxID/",
         requiresToken: true,
       );
       if (response.statusCode == 200) {
-        final List<dynamic> data = response.data["messages"];
-        final messages = data.map((e) => Message.fromJson(e)).toList();
+        final messages =  MessageModel.fromJson(response.data);
         return Right(messages);
 
       } else {
@@ -69,6 +68,27 @@ class MessageRepoImpl implements MessageRepository{
     }catch(error){
       return Left(ErrorHandler.handle(error).failure);
     }
+  }
+
+  @override
+  Future<Either<Failure, String>> blockChat(int chatID) async{
+
+    try{
+      final response = await apiService.put(
+        endPoint: "chat/block/$chatID/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        return Right("Blocked Successfully");
+
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+
   }
 
 

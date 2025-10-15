@@ -18,9 +18,9 @@ class SignInScreen extends StatefulWidget {
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  final TextEditingController _emailController = TextEditingController(text: "sinthiya@gmail.com");
-  final TextEditingController _passwordController = TextEditingController(text: "344133");
 
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
   String? _emailError;
   String? _passwordError;
 
@@ -82,7 +82,6 @@ class _SignInScreenState extends State<SignInScreen> {
           authProvider.resetSignInState();
         }
       }
-
     },);
 
 

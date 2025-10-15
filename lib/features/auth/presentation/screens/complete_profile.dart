@@ -9,6 +9,8 @@ import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import '../../../../widgets/custom_dropdown.dart';
+import '../../../../widgets/google_map.dart';
 import '../../data/model/country_model.dart';
 import '../../data/model/complete_profile_model.dart';
 import '../widgets/country_picker_widgets.dart';
@@ -30,12 +32,17 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   TextEditingController _locationController = TextEditingController();
   List<CountryModel> allCountries=[];
   String selectedGender = 'Male';
-  String selectedKid = 'No';
-
-  int heightSelectedValue=150;
+  String? _kidSelectedValue;
+  String? _feetSelectedValue;
+  String? _inchSelectedValue;
+  String? _educationLevelSelectedValue;
+  String? _ethnicitySelectedValue;
   late PageController _pageController;
   final _hobbiesController = StringTagController();
 
+  String? _selectedSmokingOption;
+
+  List<String> _smokingOptions = [ 'Regularly', 'Occasionally','Rarely','Never',];
 
   Future<List<CountryModel>> loadCountries() async {
     final String response = await rootBundle.loadString('assets/country/country.json');
@@ -47,10 +54,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   @override
   void initState() {
     super.initState();
-    _pageController=  PageController(
-      initialPage: heightSelectedValue,
-      viewportFraction: 0.2,
-    );
     WidgetsBinding.instance.addPostFrameCallback((_) async {
 
       final countries = await loadCountries();
@@ -82,8 +85,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   String? _ageError;
   String? _locationError;
   String? _countryError;
-
+  String? _childrenError;
+  String? _ethnicityError;
+  String? _educationLevelError;
+  String? _feetError;
+  String? _inchError;
   CountryModel? selectedCountry;
+
+
+
+  String? placeID;
+  String? longitude;
+  String? latitude;
+
 
   void _continue() {
     bool hasError = false;
@@ -92,6 +106,31 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       setState(() => _countryError = '* Please select a country');
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _countryError = null);
+      });
+      hasError = true;
+    }
+
+    if(_kidSelectedValue==null){
+      setState(() => _childrenError = '* Please select children option');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _childrenError = null);
+      });
+      hasError = true;
+    }
+
+
+    if(_ethnicitySelectedValue==null){
+      setState(() => _ethnicityError = '* Please select ethnicity option');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _ethnicityError = null);
+      });
+      hasError = true;
+    }
+
+    if(_educationLevelSelectedValue==null){
+      setState(() => _educationLevelError = '* Please select education level option');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _educationLevelError = null);
       });
       hasError = true;
     }
@@ -121,6 +160,23 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
+
+    if (_feetSelectedValue == null) {
+      setState(() => _feetError = '* Please select feet');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _feetError = null);
+      });
+      hasError = true;
+    }
+
+    if (_inchSelectedValue == null) {
+      setState(() => _inchError = '* Please select inch');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _inchError = null);
+      });
+      hasError = true;
+    }
+
     if (_locationController.text.trim().isEmpty) {
       setState(() => _locationError = '* Please enter your location');
       Future.delayed(const Duration(seconds: 2), () {
@@ -140,7 +196,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         age: int.tryParse(_ageController.text.trim()),
         country: selectedCountry?.name,
         location: _locationController.text.trim(),
-        height: double.tryParse(heightSelectedValue.toString()),
+        kids: _kidSelectedValue,
+        ethnicity:  _ethnicitySelectedValue,
+        educationLevel: _educationLevelSelectedValue,
+        feet: _feetSelectedValue,
+        inches: _inchSelectedValue,
+        placeID: placeID,
+        longitude: latitude,
+        latitude: longitude,
       );
       context.read<AuthProvider>().setProfileData(profileData);
       context.push(CustomRouts.completePreference);
@@ -153,6 +216,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
 
 
+  Widget _dropdownArrow() {
+    return Icon(
+      Icons.keyboard_arrow_down_rounded,
+      size: 24,
+      color: AppColors.border,
+    );
+  }
   List<String> hobbySuggestions = [
     "Acting",
     "Archery",
@@ -328,7 +398,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   }).toList(),
                 ),
                 Text(
-                  "Do you want kid",
+                  "Children",
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 16.sp,
@@ -336,26 +406,32 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   ),
                 ),
 
-                Row(
-                  children: ['Yes', 'No'].map((option) {
-                    return Row(
-                      children: [
-                        Radio<String>(
-                          value: option,
-                          groupValue: selectedKid,
-                          activeColor: AppColors.primary, // circle color
-                          onChanged: (value) {
-                            setState(() {
-                              selectedKid = value!;
-                            });
-                          },
-                        ),
-                        Text(option, style: TextStyle(fontSize: 14.sp)),
-                      ],
-                    );
-                  }).toList(),
-                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomDropDown(
+                      selectedOption: _kidSelectedValue,
+                      options: ["Don't have kids","Open to kids","Have kids","Unsure","Want kids"],
+                      icon: _dropdownArrow(),
+                      onChanged: (value) {
+                        setState(() {
+                          _kidSelectedValue = value;
+                        });
+                      },
+                      validator: (value) => value == null ? 'Select' : null,
+                      hintText: Text("Select"),
+                    ),
 
+                    if (_childrenError != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                        child: Text(
+                          _childrenError!,
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                        ),
+                      )
+                  ],
+                ),
 
 
                 InputFieldVTwo(
@@ -366,6 +442,44 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   maxLines: 4,
                   error: _aboutError,
                 ),
+
+                Text(
+                  "Ethnicity",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomDropDown(
+                      selectedOption: _ethnicitySelectedValue,
+                      options: ["Caucasian","African American","Chinese","Caribbean","Middle Eastern","Asian","Jewish","Hispanic","Native American","Black American","African","Haitian","Armenian","Dominican"],
+                      icon: _dropdownArrow(),
+                      onChanged: (value) {
+                        setState(() {
+                          _ethnicitySelectedValue = value;
+                        });
+                      },
+                      validator: (value) => value == null ? 'Select' : null,
+                      hintText: Text("Select"),
+                    ),
+
+                    if (_ethnicityError != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                        child: Text(
+                          _ethnicityError!,
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                        ),
+                      )
+
+                  ],
+                ),
+
+
                 Text(
                   "Hobbies",
                   style: TextStyle(
@@ -517,14 +631,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     );
                   },
                 ),
-                InputFieldVTwo(
-                  hintText: 'Enter your age',
-                  title: 'Age',
-                  controller: _ageController,
-                  error: _ageError,
-                ),
                 Text(
-                  "Height (cm)",
+                  "Education Level",
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 16.sp,
@@ -532,67 +640,197 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   ),
                 ),
                 Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      height: 50,
-                      width: MediaQuery.sizeOf(context).width,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: PageView.builder(
-                          controller: _pageController,
-                          scrollDirection: Axis.horizontal,
-                        itemCount:  300,
-                        onPageChanged: (value) {
-                          setState(() {
-                            heightSelectedValue = value;
-                          });
-                        },
-                        itemBuilder: (context, index) {
-                          return Center(
-                            child: Text(
-                                index.toString(),
-                              style:heightSelectedValue== index?
-                              TextStyle(
-                                color: Colors.black,
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w600,
-                              )
-                                  :
-                              TextStyle(
-                                color: Colors.grey,
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.normal,
-                              )
-                            ),
-                          );
-                        },
-                      ),
+                    CustomDropDown(
+                      selectedOption: _educationLevelSelectedValue,
+                      options: ["High school","Trade/tech school","In college","Undergraduate","Graduate Degree"],
+                      icon: _dropdownArrow(),
+                      onChanged: (value) {
+                        setState(() {
+                          _educationLevelSelectedValue = value;
+                        });
+                      },
+                      validator: (value) => value == null ? 'Select' : null,
+                      hintText: Text("Select"),
                     ),
-                    Icon(
-                      Icons.arrow_drop_up,
-                      size: 32,
-                    ),
+
+                    if (_educationLevelError != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                        child: Text(
+                          _educationLevelError!,
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                        ),
+                      )
                   ],
                 ),
+
+                InputFieldVTwo(
+                  hintText: 'Enter your age',
+                  title: 'Age',
+                  controller: _ageController,
+                  error: _ageError,
+                ),
+                Text(
+                  "Height",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+
+                Row(
+                  spacing: 10,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomDropDown(
+                            selectedOption: _feetSelectedValue,
+                            options: ["1","2","3","4","5","6","7"],
+                            icon: _dropdownArrow(),
+                            onChanged: (value) {
+                              setState(() {
+                                _feetSelectedValue = value;
+                              });
+                            },
+                            validator: (value) => value == null ? 'Select' : null,
+                            hintText: Text("Feet"),
+                          ),
+                          if (_feetError != null)
+                            Padding(
+                              padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                              child: Text(
+                                _feetError!,
+                                style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                              ),
+                            )
+                        ],
+                      ),
+                    ),
+
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomDropDown(
+                            selectedOption: _inchSelectedValue,
+                            options: ["0","1","2","3","4","5","6","7","8","9","10","11"],
+                            icon: _dropdownArrow(),
+                            onChanged: (value) {
+                              setState(() {
+                                _inchSelectedValue = value;
+                              });
+                            },
+                            validator: (value) => value == null ? 'Select' : null,
+                            hintText: Text("Inch"),
+                          ),
+                          if (_inchError != null)
+                            Padding(
+                              padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                              child: Text(
+                                _inchError!,
+                                style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                              ),
+                            )
+                        ],
+                      ),
+                    ),
+
+                  ],
+                ),
+
+
+                // Column(
+                //   mainAxisAlignment: MainAxisAlignment.center,
+                //   crossAxisAlignment: CrossAxisAlignment.center,
+                //   children: [
+                //     Container(
+                //       height: 50,
+                //       width: MediaQuery.sizeOf(context).width,
+                //       decoration: BoxDecoration(
+                //         borderRadius: BorderRadius.circular(10),
+                //         border: Border.all(color: AppColors.border),
+                //       ),
+                //       child: PageView.builder(
+                //           controller: _pageController,
+                //           scrollDirection: Axis.horizontal,
+                //         itemCount:  300,
+                //         onPageChanged: (value) {
+                //           setState(() {
+                //             heightSelectedValue = value;
+                //           });
+                //         },
+                //         itemBuilder: (context, index) {
+                //           return Center(
+                //             child: Text(
+                //                 index.toString(),
+                //               style:heightSelectedValue== index?
+                //               TextStyle(
+                //                 color: Colors.black,
+                //                 fontSize: 16.sp,
+                //                 fontWeight: FontWeight.w600,
+                //               )
+                //                   :
+                //               TextStyle(
+                //                 color: Colors.grey,
+                //                 fontSize: 12.sp,
+                //                 fontWeight: FontWeight.normal,
+                //               )
+                //             ),
+                //           );
+                //         },
+                //       ),
+                //     ),
+                //     Icon(
+                //       Icons.arrow_drop_up,
+                //       size: 32,
+                //     ),
+                //   ],
+                // ),
+
+
+
                 InputFieldVTwo(
                   hintText: 'City, State',
                   title: 'Location',
                   controller: _locationController,
                   error: _locationError,
+                  onTap: () {
+
+                    Navigator.push(context, MaterialPageRoute(builder: (context) =>  GoogleMapScreen(
+                      apiKey: "AIzaSyC8DeqOM4oFzpQUckSYy6OLBJpWC3ihlqE",
+                      withScaffold: true,
+                      onLocationSelect: (value) {
+                        setState(() {
+                          _locationController.text = value.name;
+                          placeID = value.placeId;
+                          latitude = value.position.latitude.toString();
+                          longitude = value.position.longitude.toString();
+
+                        });
+                        Navigator.pop(context);
+
+
+                      },
+                    ),
+                    )
+                    );
+                  },
+                  
                 ),
 
+                SizedBox(height: 20.h,),
                 PrimaryButton(
                   text: 'Continue',
                   onTap: () {
                     _continue();
-
                   },
                 ),
-
+                SizedBox(height: 20.h,),
               ],
             ),
           ),

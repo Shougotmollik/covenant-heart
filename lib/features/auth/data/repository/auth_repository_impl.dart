@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/complete_profile_model.dart';
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
+import 'package:christian_dating_app/features/auth/data/model/site_model.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -12,7 +13,9 @@ import '../../../../core/network/api_service.dart';
 import '../../../../core/network/error_handle.dart';
 import '../../../../core/network/failure.dart';
 import '../../domain/repository/auth_repository.dart';
+import '../model/block_list_model.dart';
 import '../model/sign_up_request_dto.dart';
+import '../model/use_model_dto.dart';
 
 
 
@@ -277,6 +280,85 @@ class AuthRepositoryImpl implements AuthRepository {
       return Right(true);
     } catch (error) {
       log(error.toString());
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<BlockListResponse>>> getBlockList() async{
+    try{
+      final response = await _apiService.get(
+        endPoint: "chat/blocklist/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        final List<BlockListResponse> blockList = (response.data as List).map((e) => BlockListResponse.fromJson(e)).toList();
+
+        return Right(blockList);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      log(error.toString());
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, String>> unblockById(int id) async{
+
+    try{
+      final response = await _apiService.delete(
+        endPoint: "chat/unblock/$id/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 204) {
+        return Right("User unblocked successfully");
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+  }
+
+  @override
+  Future<Either<Failure, SiteResponse>> getSiteSettings() async{
+
+    try{
+      final response = await _apiService.get(
+        endPoint: "site/terms-and-conditions/",
+        requiresToken: false,
+      );
+      if (response.statusCode == 200) {
+        final siteResponse = SiteResponse.fromJson(response.data);
+        return Right(siteResponse);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+  @override
+  Future<Either<Failure, String>> updateUserProfile(UserProfileDto userProfileDto)async {
+
+    try{
+      final response = await _apiService.post(
+        endPoint: "user/update-profile/",
+        requiresToken: true,
+        data: userProfileDto.toJson(),
+
+      );
+      if (response.statusCode == 201) {
+        return Right("Profile updated successfully");
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
       return Left(ErrorHandler.handle(error).failure);
     }
   }

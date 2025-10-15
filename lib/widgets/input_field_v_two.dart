@@ -8,6 +8,9 @@ class InputFieldVTwo extends StatefulWidget {
   final bool isPasswordField;
   final String? error;
   final String? title;
+
+  final VoidCallback? onTap;
+   final bool readOnly;
   final bool optional;
   final Color? fillColor;
   final int? minLines;
@@ -20,8 +23,10 @@ class InputFieldVTwo extends StatefulWidget {
     required this.controller,
     this.isPasswordField = false,
     this.optional = false,
+    this.readOnly = false,
     this.border,
     this.error,
+    this.onTap,
     this.title,
     this.fillColor,
     this.minLines,
@@ -107,12 +112,14 @@ class _InputFieldVTwoState extends State<InputFieldVTwo> {
           alignment: Alignment.topRight,
           children: [
             TextField(
+              readOnly:  widget.readOnly,
               cursorColor: AppColors.text,
               obscureText: _obscureText,
               focusNode: _focusNode,
               controller: widget.controller,
               minLines: widget.minLines,
               maxLines: widget.maxLines,
+              onTap:  widget.onTap,
               decoration: InputDecoration(
                 alignLabelWithHint: true,
                 isDense: true,

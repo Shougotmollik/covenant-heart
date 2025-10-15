@@ -10,38 +10,26 @@ import 'package:christian_dating_app/features/auth/presentation/screens/enter_em
 import 'package:christian_dating_app/features/auth/presentation/screens/reset_password.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/sign_in.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/sign_up.dart';
-import 'package:christian_dating_app/view/auth/sign_up_validation.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/uoload_photos.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/verify_user.dart';
-import 'package:christian_dating_app/view/home_navigator.dart';
+import 'package:christian_dating_app/features/home_navigator.dart';
 import 'package:christian_dating_app/features/home/presentation/screen/notification.dart';
 import 'package:christian_dating_app/features/prayer/presentation/screen/create_prayer.dart';
 import 'package:christian_dating_app/features/prayer/presentation/screen/prayer_list.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/block_list.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/edit_profile.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/block_list.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/change_password.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/community_guideline.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/pribacy_policy.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/settings.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/settings/terms_condition.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/subscription.dart';
-import 'package:christian_dating_app/view/splash_screen.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/terms_condition.dart';
+import 'package:christian_dating_app/features/subscription/subscription.dart';
+import 'package:christian_dating_app/features/splash/splash_screen.dart';
 import 'package:christian_dating_app/view/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'features/auth/presentation/screens/community_guideline.dart';
+import 'features/auth/presentation/screens/edit_profile.dart';
+import 'features/auth/presentation/screens/privacy_policy.dart';
 import 'features/auth/presentation/screens/upload_profile_photo_screen.dart';
 
-Future<bool> isSingedIn() async {
-  SharedPreferences localStorage = await SharedPreferences.getInstance();
-  String? accessToken = localStorage.getString('access_token');
-
-  if (accessToken != null) {
-    return true;
-  } else {
-    return false;
-  }
-}
 
 class CustomRouts {
   const CustomRouts._();
@@ -74,6 +62,7 @@ class CustomRouts {
   static const termsServices = '/terms-services';
   static const uploadProfilePicture = '/upload-profile-picture';
   static const matchProfileDetails = '/match_profile_details';
+  static const mapScreen = '/map_screen';
 }
 
 final myRoutes = GoRouter(
@@ -115,15 +104,6 @@ final myRoutes = GoRouter(
       builder: (context, state) => const SignUpScreen(),
     ),
 
-
-    GoRoute(
-      path: CustomRouts.signUpVerification,
-      builder: (context, state) {
-        final email = state.uri.queryParameters['email'];
-
-        return SignUpVerification(emailAddress: email!);
-      },
-    ),
 
 
     GoRoute(

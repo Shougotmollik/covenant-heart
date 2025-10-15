@@ -22,7 +22,7 @@ class EnterEmail extends StatefulWidget {
 
 class _EnterEmailState extends State<EnterEmail> {
 
-  final TextEditingController _emailController = TextEditingController(text: "zihad@gmail.com");
+  final TextEditingController _emailController = TextEditingController();
 
   @override
   void dispose() {

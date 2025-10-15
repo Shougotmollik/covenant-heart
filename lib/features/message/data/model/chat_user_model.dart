@@ -9,8 +9,9 @@ class InboxModel {
   final int match;
   final ChatUser chatUser;
   final bool blocked;
-  final LastMessage? lastMessage;
-  final int unseenCount;
+   LastMessage? lastMessage;
+   int unseenCount;
+
 
   InboxModel({
     required this.id,
@@ -20,6 +21,7 @@ class InboxModel {
     required this.blocked,
     this.lastMessage,
     required this.unseenCount,
+
   });
 
   factory InboxModel.fromJson(Map<String, dynamic> json) => InboxModel(
@@ -46,31 +48,39 @@ class InboxModel {
 }
 
 class ChatUser {
+  final int id;
   final String name;
   final String photo;
+  final bool isOnline;
 
   ChatUser({
     required this.name,
     required this.photo,
+    required this.id,
+    required this.isOnline,
   });
 
   factory ChatUser.fromJson(Map<String, dynamic> json) => ChatUser(
     name: json["name"],
     photo: json["photo"],
+    isOnline: json["is_online"] ?? false,
+    id: json["id"],
   );
 
   Map<String, dynamic> toJson() => {
     "name": name,
     "photo": photo,
+    "is_online": isOnline,
+    "id": id,
   };
 }
 
 class LastMessage {
   final String sender;
   final String receiver;
-  final String message;
+   String message;
   final bool seen;
-  final DateTime timestamp;
+   DateTime timestamp;
 
   LastMessage({
     required this.sender,

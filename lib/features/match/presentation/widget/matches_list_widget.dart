@@ -61,46 +61,53 @@ class _MatchesListWidgetState extends State<MatchesListWidget> {
                         ),
                       ),
                 SizedBox(width: 12.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "${authProvider.userModel!.userId == widget.matchUser.sender.id ? widget.matchUser.receiver.fullName : widget.matchUser.sender.fullName}, ${authProvider.userModel!.userId == widget.matchUser.sender.id ? widget.matchUser.receiver.age : widget.matchUser.sender.age}",
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${authProvider.userModel!.userId == widget.matchUser.sender.id ? widget.matchUser.receiver.fullName : widget.matchUser.sender.fullName}, ${authProvider.userModel!.userId == widget.matchUser.sender.id ? widget.matchUser.receiver.age : widget.matchUser.sender.age}",
+                        style: TextStyle(
+                          color: AppColors.text,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      authProvider.userModel!.userId == widget.matchUser.sender.id
-                          ? widget.matchUser.receiver.location
-                          : widget.matchUser.sender.location,
-                      style: TextStyle(
-                        color: AppColors.hintText,
-                        fontSize: 12.sp,
+                      authProvider.userModel!.showLocation?
+                      Text(
+                        authProvider.userModel!.userId == widget.matchUser.sender.id
+                            ? widget.matchUser.receiver.location
+                            : widget.matchUser.sender.location,
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ):SizedBox.shrink(),
+                      SizedBox(height: 6.h),
+                      Text(
+                        authProvider.userModel!.userId == widget.matchUser.sender.id
+                            ? widget.matchUser.receiver.faithAndChurch
+                            : widget.matchUser.sender.faithAndChurch,
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      authProvider.userModel!.userId == widget.matchUser.sender.id
-                          ? widget.matchUser.receiver.faithAndChurch
-                          : widget.matchUser.sender.faithAndChurch,
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
+                      Text(
+                        authProvider.userModel!.userId == widget.matchUser.sender.id
+                            ? widget.matchUser.receiver.gender
+                            : widget.matchUser.sender.gender,
+                        style: TextStyle(
+                          color: Colors.black.withValues(alpha: 0.5),
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text("Male",
-                      style: TextStyle(
-                        color: Colors.black.withValues(alpha: 0.5),
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -162,6 +169,8 @@ class _MatchesListWidgetState extends State<MatchesListWidget> {
                   ),
                 ),
                 SizedBox(width: 12.w),
+
+                if(!widget.matchUser.blocked)
                 InkWell(
                   onTap: widget.onMessage,
                   child: Container(

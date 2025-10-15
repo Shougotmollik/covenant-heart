@@ -148,7 +148,7 @@ class _MatchProfileDetailsState extends State<MatchProfileDetails> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Gender',
+                        'Basic Information',
                         style: TextStyle(
                           color: AppColors.text,
                           fontSize: 16.sp,
@@ -156,14 +156,9 @@ class _MatchProfileDetailsState extends State<MatchProfileDetails> {
                         ),
                       ),
                       SizedBox(height: 12.h),
-                      Text(
-                        matchProvider.matchProfileDetails!.gender,
-                        style: TextStyle(
-                          color: AppColors.hintText,
-                          fontSize: 14.sp,
-                          height: 1.6,
-                        ),
-                      ),
+                      _lifeStyleWidget(name: 'Gender', value: matchProvider.matchProfileDetails!.gender),
+                      _lifeStyleWidget(name: 'Height', value: "${matchProvider.matchProfileDetails!.feet}' ${matchProvider.matchProfileDetails!.inch}\""),
+                      _lifeStyleWidget(name: 'Kids', value: matchProvider.matchProfileDetails!.kids),
                     ],
                   ),
                 ),

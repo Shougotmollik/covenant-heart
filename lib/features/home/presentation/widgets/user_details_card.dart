@@ -166,13 +166,15 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                       ],
                     ),
 
-                    authProvider.userModel!.showLocation?  Text(
+                    widget.profileCardModel.showLocation?  Text(
                       "${widget.profileCardModel.location}",
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ):SizedBox.shrink(),
                     Text(
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",

@@ -45,6 +45,33 @@ class MessageProvider extends ChangeNotifier {
         _inboxes = inboxes;
         _inboxesLoading = false;
         notifyListeners();
+        if (_socketSubscription != null) return;
+        _socketSubscription = socketService.socketResponse.listen((message) {
+          log("message: ${message.toString()}");
+          if (message["type"] == "message.chat") {
+            try {
+              log("incoming message from socket : ${message["data"]}");
+              final newMessage = Message.fromJson(message["data"]);
+              final inboxIndex = _inboxes.indexWhere((inbox) => inbox.inboxId == newMessage.inboxID);
+              log("Find index: ${inboxIndex.toString()}");
+              if (inboxIndex != -1) {
+                final inbox = _inboxes[inboxIndex];
+                log("find index object: ${inbox.toString()}");
+                inbox.lastMessage!.message= newMessage.text;
+                inbox.lastMessage!.timestamp= newMessage.timestamp;
+                inbox.unseenCount += 1;
+                log("find updated object: ${inbox.toString()}");
+                //here i just move this into the top of the list
+                _inboxes.insert(0, _inboxes.removeAt(inboxIndex));
+                notifyListeners();
+              }
+
+            } catch (e) {
+              log("Error parsing message: $e");
+            }
+          }
+        });
+
       },
     );
   }
@@ -56,17 +83,16 @@ class MessageProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+
+
   bool _messageLoading = false;
-
   bool get messageLoading => _messageLoading;
-
   String _messageError = "";
-
   String get messageError => _messageError;
-
   List<Message> _messages = [];
-
   List<Message> get messages => _messages;
+  bool _isBlocked = false;
+  bool get isBlocked => _isBlocked;
 
   Future<void> retrieveMessages(String inboxId) async {
     _messageLoading = true;
@@ -80,15 +106,16 @@ class MessageProvider extends ChangeNotifier {
       },
       (messages) {
         socketService.sendEvent("join.chat", inboxId);
-        _messages = messages.reversed.toList();
+        _messages = messages.messages.reversed.toList();
+        _isBlocked= messages.blocked;
         _messageLoading = false;
-
         startListening();
-
         notifyListeners();
       },
     );
   }
+
+
 
   Future<void> leaveChat(String inboxId) async {
     socketService.sendEvent("leave.chat", inboxId);
@@ -109,12 +136,13 @@ class MessageProvider extends ChangeNotifier {
   void startListening() {
     if (_socketSubscription != null) return;
     _socketSubscription = socketService.socketResponse.listen((message) {
-      log("message: ${message.toString()}");
+
       if (message["type"] == "chat.message") {
+          log("incoming message from socket : ${message["data"]}");
         try {
-          log("message: ${message["data"]}");
           final newMessage = Message.fromJson(message["data"]);
-          if (_messages.any((element) => element.id == newMessage.id)) return;
+          log("find message object: ${newMessage.toString()}");
+          // if (_messages.any((element) => element.id == newMessage.id)) return;
           _messages.insert(0, newMessage);
           notifyListeners();
         } catch (e) {
@@ -164,6 +192,55 @@ class MessageProvider extends ChangeNotifier {
     _scriptureLoading = false;
     notifyListeners();
   }
+
+
+
+  bool _blockUserLoading = false;
+  bool get blockUserLoading => _blockUserLoading;
+  String _blockUserError = "";
+  String get blockUserError => _blockUserError;
+  String _blockUserSuccessMessage = "";
+  String get blockUserSuccessMessage => _blockUserSuccessMessage;
+
+
+
+  Future<void> blockUser(int inboxId) async {
+    _blockUserLoading = true;
+    _blockUserError = "";
+    _blockUserSuccessMessage = "";
+    notifyListeners();
+    final result = await messageRepository.blockChat(inboxId);
+
+    result.fold(
+      (failure) {
+        _blockUserError = failure.message;
+        _blockUserLoading = false;
+        notifyListeners();
+      },
+      (successMessage) {
+        _isBlocked = true;
+        _blockUserSuccessMessage = successMessage;
+        _blockUserLoading = false;
+        notifyListeners();
+      },
+    );
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }
 

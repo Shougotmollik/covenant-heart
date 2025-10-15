@@ -82,6 +82,7 @@ dependencies:
   camera:
   textfield_tags: ^3.0.1
   web_socket_channel:
+  flutter_html: ^3.0.0
 
 
 dev_dependencies:

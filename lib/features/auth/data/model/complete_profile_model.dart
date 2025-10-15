@@ -49,7 +49,14 @@ class ProfileData {
   String? relationalIntention;
   String? fashionStyle;
   String? physicalActivity;
-  double? height;
+  String?ethnicity;
+  String? educationLevel;
+  String? kids;
+  String? feet;
+  String? inches;
+  String? placeID;
+  String? latitude;
+  String? longitude;
 
   ProfileData({
     this.bio,
@@ -67,7 +74,15 @@ class ProfileData {
     this.relationalIntention,
     this.fashionStyle,
     this.physicalActivity,
-    this.height,
+    this.ethnicity,
+    this.educationLevel,
+    this.kids,
+    this.feet,
+    this.inches ,
+    this.placeID,
+    this.latitude,
+    this.longitude,
+
   });
 
   Map<String, dynamic> toJson() => {
@@ -86,13 +101,16 @@ class ProfileData {
     "relational_intention": relationalIntention,
     "fashion_style": fashionStyle,
     "physical_activity": physicalActivity,
-    "height": height,
+    "ethnitity":    ethnicity,
+    "education_level": educationLevel,
+    "kids": kids,
+    "feet": feet,
+    "inch": inches,
+    "place_id": placeID,
+    "latitude": latitude,
+    "longitude": longitude,
   };
 
-  @override
-  String toString() {
-    return 'ProfileData{bio: $bio, hobbies: $hobbies, gender: $gender, age: $age, country: $country, location: $location, ageFrom: $ageFrom, ageTo: $ageTo, smokingChoice: $smokingChoice, drinkingChoice: $drinkingChoice, faithLevel: $faithLevel, faithAndChurch: $faithAndChurch, relationalIntention: $relationalIntention, fashionStyle: $fashionStyle, physicalActivity: $physicalActivity, height: $height}';
-  }
 }
 
 class QuestionAndAnswer {
@@ -103,10 +121,5 @@ class QuestionAndAnswer {
 
   Map<String, dynamic> toJson() {
     return {'question': question, 'answer': answer};
-  }
-
-  @override
-  String toString() {
-    return 'QuestionAndAnswer{question: $question, answer: $answer}';
   }
 }

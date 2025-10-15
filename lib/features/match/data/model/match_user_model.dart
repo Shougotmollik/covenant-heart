@@ -61,6 +61,8 @@ class Profile {
   String country;
   String location;
   List<String> hobbies;
+  String gender;
+  bool isOnline;
 
   Profile({
     required this.id,
@@ -71,6 +73,8 @@ class Profile {
     required this.country,
     required this.location,
     required this.hobbies,
+    required this.gender,
+    required this.isOnline,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
@@ -81,6 +85,8 @@ class Profile {
     faithAndChurch: json["faith_and_church"],
     country: json["country"],
     location: json["location"],
+    gender:  json["gender"],
+    isOnline: json["is_online"] ,
     hobbies: List<String>.from(json["hobbies"].map((x) => x)),
   );
 
@@ -92,6 +98,8 @@ class Profile {
     "faith_and_church": faithAndChurch,
     "country": country,
     "location": location,
+    "gender":gender,
+    "is_online": isOnline,
     "hobbies": List<dynamic>.from(hobbies.map((x) => x)),
   };
 }

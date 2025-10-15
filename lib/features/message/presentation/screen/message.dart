@@ -106,6 +106,8 @@ class _ChatTileState extends State<ChatTile> {
               inboxID: widget.inbox.inboxId,
               id: widget.inbox.id,
               isBlocked:  widget.inbox.blocked,
+              chatUserID:  widget.inbox.chatUser.id,
+              isOnline:  widget.inbox.chatUser.isOnline,
 
             ),
           ),

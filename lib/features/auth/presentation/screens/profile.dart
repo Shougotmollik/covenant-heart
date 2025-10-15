@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
-import 'package:christian_dating_app/view/home_navigator/profile/widgets/switch.dart';
+import 'package:christian_dating_app/features/auth/presentation/widgets/switch.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,6 +43,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
       child: Column(
+
         children: [
           Stack(
             alignment: Alignment.bottomRight,
@@ -72,9 +73,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
-
-
-          SizedBox(height: 18.h),
           Text(
             "${userModel.fullName}, ${userModel.profile.age}",
             style: TextStyle(
@@ -87,7 +85,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
             userModel.profile.location,
             style: TextStyle(color: AppColors.hintText, fontSize: 14.sp),
           ),
-          SizedBox(height: 18.h),
           Text(
             userModel.profile.faithAndChurch,
             style: TextStyle(
@@ -96,7 +93,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fontWeight: FontWeight.w500,
             ),
           ),
-          SizedBox(height: 18.h),
           Wrap(
             runSpacing: 12.w,
             spacing: 12.w,
@@ -164,7 +160,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           CustomSwitch(
             value: authProvider.userModel!.dateReadyMode,
             onToggle: (newValue) {
-              log(newValue.toString());
               return authProvider.settingsToggleUpdate('date_ready_mode', newValue);
             },
           ),

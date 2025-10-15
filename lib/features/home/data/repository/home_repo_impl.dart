@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:christian_dating_app/core/network/api_service.dart';
 import 'package:christian_dating_app/core/network/failure.dart';
 import 'package:christian_dating_app/features/home/data/model/notification_model.dart';
@@ -28,6 +30,7 @@ class HomeRepositoryImpl implements HomeRepository{
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
+      log(error.toString());
       return Left(ErrorHandler.handle(error).failure);
     }
 

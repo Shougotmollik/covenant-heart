@@ -871,25 +871,28 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Widget buildWidget = SizedBox(
-      width: double.infinity,
-      height: double.infinity,
-      child: Stack(
-        children: [
-          GoogleMap(
-            onTap: _handleTap,
-            markers: markers,
-            mapType: MapType.normal,
-            zoomControlsEnabled: false,
-            initialCameraPosition: _initialPosition,
-            onMapCreated: (GoogleMapController controller) {
-              _controller.complete(controller);
-            },
-          ),
-          _searchWidget(),
-          _myLocationWidget(),
-          if (_selectedPlaceDetails != null) _selectedPositionDetailsWidget(),
-        ],
+
+    Widget buildWidget = SafeArea(
+      child: SizedBox(
+        width: double.infinity,
+        height: double.infinity,
+        child: Stack(
+          children: [
+            GoogleMap(
+              onTap: _handleTap,
+              markers: markers,
+              mapType: MapType.normal,
+              zoomControlsEnabled: false,
+              initialCameraPosition: _initialPosition,
+              onMapCreated: (GoogleMapController controller) {
+                _controller.complete(controller);
+              },
+            ),
+            _searchWidget(),
+            _myLocationWidget(),
+            if (_selectedPlaceDetails != null) _selectedPositionDetailsWidget(),
+          ],
+        ),
       ),
     );
 

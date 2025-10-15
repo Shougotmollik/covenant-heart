@@ -115,7 +115,7 @@ class _ProfileDetailsState extends State<ProfileDetails> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Gender',
+                      'Basic Information',
                       style: TextStyle(
                         color: AppColors.text,
                         fontSize: 16.sp,
@@ -123,14 +123,9 @@ class _ProfileDetailsState extends State<ProfileDetails> {
                       ),
                     ),
                     SizedBox(height: 12.h),
-                    Text(
-                      widget.profile.gender,
-                      style: TextStyle(
-                        color: AppColors.hintText,
-                        fontSize: 14.sp,
-                        height: 1.6,
-                      ),
-                    ),
+                    _lifeStyleWidget(name: 'Gender', value: widget.profile.gender),
+                    _lifeStyleWidget(name: 'Height', value: "${widget.profile.feet}' ${widget.profile.inch}\""),
+                    _lifeStyleWidget(name: 'Kids', value: widget.profile.kids),
                   ],
                 ),
               ),

@@ -204,6 +204,8 @@ class _SwipeCardState extends State<SwipeCard> {
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
+                       maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ):SizedBox.shrink(),
 
 
@@ -248,8 +250,10 @@ class _SwipeCardState extends State<SwipeCard> {
                           child: ElevatedButton(
                             onPressed: widget.onDisLicked,
                             child: Icon(
-                              Icons.heart_broken,
+                              Icons.close,
                               color: AppColors.primary,
+                              size: 24,
+
                             ),
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
@@ -264,6 +268,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             child: Icon(
                               Icons.favorite,
                               color: AppColors.primary,
+                              size: 24,
                             ),
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(

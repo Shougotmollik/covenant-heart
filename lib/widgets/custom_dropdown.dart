@@ -18,6 +18,7 @@ class CustomDropDown extends StatefulWidget {
   final TextStyle? optionTextStyle;
   final Widget? icon;
   final Widget? hintText;
+  final String? errorText;
 
   const CustomDropDown({
     super.key,
@@ -35,6 +36,7 @@ class CustomDropDown extends StatefulWidget {
     this.dropdownColor,
     this.hintText,
     required this.validator,
+    this.errorText,
   });
 
   @override

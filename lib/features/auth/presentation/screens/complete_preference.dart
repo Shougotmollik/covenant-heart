@@ -41,15 +41,15 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
 
   String? _selectedSmokingOption;
 
-  List<String> _smokingOptions = ['Never', 'Occasionally', 'Regularly'];
+  List<String> _smokingOptions = [ 'Regularly', 'Occasionally','Rarely','Never',];
 
   String? _selectedDrinkingOption;
 
-  List<String> _drinkingOptions = ['Never', 'Occasionally', 'Regularly'];
+  List<String> _drinkingOptions =  [ 'Regularly', 'Occasionally','Rarely','Never',];
 
   String? _selectedPhysicalOption;
 
-  List<String> _physicalOptions = ['Gymnasium', 'Swimming', 'Sports'];
+  List<String> _physicalOptions = ['Frequently Active','Somewhat Active',"Rarely Active" ,'Inactive'];
 
   String? _selectedFashionOption;
 
@@ -62,6 +62,7 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
     'Very Strong',
     'Strong',
     'Moderate',
+    'Minimal',
     'Exploring',
   ];
 
@@ -183,7 +184,6 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                       }
                       return null;
                     },
-
                   ),
 
 
@@ -311,7 +311,14 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                           age: existingProfileData?.age,
                           country: existingProfileData?.country,
                           location: existingProfileData?.location,
-                          height: existingProfileData?.height,
+                          educationLevel:  existingProfileData?.educationLevel,
+                           ethnicity: existingProfileData?.ethnicity,
+                          kids: existingProfileData?.kids,
+                          feet: existingProfileData?.feet,
+                          inches: existingProfileData?.inches,
+                          latitude:  existingProfileData?.latitude,
+                          longitude: existingProfileData?.longitude,
+                          placeID: existingProfileData?.placeID,
 
                           // Data from this screen
                           smokingChoice: _selectedSmokingOption,
