@@ -73,6 +73,9 @@ class _MatchesListScreenState extends State<MatchesListScreen> {
                     isOnline: authProvider.userModel!.userId == profile.sender.id
                         ? profile.receiver.isOnline
                         : profile.sender.isOnline,
+                    isshowOnline: authProvider.userModel!.userId == profile.sender.id
+                        ? profile.receiver.showOnlineStatus
+                        : profile.sender.showOnlineStatus,
                   ),
                 ),
               );

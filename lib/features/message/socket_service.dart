@@ -24,6 +24,7 @@ class SocketService {
 
     _channel!.stream.listen(
       (message) {
+        log("WebSocket message: $message");
         _socketResponse!.add(jsonDecode(message));
       },
       onError: (socketError) {

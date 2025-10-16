@@ -45,32 +45,32 @@ class MessageProvider extends ChangeNotifier {
         _inboxes = inboxes;
         _inboxesLoading = false;
         notifyListeners();
-        if (_socketSubscription != null) return;
-        _socketSubscription = socketService.socketResponse.listen((message) {
-          log("message: ${message.toString()}");
-          if (message["type"] == "message.chat") {
-            try {
-              log("incoming message from socket : ${message["data"]}");
-              final newMessage = Message.fromJson(message["data"]);
-              final inboxIndex = _inboxes.indexWhere((inbox) => inbox.inboxId == newMessage.inboxID);
-              log("Find index: ${inboxIndex.toString()}");
-              if (inboxIndex != -1) {
-                final inbox = _inboxes[inboxIndex];
-                log("find index object: ${inbox.toString()}");
-                inbox.lastMessage!.message= newMessage.text;
-                inbox.lastMessage!.timestamp= newMessage.timestamp;
-                inbox.unseenCount += 1;
-                log("find updated object: ${inbox.toString()}");
-                //here i just move this into the top of the list
-                _inboxes.insert(0, _inboxes.removeAt(inboxIndex));
-                notifyListeners();
-              }
-
-            } catch (e) {
-              log("Error parsing message: $e");
-            }
-          }
-        });
+        // if (_socketSubscription != null) return;
+        // _socketSubscription = socketService.socketResponse.listen((message) {
+        //   log("message: ${message.toString()}");
+        //   if (message["type"] == "message.chat") {
+        //     try {
+        //       log("incoming message from socket : ${message["data"]}");
+        //       final newMessage = Message.fromJson(message["data"]);
+        //       final inboxIndex = _inboxes.indexWhere((inbox) => inbox.inboxId == newMessage.inboxID);
+        //       log("Find index: ${inboxIndex.toString()}");
+        //       if (inboxIndex != -1) {
+        //         final inbox = _inboxes[inboxIndex];
+        //         log("find index object: ${inbox.toString()}");
+        //         inbox.lastMessage!.message= newMessage.text;
+        //         inbox.lastMessage!.timestamp= newMessage.timestamp;
+        //         inbox.unseenCount += 1;
+        //         log("find updated object: ${inbox.toString()}");
+        //         //here i just move this into the top of the list
+        //         _inboxes.insert(0, _inboxes.removeAt(inboxIndex));
+        //         notifyListeners();
+        //       }
+        //
+        //     } catch (e) {
+        //       log("Error parsing message: $e");
+        //     }
+        //   }
+        // });
 
       },
     );
@@ -97,6 +97,7 @@ class MessageProvider extends ChangeNotifier {
   Future<void> retrieveMessages(String inboxId) async {
     _messageLoading = true;
     notifyListeners();
+     socketService.sendEvent("join.chat" ,inboxId);
     final result = await messageRepository.retrieveMessages(inboxId);
     result.fold(
       (failure) {
@@ -105,11 +106,11 @@ class MessageProvider extends ChangeNotifier {
         notifyListeners();
       },
       (messages) {
-        socketService.sendEvent("join.chat", inboxId);
+
         _messages = messages.messages.reversed.toList();
         _isBlocked= messages.blocked;
         _messageLoading = false;
-        startListening();
+         startListening();
         notifyListeners();
       },
     );
@@ -136,13 +137,12 @@ class MessageProvider extends ChangeNotifier {
   void startListening() {
     if (_socketSubscription != null) return;
     _socketSubscription = socketService.socketResponse.listen((message) {
-
       if (message["type"] == "chat.message") {
-          log("incoming message from socket : ${message["data"]}");
         try {
+
           final newMessage = Message.fromJson(message["data"]);
-          log("find message object: ${newMessage.toString()}");
-          // if (_messages.any((element) => element.id == newMessage.id)) return;
+
+          if (_messages.any((element) => element.id == newMessage.id)) return;
           _messages.insert(0, newMessage);
           notifyListeners();
         } catch (e) {

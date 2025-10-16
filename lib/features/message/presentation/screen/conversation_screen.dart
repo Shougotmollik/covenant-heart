@@ -21,6 +21,7 @@ class ConversationScreen extends StatefulWidget {
   final bool isBlocked;
   final int chatUserID;
   final bool isOnline;
+  final bool isshowOnline;
 
   const ConversationScreen({
     super.key,
@@ -29,8 +30,9 @@ class ConversationScreen extends StatefulWidget {
     required this.inboxID,
     required this.id,
     required this.isBlocked,
-    required this.chatUserID
-    ,required this.isOnline
+    required this.chatUserID,
+    required this.isOnline,
+    required this.isshowOnline,
   });
 
   @override
@@ -88,7 +90,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
           GestureDetector(
             onTap: () {
               messageProvider.leaveChat(widget.inboxID);
+              messageProvider.retrieveInboxes();
               context.pop();
+
             },
             child: Icon(Icons.arrow_back_ios_rounded, size: 20.w),
           ),
@@ -123,7 +127,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Row(
+             widget.isshowOnline? Row(
                 children: [
                   Container(
                     width: 8.r,
@@ -139,7 +143,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                     style: TextStyle(fontSize: 12.sp, color: Colors.black54),
                   ),
                 ],
-              ),
+              ):SizedBox.shrink(),
             ],
           ),
           Spacer(),

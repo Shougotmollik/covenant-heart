@@ -96,8 +96,8 @@ class _ChatTileState extends State<ChatTile> {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      onTap: () {
-        Navigator.push(
+      onTap: () async{
+      await Navigator.push(
           context,
           MaterialPageRoute(
             builder: (_) => ConversationScreen(
@@ -108,6 +108,7 @@ class _ChatTileState extends State<ChatTile> {
               isBlocked:  widget.inbox.blocked,
               chatUserID:  widget.inbox.chatUser.id,
               isOnline:  widget.inbox.chatUser.isOnline,
+              isshowOnline:  widget.inbox.chatUser.showOnlineStatus,
 
             ),
           ),

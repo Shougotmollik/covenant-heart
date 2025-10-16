@@ -27,7 +27,9 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final homeProvider = context.read<HomeProvider>();
       await homeProvider.getProfileCard();
-
+      if(homeProvider.advertisementModel!=null){
+        _showBannerDialog(context,homeProvider);
+      }
       final error = homeProvider.lastLikeDislikeError;
       if (error != null) {
         if (mounted) {
@@ -45,6 +47,114 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     super.dispose();
+  }
+
+
+
+
+
+
+
+  // void _showBannerDialog(BuildContext context , HomeProvider homeProvider) {
+  //   showDialog(
+  //     context: context,
+  //     barrierDismissible: false,
+  //     builder: (context) {
+  //       return Dialog(
+  //         backgroundColor: Colors.transparent,
+  //         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+  //
+  //         child: Stack(
+  //           alignment: Alignment.topRight,
+  //           children: [
+  //
+  //             ClipRRect(
+  //               borderRadius: BorderRadius.circular(16),
+  //               child: Image.network(
+  //                 homeProvider.advertisementModel!.banner,
+  //                 fit: BoxFit.cover,
+  //               ),
+  //             ),
+  //             Positioned(
+  //               top: 8,
+  //               right: 8,
+  //               child: InkWell(
+  //                 onTap: () {
+  //                   homeProvider.clearAdvertisement();
+  //                   Navigator.of(context).pop();
+  //                 },
+  //                 child: Container(
+  //                   decoration: const BoxDecoration(
+  //                     color: Colors.black54,
+  //                     shape: BoxShape.circle,
+  //                   ),
+  //                   padding: const EdgeInsets.all(4),
+  //                   child: const Icon(
+  //                     Icons.close,
+  //                     color: Colors.white,
+  //                     size: 18,
+  //                   ),
+  //                 ),
+  //               ),
+  //             ),
+  //
+  //
+  //           ],
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
+  void _showBannerDialog(BuildContext context , HomeProvider homeProvider) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return Dialog.fullscreen(
+          backgroundColor: Colors.transparent,
+
+          child: Stack(
+            alignment: Alignment.topRight,
+            fit: StackFit.expand,
+            children: [
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.network(
+                  homeProvider.advertisementModel!.banner,
+                  fit: BoxFit.fitWidth,
+                ),
+              ),
+
+              Positioned(
+                top: 8,
+                right: 8,
+                child: InkWell(
+                  onTap: () {
+                    homeProvider.clearAdvertisement();
+                    Navigator.of(context).pop();
+                  },
+                  customBorder: CircleBorder(),
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.black54,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(4),
+                    child: const Icon(
+                      Icons.close,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ),
+              ),
+
+            ],
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -130,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             Container(
               height: size.height*0.7,
-              child:homeProvider.profileCardLoading?
+              child:homeProvider.profileCardLoading || homeProvider.fetchAdding?
               Center(child: CircularProgressIndicator(),):
                   homeProvider.profileCardModel.isEmpty?
                   Center(

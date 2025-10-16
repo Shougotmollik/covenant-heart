@@ -1,4 +1,5 @@
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
+import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
 import 'package:christian_dating_app/features/message/socket_service.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,9 @@ class _SplashScreenState extends State<SplashScreen> {
       if(_appPrefs.accessToken != null && _appPrefs.refreshToken != null){
         _tokenManager.setToken(TokenStore(accessToken: _appPrefs.accessToken, refreshToken: _appPrefs.refreshToken));
         final authProvider = context.read<AuthProvider>();
+        final homeProvider = context.read<HomeProvider>();
         await authProvider.retrieveUserProfile();
+        await homeProvider.getAdvertisement();
         if (authProvider.retrieveUserModelError.isEmpty && authProvider.userModel != null && !authProvider.retrieveUserModelLoading ){
           final token = _appPrefs.accessToken;
           if (token != null) {

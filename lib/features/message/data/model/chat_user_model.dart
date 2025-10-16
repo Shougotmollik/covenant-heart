@@ -52,12 +52,14 @@ class ChatUser {
   final String name;
   final String photo;
   final bool isOnline;
+  final bool showOnlineStatus;
 
   ChatUser({
     required this.name,
     required this.photo,
     required this.id,
     required this.isOnline,
+    required this.showOnlineStatus ,
   });
 
   factory ChatUser.fromJson(Map<String, dynamic> json) => ChatUser(
@@ -65,6 +67,7 @@ class ChatUser {
     photo: json["photo"],
     isOnline: json["is_online"] ?? false,
     id: json["id"],
+    showOnlineStatus: json["show_online_status"] ,
   );
 
   Map<String, dynamic> toJson() => {
@@ -72,6 +75,7 @@ class ChatUser {
     "photo": photo,
     "is_online": isOnline,
     "id": id,
+    "show_online_status": showOnlineStatus ,
   };
 }
 

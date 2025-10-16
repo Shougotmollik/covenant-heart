@@ -2,6 +2,7 @@ import 'package:christian_dating_app/features/home/domain/home_repository.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
+import '../../data/model/advertisement_model.dart';
 import '../../data/model/notification_model.dart';
 import '../../data/model/profile_card_model.dart';
 
@@ -157,8 +158,35 @@ void clearLastLikeDislikeError(){
 
 
 
+  bool _fetchAdding = false;
+  bool get fetchAdding => _fetchAdding;
+
+  AdvertisementModel? _advertisementModel;
+  AdvertisementModel? get advertisementModel => _advertisementModel;
 
 
+  Future<void> getAdvertisement() async {
+    _fetchAdding = true;
+    _advertisementModel = null;
+    notifyListeners();
+    final result = await homeRepository.fetchBannerAdd();
+    result.fold(
+          (failure) {
+        _fetchAdding = false;
+        notifyListeners();
+      },
+          (advertisementModel) {
+        _advertisementModel = advertisementModel;
+        _fetchAdding = false;
+        notifyListeners();
+      },
+    );
+  }
+
+
+  void clearAdvertisement() {
+    _advertisementModel = null;
+  }
 
 
 

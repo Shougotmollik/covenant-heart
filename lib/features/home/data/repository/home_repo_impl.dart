@@ -7,6 +7,7 @@ import 'package:christian_dating_app/features/home/domain/home_repository.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/network/error_handle.dart';
+import '../model/advertisement_model.dart';
 import '../model/profile_card_model.dart';
 
 class HomeRepositoryImpl implements HomeRepository{
@@ -96,6 +97,30 @@ class HomeRepositoryImpl implements HomeRepository{
       return Left(ErrorHandler.handle(error).failure);
     }
   }
+
+  @override
+  Future<Either<Failure, AdvertisementModel>> fetchBannerAdd() async{
+
+    try{
+      final response = await _apiService.get(
+        endPoint: "administration/ad/fetch/",
+        requiresToken: true,
+      );
+      if (response.statusCode == 200) {
+        final data = response.data;
+        final adModel = AdvertisementModel.fromJson(data);
+        return Right(adModel);
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    }catch(error){
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+  }
+
+
+
 
 
 

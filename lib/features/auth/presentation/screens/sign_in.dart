@@ -1,5 +1,6 @@
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/complete_profile.dart';
+import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -63,6 +64,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
 
     final authProvider=context.read<AuthProvider>();
+    final homeProvider=context.read<HomeProvider>();
     authProvider.resetSignInState();
     authProvider.signIn(_emailController.text.trim(), _passwordController.text).then((value) {
       if (authProvider.signInResponse != null) {
@@ -71,9 +73,9 @@ class _SignInScreenState extends State<SignInScreen> {
             Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => CompleteProfileScreen(),));
           }else{
             authProvider.retrieveUserProfile().then((value) {
+              homeProvider.getAdvertisement();
               context.go(CustomRouts.home);
             },);
-
           }
         }
       } else if (authProvider.signInErrorMessage.isNotEmpty) {

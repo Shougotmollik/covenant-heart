@@ -62,38 +62,43 @@ class _LikeRequestedWidgetState extends State<LikeRequestedWidget> {
                   ),
                 ),
                 SizedBox(width: 12.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "${authProvider.userModel!.userId == widget.likeRequestUser.sender.id ? widget.likeRequestUser.receiver.fullName : widget.likeRequestUser.sender.fullName}, ${authProvider.userModel!.userId == widget.likeRequestUser.sender.id ? widget.likeRequestUser.receiver.age : widget.likeRequestUser.sender.age}",
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${authProvider.userModel!.userId == widget.likeRequestUser.sender.id ? widget.likeRequestUser.receiver.fullName : widget.likeRequestUser.sender.fullName}, ${authProvider.userModel!.userId == widget.likeRequestUser.sender.id ? widget.likeRequestUser.receiver.age : widget.likeRequestUser.sender.age}",
+                        style: TextStyle(
+                          color: AppColors.text,
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    Text(
-                      authProvider.userModel!.userId == widget.likeRequestUser.sender.id
-                          ? widget.likeRequestUser.receiver.location
-                          : widget.likeRequestUser.sender.location,
-                      style: TextStyle(
-                        color: AppColors.hintText,
-                        fontSize: 12.sp,
+                      authProvider.userModel!.showLocation?
+                      Text(
+                        authProvider.userModel!.userId == widget.likeRequestUser.sender.id
+                            ? widget.likeRequestUser.receiver.location
+                            : widget.likeRequestUser.sender.location,
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ):SizedBox.shrink(),
+                      SizedBox(height: 6.h),
+                      Text(
+                        authProvider.userModel!.userId == widget.likeRequestUser.sender.id
+                            ? widget.likeRequestUser.receiver.faithAndChurch
+                            : widget.likeRequestUser.sender.faithAndChurch,
+                        style: TextStyle(
+                          color: AppColors.primary,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      authProvider.userModel!.userId == widget.likeRequestUser.sender.id
-                          ? widget.likeRequestUser.receiver.faithAndChurch
-                          : widget.likeRequestUser.sender.faithAndChurch,
-                      style: TextStyle(
-                        color: AppColors.primary,
-                        fontSize: 13.sp,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
