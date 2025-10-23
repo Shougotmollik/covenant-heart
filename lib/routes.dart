@@ -1,4 +1,5 @@
 import 'package:christian_dating_app/features/auth/presentation/screens/question_screen.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/report_screen.dart';
 import 'package:christian_dating_app/features/home/data/model/profile_card_model.dart';
 import 'package:christian_dating_app/features/home/presentation/screen/profile_details.dart';
 import 'package:christian_dating_app/features/match/presentation/screen/match_profile_details.dart';
@@ -55,6 +56,7 @@ class CustomRouts {
   static const subscription = '/subscription';
   static const settings = '/settings';
   static const blockedList = '/blocked-list';
+  static const report = '/report';
   static const changePassword = '/change-password';
   static const notifications = '/notifications';
   static const communityGuideline = '/community-guideline';
@@ -88,6 +90,12 @@ final myRoutes = GoRouter(
       path: CustomRouts.welcomeScreen,
       builder: (context, state) {
         return const WelcomeScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.report,
+      builder: (context, state) {
+        return const ReportScreen();
       },
     ),
 

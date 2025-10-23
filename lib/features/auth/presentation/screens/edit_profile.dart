@@ -27,6 +27,7 @@ class EditProfileScreen extends StatefulWidget {
 class _EditProfileScreenState extends State<EditProfileScreen> {
   TextEditingController _nameController = TextEditingController();
   TextEditingController _aboutController = TextEditingController();
+  TextEditingController _namesController = TextEditingController();
 
   TextEditingController _ageController = TextEditingController();
   TextEditingController _locationController = TextEditingController();
@@ -38,6 +39,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _hobbiesController.dispose();
     _ageController.dispose();
     _locationController.dispose();
+    _nameController.dispose();
     super.dispose();
   }
 
@@ -47,9 +49,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   String? _hobbiesError;
   String? _ageError;
   String? _locationError;
+  String? nameError;
 
   String? selectedGender;
   String? selectKid;
+  String? futureKid;
   String? ethnicitySelectedValue;
   final _hobbiesController = StringTagController();
   String? _educationLevelSelectedValue;
@@ -124,6 +128,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         _faithCrunchLevelController.text = authProvider.userModel!.profile.faithAndChurch;
         _selectedRelationOption = authProvider.userModel!.profile.relationalIntention;
         _selectedFashionOption = authProvider.userModel!.profile.fashionStyle;
+        futureKid = authProvider.userModel!.profile.futureKids;
         _selectedPhysicalOption = authProvider.userModel!.profile.physicalActivity;
         ageRange = RangeValues(
           (authProvider.userModel!.profile.ageFrom).toDouble(),
@@ -133,6 +138,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         placeID = authProvider.userModel!.profile.placeId;
         latitude = authProvider.userModel!.profile.latitude.toString();
         longitude = authProvider.userModel!.profile.longitude.toString();
+        _nameController .text = authProvider.userModel!.fullName;
+
       });
     });
   }
@@ -234,10 +241,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     'Exploring',
   ];
 
-  void validateAndSubmit() {
+  Future validateAndSubmit()async {
+
+
     if (_aboutController.text.isEmpty) {
       setState(() {
         aboutError = "This field is required";
+      });
+    }
+
+     else if(_nameController.text.isEmpty ){
+      setState(() => nameError = '* Please enter your name');
+      Future.delayed(const Duration(seconds: 2), () {
+        if (mounted) setState(() => nameError = null);
       });
     }
     else if (_hobbiesController.getTags!.isEmpty) {
@@ -287,18 +303,21 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ageTo:  ageRange.end.floor(),
         placeId: placeID,
         latitude: latitude,
-        longitude: longitude,);
+        longitude: longitude,
+        name: _nameController.text,
+        futureKids:  futureKid,
+      );
 
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
 
-      authProvider.updateUserProfile(userModelDto).then((_) {
+     await authProvider.updateUserProfile(userModelDto).then((_) {
         if (authProvider.updateProfileSuccessMessage.isNotEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
              SnackBar(
               content: Text(authProvider.updateProfileSuccessMessage),
             ),
           );
-          Navigator.pop(context);
+          // Navigator.pop(context);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -349,12 +368,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                InputFieldVTwo(
+                  hintText: 'Enter your Name',
+                  title: 'Name',
+                  controller: _nameController,
+                  error: nameError,
+                ),
+
+                SizedBox(height: 10.h),
                 Text(
                   "Country",
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 16.sp,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 CountryPickerWidget(
@@ -396,7 +423,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
                 SizedBox(height: 10.h),
                 Text(
-                  "Children",
+                  "Do you want children?",
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 16.sp,
@@ -407,10 +434,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   selectedOption: selectKid,
                   options: [
                     "Don't have kids",
-                    "Open to kids",
                     "Have kids",
-                    "Unsure",
-                    "Want kids",
                   ],
                   icon: Icon(
                     Icons.keyboard_arrow_down_rounded,
@@ -420,6 +444,32 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   onChanged: (value) {
                     setState(() {
                       selectKid = value;
+                    });
+                  },
+                  validator: (value) => value == null ? 'Select' : null,
+                  hintText: Text("Select"),
+                ),
+                SizedBox(height: 10.h),
+
+                Text(
+                  "Future children plan",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                CustomDropDown(
+                  selectedOption: futureKid,
+                  options: ["Open to kids","Want more kids", "Don't want more kids","Don't want kids","Unsure",],
+                  icon: Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    size: 24,
+                    color: AppColors.border,
+                  ),
+                  onChanged: (value) {
+                    setState(() {
+                      futureKid = value;
                     });
                   },
                   validator: (value) => value == null ? 'Select' : null,
@@ -961,7 +1011,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   loading:  authProvider.updateProfileLoading,
                   text: 'Update Profile',
                   onTap: () async {
-                    validateAndSubmit();
+                  await  validateAndSubmit();
                   },
                 ),
                 SizedBox(height: 10.h),

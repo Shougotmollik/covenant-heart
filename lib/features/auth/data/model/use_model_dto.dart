@@ -22,6 +22,8 @@ class UserProfileDto {
   String? placeId;
   String? latitude;
   String? longitude;
+  String? name;
+  String? futureKids;
 
   UserProfileDto({
     this.country,
@@ -47,6 +49,9 @@ class UserProfileDto {
     this.placeId,
     this.latitude,
     this.longitude,
+    this.name,
+    this.futureKids,
+
   });
 
   factory UserProfileDto.fromJson(Map<String, dynamic> json) {
@@ -74,6 +79,8 @@ class UserProfileDto {
       placeId: json['place_id'],
       latitude: json['latitude'] ,
       longitude: json['longitude'],
+      name:  json['full_name'] ,
+      futureKids:  json['future_kids'] ,
     );
   }
 
@@ -102,6 +109,8 @@ class UserProfileDto {
       'place_id': placeId,
       'latitude': latitude,
       'longitude': longitude,
+      'full_name': name,
+      'future_kids': futureKids,
     };
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
@@ -27,4 +28,6 @@ abstract class AuthRepository{
   Future<Either<Failure , String>>unblockById(int id);
   Future<Either<Failure , SiteResponse>>getSiteSettings();
   Future<Either<Failure , String>>updateUserProfile( UserProfileDto userProfileDto);
-}
+  Future<Either<Failure, String>> submitReport(List<File> images , String reason);
+
+ }

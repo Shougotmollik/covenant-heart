@@ -315,6 +315,7 @@ class _CompletePreferenceScreenState extends State<CompletePreferenceScreen> {
                            ethnicity: existingProfileData?.ethnicity,
                           kids: existingProfileData?.kids,
                           feet: existingProfileData?.feet,
+                          futureKids:  existingProfileData?.futureKids,
                           inches: existingProfileData?.inches,
                           latitude:  existingProfileData?.latitude,
                           longitude: existingProfileData?.longitude,

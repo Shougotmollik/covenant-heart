@@ -3,6 +3,7 @@ import 'package:christian_dating_app/features/auth/presentation/provider/auth_pr
 import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/features/home/presentation/widgets/swipe_card.dart';
@@ -27,9 +28,9 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final homeProvider = context.read<HomeProvider>();
       await homeProvider.getProfileCard();
-      if(homeProvider.advertisementModel!=null){
-        _showBannerDialog(context,homeProvider);
-      }
+      // if(homeProvider.advertisementModel!=null){
+      //   _showBannerDialog(context,homeProvider);
+      // }
       final error = homeProvider.lastLikeDislikeError;
       if (error != null) {
         if (mounted) {
@@ -55,56 +56,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
 
 
-  // void _showBannerDialog(BuildContext context , HomeProvider homeProvider) {
-  //   showDialog(
-  //     context: context,
-  //     barrierDismissible: false,
-  //     builder: (context) {
-  //       return Dialog(
-  //         backgroundColor: Colors.transparent,
-  //         insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-  //
-  //         child: Stack(
-  //           alignment: Alignment.topRight,
-  //           children: [
-  //
-  //             ClipRRect(
-  //               borderRadius: BorderRadius.circular(16),
-  //               child: Image.network(
-  //                 homeProvider.advertisementModel!.banner,
-  //                 fit: BoxFit.cover,
-  //               ),
-  //             ),
-  //             Positioned(
-  //               top: 8,
-  //               right: 8,
-  //               child: InkWell(
-  //                 onTap: () {
-  //                   homeProvider.clearAdvertisement();
-  //                   Navigator.of(context).pop();
-  //                 },
-  //                 child: Container(
-  //                   decoration: const BoxDecoration(
-  //                     color: Colors.black54,
-  //                     shape: BoxShape.circle,
-  //                   ),
-  //                   padding: const EdgeInsets.all(4),
-  //                   child: const Icon(
-  //                     Icons.close,
-  //                     color: Colors.white,
-  //                     size: 18,
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //
-  //
-  //           ],
-  //         ),
-  //       );
-  //     },
-  //   );
-  // }
+
+
+
   void _showBannerDialog(BuildContext context , HomeProvider homeProvider) {
     showDialog(
       context: context,
@@ -118,11 +72,24 @@ class _HomeScreenState extends State<HomeScreen> {
             fit: StackFit.expand,
             children: [
 
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.network(
-                  homeProvider.advertisementModel!.banner,
-                  fit: BoxFit.fitWidth,
+              InkWell(
+                onTap: ()async{
+
+                  Uri uri = Uri.parse(homeProvider.advertisementModel!.link);
+
+                  if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                  } else {
+                  throw 'Could not launch $uri';
+                  }
+
+                },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.network(
+                    homeProvider.advertisementModel!.banner,
+                    fit: BoxFit.fitWidth,
+                  ),
                 ),
               ),
 
@@ -195,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(
-                'Welcome Back, ${authProvider.userModel!.fullName}',
+                'Welcome back, ${authProvider.userModel!.fullName}!',
                 style: TextStyle(
                   color: AppColors.text,
                   fontWeight: FontWeight.w600,

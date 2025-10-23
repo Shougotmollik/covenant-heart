@@ -28,22 +28,22 @@ class QuestionModel {
   static final List<QuestionModel> questions = [
     QuestionModel(
       id: 1,
-      question: "What scriptures have been most meaningful in your life ?",
+      question: "What scriptures have been most meaningful in your life?",
       ordering: 1,
     ),
     QuestionModel(
       id: 2,
-      question: "What values are important to you in relationship ?",
+      question: "What values are important to you in relationship?",
       ordering: 2,
     ),
     QuestionModel(
       id: 3,
-      question: "What are you looking for in your future spouse ?",
+      question: "What are you looking for in your future spouse?",
       ordering: 3,
     ),
     QuestionModel(
       id: 4,
-      question: "How do you envision your role in Christ Centred Marriage ?",
+      question: "How do you envision your role in Christ - Centered Marriage?",
       ordering: 4,
     ),
   ];

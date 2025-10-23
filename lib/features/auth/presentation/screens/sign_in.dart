@@ -73,7 +73,7 @@ class _SignInScreenState extends State<SignInScreen> {
             Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => CompleteProfileScreen(),));
           }else{
             authProvider.retrieveUserProfile().then((value) {
-              homeProvider.getAdvertisement();
+              // homeProvider.getAdvertisement();
               context.go(CustomRouts.home);
             },);
           }

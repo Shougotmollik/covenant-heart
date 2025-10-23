@@ -52,6 +52,7 @@ class ProfileData {
   String?ethnicity;
   String? educationLevel;
   String? kids;
+  String? futureKids;
   String? feet;
   String? inches;
   String? placeID;
@@ -75,6 +76,7 @@ class ProfileData {
     this.fashionStyle,
     this.physicalActivity,
     this.ethnicity,
+    this.futureKids,
     this.educationLevel,
     this.kids,
     this.feet,
@@ -104,6 +106,7 @@ class ProfileData {
     "ethnitity":    ethnicity,
     "education_level": educationLevel,
     "kids": kids,
+    "future_kids": futureKids,
     "feet": feet,
     "inch": inches,
     "place_id": placeID,

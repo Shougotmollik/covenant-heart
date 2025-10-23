@@ -9,7 +9,7 @@ import '../../../../utils.dart' as utils;
 import '../../../../widgets/primary_button.dart';
 import '../../data/model/pre_date_question_model.dart';
 import '../../data/model/complete_profile_model.dart'; // Added import for QuestionAndAnswer
-import '../provider/auth_provider.dart'; // Added import for AuthProvider
+import '../provider/auth_provider.dart';
 
 
 class QuestionScreen extends StatefulWidget {
@@ -21,7 +21,6 @@ class QuestionScreen extends StatefulWidget {
 
 class _QuestionScreenState extends State<QuestionScreen> {
 
-  // Removed static TextEditingControllers
   final _formKey = GlobalKey<FormState>();
 
   late List<QuestionModel> questions;

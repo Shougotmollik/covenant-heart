@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:textfield_tags/textfield_tags.dart';
@@ -33,6 +34,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   List<CountryModel> allCountries=[];
   String selectedGender = 'Male';
   String? _kidSelectedValue;
+  String? _futureKidSelectedValue;
   String? _feetSelectedValue;
   String? _inchSelectedValue;
   String? _educationLevelSelectedValue;
@@ -40,9 +42,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   late PageController _pageController;
   final _hobbiesController = StringTagController();
 
-  String? _selectedSmokingOption;
 
-  List<String> _smokingOptions = [ 'Regularly', 'Occasionally','Rarely','Never',];
 
   Future<List<CountryModel>> loadCountries() async {
     final String response = await rootBundle.loadString('assets/country/country.json');
@@ -187,7 +187,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
 
 
-    if (!hasError) {
+
       if (!hasError) {
       final profileData = ProfileData(
         bio: _aboutController.text.trim(),
@@ -197,6 +197,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         country: selectedCountry?.name,
         location: _locationController.text.trim(),
         kids: _kidSelectedValue,
+        futureKids: _futureKidSelectedValue,
         ethnicity:  _ethnicitySelectedValue,
         educationLevel: _educationLevelSelectedValue,
         feet: _feetSelectedValue,
@@ -208,7 +209,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       context.read<AuthProvider>().setProfileData(profileData);
       context.push(CustomRouts.completePreference);
 
-    }
     }
 
 
@@ -397,8 +397,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     );
                   }).toList(),
                 ),
+
+
+
+                InputFieldVTwo(
+                  hintText: 'Write about you...',
+                  title: 'About Me',
+                  controller: _aboutController,
+                  minLines: 4,
+                  maxLines: 4,
+                  error: _aboutError,
+                ),
                 Text(
-                  "Children",
+                  "Do you have children?",
                   style: TextStyle(
                     color: AppColors.text,
                     fontSize: 16.sp,
@@ -411,7 +422,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   children: [
                     CustomDropDown(
                       selectedOption: _kidSelectedValue,
-                      options: ["Don't have kids","Open to kids","Have kids","Unsure","Want kids"],
+                      options: ["Don't have kids","Have kids",],
                       icon: _dropdownArrow(),
                       onChanged: (value) {
                         setState(() {
@@ -432,15 +443,40 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       )
                   ],
                 ),
+                Text(
+                  "Future Children Plans",
+                  style: TextStyle(
+                    color: AppColors.text,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
 
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomDropDown(
+                      selectedOption: _futureKidSelectedValue,
+                      options: ["Open to kids","Want more kids", "Don't want more kids","Don't want kids","Unsure",],
+                      icon: _dropdownArrow(),
+                      onChanged: (value) {
+                        setState(() {
+                          _futureKidSelectedValue = value;
+                        });
+                      },
+                      validator: (value) => value == null ? 'Select' : null,
+                      hintText: Text("Select"),
+                    ),
 
-                InputFieldVTwo(
-                  hintText: 'Write about you...',
-                  title: 'About Me',
-                  controller: _aboutController,
-                  minLines: 4,
-                  maxLines: 4,
-                  error: _aboutError,
+                    if (_childrenError != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 4.h, left: 12.w),
+                        child: Text(
+                          _childrenError!,
+                          style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                        ),
+                      )
+                  ],
                 ),
 
                 Text(

@@ -145,7 +145,7 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                           "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -159,8 +159,9 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                           padding:  EdgeInsets.all(5),
                           child: Text("Date Ready",style: TextStyle(
                             color: AppColors.primary,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
+                            //color: Colors.black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
                           ),),
                         ):SizedBox.shrink(),
                       ],
@@ -170,7 +171,7 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                       "${widget.profileCardModel.location}",
                       style: TextStyle(
                         color: Colors.white,
-                        fontSize: 12,
+                        fontSize: 15,
                         fontWeight: FontWeight.w400,
                       ),
                       maxLines: 1,
@@ -180,9 +181,11 @@ class _UserDetailsCardState extends State<UserDetailsCard> {
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
                       style: TextStyle(
                         color: AppColors.primary,
-                        fontSize: 12,
+                        fontSize: 15,
                         fontWeight: FontWeight.w400,
                       ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
 
                     Row(

@@ -443,6 +443,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           _accountOptions(
+            name: 'Report',
+            onTap: () {
+              myRoutes.push(CustomRouts.report);
+            },
+          ),
+          _accountOptions(
             name: 'Log Out',
             leading: SvgPicture.asset(
               'assets/icons/logout.svg',

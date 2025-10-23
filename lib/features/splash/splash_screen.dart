@@ -43,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen> {
         final authProvider = context.read<AuthProvider>();
         final homeProvider = context.read<HomeProvider>();
         await authProvider.retrieveUserProfile();
-        await homeProvider.getAdvertisement();
+        // await homeProvider.getAdvertisement();
         if (authProvider.retrieveUserModelError.isEmpty && authProvider.userModel != null && !authProvider.retrieveUserModelLoading ){
           final token = _appPrefs.accessToken;
           if (token != null) {

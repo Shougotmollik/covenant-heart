@@ -47,7 +47,7 @@ class _ScriptBottomSheetState extends State<ScriptBottomSheet> {
             padding:  EdgeInsets.symmetric(vertical: 24.0.h),
             child: Center(
               child: const Text(
-                "Scripture",
+                "Scripture Quotes",
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.normal,
@@ -61,7 +61,7 @@ class _ScriptBottomSheetState extends State<ScriptBottomSheet> {
             child: TextFormField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search Scripture',
+                hintText: 'Search Scripture Quotes',
                 hintStyle: TextStyle(color: Colors.black),
                 prefixIcon: Icon(Icons.search, color: Colors.black),
                 border: OutlineInputBorder(
@@ -89,7 +89,7 @@ class _ScriptBottomSheetState extends State<ScriptBottomSheet> {
             messageProvider.scriptureError.isNotEmpty?
             Center(child: Text(messageProvider.scriptureError),):
             messageProvider.scriptures.isEmpty?
-            Center(child: Text('No Scriptures Found'),):
+            Center(child: Text('No Scriptures Quotes Found'),):
             ListView.builder(
               itemCount: messageProvider.scriptures.length,
               itemBuilder: (context, index) {

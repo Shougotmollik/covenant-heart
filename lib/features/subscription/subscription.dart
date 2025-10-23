@@ -209,7 +209,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                   children: [
                                     Icon(
                                       e["status"] == true ? Icons.check_circle : Icons.cancel,
-                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      color: e["status"] == true ? Colors.black : Colors.black,
                                       size: 16.w,
                                     ),
                                     SizedBox(width: 8.w),
@@ -276,7 +276,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                   children: [
                                     Icon(
                                       e["status"] == true ? Icons.check_circle : Icons.cancel,
-                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      color: e["status"] == true ? Colors.black : Colors.black,
                                       size: 16.w,
                                     ),
                                     SizedBox(width: 8.w),
@@ -343,7 +343,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                   children: [
                                     Icon(
                                       e["status"] == true ? Icons.check_circle : Icons.cancel,
-                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      color: e["status"] == true ? Colors.black : Colors.black,
                                       size: 16.w,
                                     ),
                                     SizedBox(width: 8.w),
@@ -410,7 +410,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                   children: [
                                     Icon(
                                       e["status"] == true ? Icons.check_circle : Icons.cancel,
-                                      color: e["status"] == true ? Colors.green : Colors.red,
+                                      color: e["status"] == true ? Colors.black : Colors.black,
                                       size: 16.w,
                                     ),
                                     SizedBox(width: 8.w),

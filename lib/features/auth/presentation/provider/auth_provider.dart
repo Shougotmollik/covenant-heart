@@ -660,6 +660,37 @@ class AuthProvider extends ChangeNotifier {
 
 
 
+  bool _submitReportLoading = false;
+  bool get SubmitReportLoading => _submitReportLoading;
+  String _submitReportErrorMessage = "";
+  String get SubmitReportErrorMessage => _submitReportErrorMessage;
+  String _submitReportSuccessMessage = "";
+  String get SubmitReportSuccessMessage => _submitReportSuccessMessage;
+
+
+
+  Future<void> submitReport(List<File> images , String reason) async {
+    _submitReportLoading = true;
+    _submitReportErrorMessage = "";
+    _submitReportSuccessMessage = "";
+    notifyListeners();
+    final result = await authRepository.submitReport(images,reason);
+    result.fold(
+          (failure) {
+        _submitReportLoading = false;
+        _submitReportErrorMessage = failure.message;
+        notifyListeners();
+      },
+          (message) {
+        _submitReportLoading = false;
+        _submitReportSuccessMessage = message;
+        notifyListeners();
+      },
+    );
+  }
+
+
+
 
 
 

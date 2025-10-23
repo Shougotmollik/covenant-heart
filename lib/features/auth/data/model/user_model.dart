@@ -147,6 +147,7 @@ class Profile {
   String educationLevel;
   int feet;
   int inch;
+  String futureKids;
 
   Profile({
     required this.id,
@@ -175,6 +176,7 @@ class Profile {
     required this.educationLevel,
     required this.feet,
     required this.inch,
+    required this.futureKids,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
@@ -204,6 +206,7 @@ class Profile {
     educationLevel: json["education_level"],
     feet: json["feet"],
     inch: json["inch"],
+    futureKids: json["future_kids"]??"Want more kids",
   );
 
   Map<String, dynamic> toJson() => {
@@ -233,5 +236,6 @@ class Profile {
     "education_level": educationLevel,
     "feet": feet,
     "inch": inch,
+    "future_kids": futureKids,
   };
 }

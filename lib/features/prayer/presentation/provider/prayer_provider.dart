@@ -60,8 +60,7 @@ class PrayerProvider extends ChangeNotifier {
       (isPrayed) {
         int index = _prayerFeeds.indexWhere((element) => element.id == id);
         if (index != -1) {
-          _prayerFeeds[index].prayersCount =
-              _prayerFeeds[index].prayersCount + 1;
+          _prayerFeeds[index].prayersCount = _prayerFeeds[index].prayersCount + 1;
           _prayerFeeds[index].isPrayed = isPrayed;
         }
         notifyListeners();
@@ -70,9 +69,7 @@ class PrayerProvider extends ChangeNotifier {
   }
 
 
-
-
-
+  
 
 
   bool _myPrayerLoading = false;

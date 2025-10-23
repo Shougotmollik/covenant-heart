@@ -78,13 +78,47 @@ class ApiService {
     bool requiresToken = true,
   }) async {
 
-    final formData = FormData.fromMap({fieldName: await MultipartFile.fromBytes(imageByte,filename: DateTime.now().toString()),});
+    final formData = FormData.fromMap({fieldName: await MultipartFile.fromBytes(imageByte,filename: 'image_${DateTime.now().millisecondsSinceEpoch}.jpg'),});
 
     return await _dio.post(
       '${AppCredentials.domain}$endPoint',
       data: formData,
       options: _withOptions(
         options: Options(contentType: 'multipart/form-data',),
+        requiresToken: requiresToken,
+      ),
+    );
+  }
+
+
+
+  Future<Response> uploadMultipleImages({
+    required String endPoint,
+    required List<File> imageFile,
+    required String fieldName,
+    Map<String, dynamic>? additionalData,
+    bool requiresToken = true,
+  }) async {
+    final Map<String, dynamic> formMap = {};
+    if (additionalData != null) {
+      formMap.addAll(additionalData);
+    }
+
+    formMap[fieldName] = [
+      for (final file in imageFile)
+        await MultipartFile.fromFile(
+          file.path,
+          filename: 'image_${DateTime.now().millisecondsSinceEpoch}.jpg',
+        )
+    ];
+
+    final formData = FormData.fromMap(formMap);
+
+    return await _dio.post(
+      '${AppCredentials.domain}$endPoint',
+      data: formData,
+      options: _withOptions(
+        options: Options(contentType: 'multipart/form-data'),
         requiresToken: requiresToken,
       ),
     );

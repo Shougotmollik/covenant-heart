@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/data/model/change_password_dto.dart';
 import 'package:christian_dating_app/features/auth/data/model/complete_profile_model.dart';
@@ -129,18 +130,19 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, String>> uploadProfilePicture(Uint8List image) async{
 
+
+
     try {
       final response = await _apiService.uploadSingleImage(
           endPoint: "user/upload-profile-photo/",
           imageByte:image,
           requiresToken: true,
-          fieldName: 'photo'
+          fieldName: 'image'
       );
       if (response.statusCode == 201) {
-        log(response.data["photo"]);
-        return Right(response.data["photo"]);
+        return Right(response.data["image"]);
       } else {
-        return Left(Failure(response.statusCode!, response.data["message"]));
+        return Left(Failure(response.statusCode!, response.data["image"]));
       }
     } catch (error) {
       return Left(ErrorHandler.handle(error).failure);
@@ -353,14 +355,40 @@ class AuthRepositoryImpl implements AuthRepository {
         data: userProfileDto.toJson(),
 
       );
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200) {
         return Right("Profile updated successfully");
       } else {
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     }catch(error){
+      log(error.toString());
       return Left(ErrorHandler.handle(error).failure);
     }
+  }
+
+  @override
+  Future<Either<Failure, String>> submitReport(List<File> images, String reason) async{
+
+    try {
+      final response = await _apiService.uploadMultipleImages(
+        endPoint: "site/submit-report/",
+       fieldName:  "attachments",
+        imageFile:  images,
+        additionalData: {
+          "description": reason,
+        },
+        requiresToken: true,
+      );
+      if (response.statusCode == 201) {
+        return Right("Report submitted successfully");
+      } else {
+        return Left(Failure(response.statusCode!, response.data["message"]));
+      }
+    } catch (error) {
+      return Left(ErrorHandler.handle(error).failure);
+    }
+
+
   }
 
 
