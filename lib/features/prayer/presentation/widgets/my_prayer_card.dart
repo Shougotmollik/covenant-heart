@@ -89,13 +89,13 @@ class _MyPrayerCardState extends State<MyPrayerCard> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        widget.prayerModel.location,
-                        style: TextStyle(
-                          color: AppColors.hintText,
-                          fontSize: 14.sp,
-                        ),
-                      ),
+                      // Text(
+                      //   widget.prayerModel.location,
+                      //   style: TextStyle(
+                      //     color: AppColors.hintText,
+                      //     fontSize: 14.sp,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),
