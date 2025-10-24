@@ -1,4 +1,4 @@
-package com.example.christian_dating_app
+package com.ch.covenant_heart
 
 import io.flutter.embedding.android.FlutterActivity
 
