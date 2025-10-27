@@ -1,4 +1,4 @@
-package com.ch.covenant_heart
+package com.ch.covenanthearts
 
 import io.flutter.embedding.android.FlutterActivity
 

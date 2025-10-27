@@ -25,28 +25,29 @@ class QuestionModel {
     };
   }
 
-  static final List<QuestionModel> questions = [
-    QuestionModel(
-      id: 1,
-      question: "What scriptures have been most meaningful in your life?",
-      ordering: 1,
-    ),
-    QuestionModel(
-      id: 2,
-      question: "What values are important to you in relationship?",
-      ordering: 2,
-    ),
-    QuestionModel(
-      id: 3,
-      question: "What are you looking for in your future spouse?",
-      ordering: 3,
-    ),
-    QuestionModel(
-      id: 4,
-      question: "How do you envision your role in Christ - Centered Marriage?",
-      ordering: 4,
-    ),
-  ];
+  
+static final List<QuestionModel> questions = [
+  QuestionModel(
+    id: 1,
+    question: "What scriptures have been most meaningful in your life?",
+    ordering: 1,
+  ),
+  QuestionModel(
+    id: 2,
+    question: "What values are important to you in a relationship?",
+    ordering: 2,
+  ),
+  QuestionModel(
+    id: 3,
+    question: "What are you looking for in your future spouse?",
+    ordering: 3,
+  ),
+  QuestionModel(
+    id: 4,
+    question: "How do you envision your role in a Christ - Centered Marriage?",
+    ordering: 4,
+  ),
+];
 
 }
 

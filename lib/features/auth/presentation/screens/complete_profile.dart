@@ -25,13 +25,10 @@ class CompleteProfileScreen extends StatefulWidget {
 }
 
 class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
-
-
-
   TextEditingController _aboutController = TextEditingController();
   TextEditingController _ageController = TextEditingController();
   TextEditingController _locationController = TextEditingController();
-  List<CountryModel> allCountries=[];
+  List<CountryModel> allCountries = [];
   String selectedGender = 'Male';
   String? _kidSelectedValue;
   String? _futureKidSelectedValue;
@@ -42,32 +39,24 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   late PageController _pageController;
   final _hobbiesController = StringTagController();
 
-
-
   Future<List<CountryModel>> loadCountries() async {
-    final String response = await rootBundle.loadString('assets/country/country.json');
+    final String response = await rootBundle.loadString(
+      'assets/country/country.json',
+    );
     final List<dynamic> data = json.decode(response);
     return data.map((e) => CountryModel.fromJson(e)).toList();
   }
-
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-
       final countries = await loadCountries();
       setState(() {
         allCountries = countries;
       });
-
-
-
     });
   }
-
-
-
 
   @override
   void dispose() {
@@ -78,7 +67,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     _pageController.dispose();
     super.dispose();
   }
-
 
   String? _aboutError;
   String? _hobbiesError;
@@ -92,12 +80,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   String? _inchError;
   CountryModel? selectedCountry;
 
-
-
   String? placeID;
   String? longitude;
   String? latitude;
-
 
   void _continue() {
     bool hasError = false;
@@ -110,7 +95,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-    if(_kidSelectedValue==null){
+    if (_kidSelectedValue == null) {
       setState(() => _childrenError = '* Please select children option');
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _childrenError = null);
@@ -118,8 +103,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-
-    if(_ethnicitySelectedValue==null){
+    if (_ethnicitySelectedValue == null) {
       setState(() => _ethnicityError = '* Please select ethnicity option');
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _ethnicityError = null);
@@ -127,14 +111,15 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-    if(_educationLevelSelectedValue==null){
-      setState(() => _educationLevelError = '* Please select education level option');
+    if (_educationLevelSelectedValue == null) {
+      setState(
+        () => _educationLevelError = '* Please select education level option',
+      );
       Future.delayed(const Duration(seconds: 2), () {
         if (mounted) setState(() => _educationLevelError = null);
       });
       hasError = true;
     }
-
 
     if (_aboutController.text.trim().isEmpty) {
       setState(() => _aboutError = '* Please enter about yourself');
@@ -160,7 +145,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-
     if (_feetSelectedValue == null) {
       setState(() => _feetError = '* Please select feet');
       Future.delayed(const Duration(seconds: 2), () {
@@ -185,10 +169,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       hasError = true;
     }
 
-
-
-
-      if (!hasError) {
+    if (!hasError) {
       final profileData = ProfileData(
         bio: _aboutController.text.trim(),
         hobbies: _hobbiesController.getTags!.join(",").toString(),
@@ -198,7 +179,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         location: _locationController.text.trim(),
         kids: _kidSelectedValue,
         futureKids: _futureKidSelectedValue,
-        ethnicity:  _ethnicitySelectedValue,
+        ethnicity: _ethnicitySelectedValue,
         educationLevel: _educationLevelSelectedValue,
         feet: _feetSelectedValue,
         inches: _inchSelectedValue,
@@ -208,13 +189,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       );
       context.read<AuthProvider>().setProfileData(profileData);
       context.push(CustomRouts.completePreference);
-
     }
-
-
   }
-
-
 
   Widget _dropdownArrow() {
     return Icon(
@@ -223,6 +199,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       color: AppColors.border,
     );
   }
+
   List<String> hobbySuggestions = [
     "Acting",
     "Archery",
@@ -310,10 +287,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     "Weightlifting",
     "Woodworking",
     "Writing",
-    "Yoga"
+    "Yoga",
   ];
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -398,8 +373,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   }).toList(),
                 ),
 
-
-
                 InputFieldVTwo(
                   hintText: 'Write about you...',
                   title: 'About Me',
@@ -422,7 +395,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   children: [
                     CustomDropDown(
                       selectedOption: _kidSelectedValue,
-                      options: ["Don't have kids","Have kids",],
+                      options: ["Don't have kids", "Have kids"],
                       icon: _dropdownArrow(),
                       onChanged: (value) {
                         setState(() {
@@ -440,7 +413,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           _childrenError!,
                           style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
-                      )
+                      ),
                   ],
                 ),
                 Text(
@@ -457,7 +430,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   children: [
                     CustomDropDown(
                       selectedOption: _futureKidSelectedValue,
-                      options: ["Open to kids","Want more kids", "Don't want more kids","Don't want kids","Unsure",],
+                      options: [
+                        "Open to kids",
+                        "Want kids",
+                        "Want more kids",
+                        "Don't want more kids",
+                        "Don't want kids",
+                        "Unsure",
+                      ],
                       icon: _dropdownArrow(),
                       onChanged: (value) {
                         setState(() {
@@ -475,7 +455,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           _childrenError!,
                           style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
-                      )
+                      ),
                   ],
                 ),
 
@@ -492,7 +472,22 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   children: [
                     CustomDropDown(
                       selectedOption: _ethnicitySelectedValue,
-                      options: ["Caucasian","African American","Chinese","Caribbean","Middle Eastern","Asian","Jewish","Hispanic","Native American","Black American","African","Haitian","Armenian","Dominican"],
+                      options: [
+                        "Caucasian",
+                        "African American",
+                        "Chinese",
+                        "Caribbean",
+                        "Middle Eastern",
+                        "Asian",
+                        "Jewish",
+                        "Hispanic",
+                        "Native American",
+                        "Black American",
+                        "African",
+                        "Haitian",
+                        "Armenian",
+                        "Dominican",
+                      ],
                       icon: _dropdownArrow(),
                       onChanged: (value) {
                         setState(() {
@@ -510,11 +505,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           _ethnicityError!,
                           style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
-                      )
-
+                      ),
                   ],
                 ),
-
 
                 Text(
                   "Hobbies",
@@ -543,15 +536,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                 final String option = options.elementAt(index);
 
                                 return ListTile(
-                                  onTap:  () {
+                                  onTap: () {
                                     onSelected(option);
                                   },
                                   title: Text(
                                     option,
                                     textAlign: TextAlign.left,
-                                    style: const TextStyle(
-                                      color: Colors.black,
-                                    ),
+                                    style: const TextStyle(color: Colors.black),
                                   ),
                                 );
                               },
@@ -565,107 +556,132 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     if (textEditingValue.text == '') {
                       return const Iterable<String>.empty();
                     }
-                    return hobbySuggestions.where((option) =>
-                        option.toLowerCase().contains(textEditingValue.text.toLowerCase())
+                    return hobbySuggestions.where(
+                      (option) => option.toLowerCase().contains(
+                        textEditingValue.text.toLowerCase(),
+                      ),
                     );
                   },
                   onSelected: (String selectedTag) {
                     _hobbiesController.onTagSubmitted(selectedTag);
                   },
-                  fieldViewBuilder: (context, textEditingController, focusNode,
-                      onFieldSubmitted) {
-                    return TextFieldTags<String>(
-                      textEditingController: textEditingController,
-                      focusNode: focusNode,
-                      textfieldTagsController: _hobbiesController,
-                      textSeparators: const [' ', ','],
-                      letterCase: LetterCase.normal,
-                      validator: (String tag) {
-                        if(tag.isEmpty){
-                          return "Hobby can't be empty";
-                        }
-                        return null;
-                      },
-                      inputFieldBuilder: (context, inputFieldValues) {
-                        return TextField(
-                          controller: inputFieldValues.textEditingController,
-                          focusNode: inputFieldValues.focusNode,
-                          decoration: InputDecoration(
-                            isDense: true,
-                            border: const OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: AppColors.border,
-
-                              ),
-                            ),
-                            focusedBorder: const OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: AppColors.border,
-                              ),
-                            ),
-                            errorBorder: const OutlineInputBorder(
-                              borderSide: BorderSide(
-                                color: Colors.red,
-                              ),
-                            ),
-                            hintText: inputFieldValues.tags.isNotEmpty
-                                ? ''
-                                : "Enter hobby...",
-                            hintStyle: TextStyle(color:AppColors.hintText ),
-                            errorText:_hobbiesError ?? inputFieldValues.error,
-                            prefixIconConstraints:
-                            BoxConstraints(maxWidth: _distanceToField * 0.75),
-                            prefixIcon: inputFieldValues.tags.isNotEmpty
-                                ? SingleChildScrollView(
-                              controller: inputFieldValues.tagScrollController,
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                  children: inputFieldValues.tags.map((String tag) {
-                                    return Container(
-                                      decoration: const BoxDecoration(
-                                        borderRadius: BorderRadius.all(
-                                          Radius.circular(10.0),
+                  fieldViewBuilder:
+                      (
+                        context,
+                        textEditingController,
+                        focusNode,
+                        onFieldSubmitted,
+                      ) {
+                        return TextFieldTags<String>(
+                          textEditingController: textEditingController,
+                          focusNode: focusNode,
+                          textfieldTagsController: _hobbiesController,
+                          textSeparators: const [' ', ','],
+                          letterCase: LetterCase.normal,
+                          validator: (String tag) {
+                            if (tag.isEmpty) {
+                              return "Hobby can't be empty";
+                            }
+                            return null;
+                          },
+                          inputFieldBuilder: (context, inputFieldValues) {
+                            return TextField(
+                              controller:
+                                  inputFieldValues.textEditingController,
+                              focusNode: inputFieldValues.focusNode,
+                              decoration: InputDecoration(
+                                isDense: true,
+                                border: const OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: AppColors.border,
+                                  ),
+                                ),
+                                focusedBorder: const OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: AppColors.border,
+                                  ),
+                                ),
+                                errorBorder: const OutlineInputBorder(
+                                  borderSide: BorderSide(color: Colors.red),
+                                ),
+                                hintText: inputFieldValues.tags.isNotEmpty
+                                    ? ''
+                                    : "Enter hobby...",
+                                hintStyle: TextStyle(color: AppColors.hintText),
+                                errorText:
+                                    _hobbiesError ?? inputFieldValues.error,
+                                prefixIconConstraints: BoxConstraints(
+                                  maxWidth: _distanceToField * 0.75,
+                                ),
+                                prefixIcon: inputFieldValues.tags.isNotEmpty
+                                    ? SingleChildScrollView(
+                                        controller: inputFieldValues
+                                            .tagScrollController,
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          children: inputFieldValues.tags.map((
+                                            String tag,
+                                          ) {
+                                            return Container(
+                                              decoration: const BoxDecoration(
+                                                borderRadius: BorderRadius.all(
+                                                  Radius.circular(10.0),
+                                                ),
+                                                color: Color(0xFFCE8B38),
+                                              ),
+                                              margin: const EdgeInsets.only(
+                                                right: 5.0,
+                                                left: 5,
+                                              ),
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    horizontal: 10.0,
+                                                    vertical: 4.0,
+                                                  ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  InkWell(
+                                                    child: Text(
+                                                      tag,
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 4.0),
+                                                  InkWell(
+                                                    child: const Icon(
+                                                      Icons.cancel,
+                                                      size: 14.0,
+                                                      color: Color.fromARGB(
+                                                        255,
+                                                        233,
+                                                        233,
+                                                        233,
+                                                      ),
+                                                    ),
+                                                    onTap: () {
+                                                      inputFieldValues
+                                                          .onTagRemoved(tag);
+                                                    },
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          }).toList(),
                                         ),
-                                        color: Color(0xFFCE8B38),
-                                      ),
-                                      margin: const EdgeInsets.only(right: 5.0,left: 5),
-                                      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          InkWell(
-                                            child: Text(
-                                              tag,
-                                              style: const TextStyle(
-                                                  color: Colors.white),
-                                            ),
-                                          ),
-                                          const SizedBox(width: 4.0),
-                                          InkWell(
-                                            child: const Icon(
-                                              Icons.cancel,
-                                              size: 14.0,
-                                              color: Color.fromARGB(
-                                                  255, 233, 233, 233),
-                                            ),
-                                            onTap: () {
-                                              inputFieldValues.onTagRemoved(tag);
-                                            },
-                                          )
-                                        ],
-                                      ),
-                                    );
-                                  }).toList()),
-                            )
-                                : null,
-                          ),
-                          onChanged: inputFieldValues.onTagChanged,
-                          onSubmitted: inputFieldValues.onTagSubmitted,
+                                      )
+                                    : null,
+                              ),
+                              onChanged: inputFieldValues.onTagChanged,
+                              onSubmitted: inputFieldValues.onTagSubmitted,
+                            );
+                          },
                         );
                       },
-                    );
-                  },
                 ),
                 Text(
                   "Education Level",
@@ -680,7 +696,13 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   children: [
                     CustomDropDown(
                       selectedOption: _educationLevelSelectedValue,
-                      options: ["High school","Trade/tech school","In college","Undergraduate","Graduate Degree"],
+                      options: [
+                        "High school",
+                        "Trade/tech school",
+                        "In college",
+                        "Undergraduate",
+                        "Graduate Degree",
+                      ],
                       icon: _dropdownArrow(),
                       onChanged: (value) {
                         setState(() {
@@ -698,7 +720,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           _educationLevelError!,
                           style: TextStyle(color: Colors.red, fontSize: 12.sp),
                         ),
-                      )
+                      ),
                   ],
                 ),
 
@@ -726,14 +748,15 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         children: [
                           CustomDropDown(
                             selectedOption: _feetSelectedValue,
-                            options: ["1","2","3","4","5","6","7"],
+                            options: ["1", "2", "3", "4", "5", "6", "7"],
                             icon: _dropdownArrow(),
                             onChanged: (value) {
                               setState(() {
                                 _feetSelectedValue = value;
                               });
                             },
-                            validator: (value) => value == null ? 'Select' : null,
+                            validator: (value) =>
+                                value == null ? 'Select' : null,
                             hintText: Text("Feet"),
                           ),
                           if (_feetError != null)
@@ -741,9 +764,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               padding: EdgeInsets.only(top: 4.h, left: 12.w),
                               child: Text(
                                 _feetError!,
-                                style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 12.sp,
+                                ),
                               ),
-                            )
+                            ),
                         ],
                       ),
                     ),
@@ -754,14 +780,28 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         children: [
                           CustomDropDown(
                             selectedOption: _inchSelectedValue,
-                            options: ["0","1","2","3","4","5","6","7","8","9","10","11"],
+                            options: [
+                              "0",
+                              "1",
+                              "2",
+                              "3",
+                              "4",
+                              "5",
+                              "6",
+                              "7",
+                              "8",
+                              "9",
+                              "10",
+                              "11",
+                            ],
                             icon: _dropdownArrow(),
                             onChanged: (value) {
                               setState(() {
                                 _inchSelectedValue = value;
                               });
                             },
-                            validator: (value) => value == null ? 'Select' : null,
+                            validator: (value) =>
+                                value == null ? 'Select' : null,
                             hintText: Text("Inch"),
                           ),
                           if (_inchError != null)
@@ -769,16 +809,17 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                               padding: EdgeInsets.only(top: 4.h, left: 12.w),
                               child: Text(
                                 _inchError!,
-                                style: TextStyle(color: Colors.red, fontSize: 12.sp),
+                                style: TextStyle(
+                                  color: Colors.red,
+                                  fontSize: 12.sp,
+                                ),
                               ),
-                            )
+                            ),
                         ],
                       ),
                     ),
-
                   ],
                 ),
-
 
                 // Column(
                 //   mainAxisAlignment: MainAxisAlignment.center,
@@ -827,46 +868,41 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 //     ),
                 //   ],
                 // ),
-
-
-
                 InputFieldVTwo(
                   hintText: 'City, State',
                   title: 'Location',
                   controller: _locationController,
                   error: _locationError,
                   onTap: () {
-
-                    Navigator.push(context, MaterialPageRoute(builder: (context) =>  GoogleMapScreen(
-                      apiKey: "AIzaSyC8DeqOM4oFzpQUckSYy6OLBJpWC3ihlqE",
-                      withScaffold: true,
-                      onLocationSelect: (value) {
-                        setState(() {
-                          _locationController.text = value.name;
-                          placeID = value.placeId;
-                          latitude = value.position.latitude.toString();
-                          longitude = value.position.longitude.toString();
-
-                        });
-                        Navigator.pop(context);
-
-
-                      },
-                    ),
-                    )
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => GoogleMapScreen(
+                          apiKey: "AIzaSyC8DeqOM4oFzpQUckSYy6OLBJpWC3ihlqE",
+                          withScaffold: true,
+                          onLocationSelect: (value) {
+                            setState(() {
+                              _locationController.text = value.name;
+                              placeID = value.placeId;
+                              latitude = value.position.latitude.toString();
+                              longitude = value.position.longitude.toString();
+                            });
+                            Navigator.pop(context);
+                          },
+                        ),
+                      ),
                     );
                   },
-                  
                 ),
 
-                SizedBox(height: 20.h,),
+                SizedBox(height: 20.h),
                 PrimaryButton(
                   text: 'Continue',
                   onTap: () {
                     _continue();
                   },
                 ),
-                SizedBox(height: 20.h,),
+                SizedBox(height: 20.h),
               ],
             ),
           ),
