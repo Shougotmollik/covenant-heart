@@ -65,7 +65,7 @@ class _EnterEmailState extends State<EnterEmail> {
     await authProvider.forgotPassword(_emailController.text).then((_) {
       if (authProvider.forgotPasswordUserID.isNotEmpty) {
         if (mounted) {
-          utils.showCustomToast(text: "Otp sent successfully",toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
+          utils.showCustomToast(text: "Code sent successfully",toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
           context.replace(
             CustomRouts.forgotPasswordEnterCode,
             extra: {'emailAddress': _emailController.text, 'userID': authProvider.forgotPasswordUserID},
@@ -75,7 +75,7 @@ class _EnterEmailState extends State<EnterEmail> {
         }
       } else if (authProvider.forgotPasswordErrorMessage.isNotEmpty) {
         if (mounted) {
-          utils.showCustomToast(text: authProvider.uploadImageErrorMessage,toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
+          utils.showCustomToast(text: "Something Went Wrong",toastType: utils.ToastTypesInfo(utils.ToastTypes.error),);
           authProvider.resetForgotPasswordState();
         }
       }
@@ -103,6 +103,7 @@ class _EnterEmailState extends State<EnterEmail> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   PrimaryAppBar(title: 'Verify Your Email'),
+                  SizedBox(height: 40.h),
                   Text(
                     'We\'ll send a code to your email for verification.',
                     textAlign: TextAlign.center,
@@ -121,13 +122,11 @@ class _EnterEmailState extends State<EnterEmail> {
                     error: _emailError,
                   ),
                   SizedBox(height: 40.h),
-                  const Spacer(),
                   PrimaryButton(
                     text: 'Continue',
                     onTap: _confirmEmail,
                     loading: authProvider.forgotPasswordLoading,
                   ),
-                  SizedBox(height: 40.h),
                 ],
               ),
             ),

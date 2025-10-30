@@ -85,13 +85,13 @@ final myRoutes = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: CustomRouts.welcomeScreen,
       builder: (context, state) {
         return const WelcomeScreen();
       },
     ),
+
     GoRoute(
       path: CustomRouts.report,
       builder: (context, state) {
@@ -106,22 +106,21 @@ final myRoutes = GoRouter(
       },
     ),
 
-    //AUTH
     GoRoute(
       path: CustomRouts.signUp,
       builder: (context, state) => const SignUpScreen(),
     ),
 
-
-
     GoRoute(
       path: CustomRouts.signIn,
       builder: (context, state) => const SignInScreen(),
     ),
+
     GoRoute(
       path: CustomRouts.forgotPasswordEnterEmail,
       builder: (context, state) => const EnterEmail(),
     ),
+
     GoRoute(
       path: CustomRouts.forgotPasswordEnterCode,
       builder: (context, state) {
@@ -130,6 +129,7 @@ final myRoutes = GoRouter(
         return EnterCode(emailAddress: data['emailAddress']! ,userID:data['userID']!);
       },
     ),
+
     GoRoute(
       path: CustomRouts.forgotPasswordRestore,
       builder: (context, state) {
@@ -143,12 +143,14 @@ final myRoutes = GoRouter(
         return UploadPhotosScreen();
       },
     ),
+
     GoRoute(
       path: CustomRouts.completeProfile,
       builder: (context, state) {
         return CompleteProfileScreen();
       },
     ),
+
     GoRoute(
       path: CustomRouts.completePreference,
       builder: (context, state) {
@@ -156,7 +158,6 @@ final myRoutes = GoRouter(
       },
     ),
 
-    //Home
     GoRoute(
       path: CustomRouts.home,
       builder: (context, state) {
@@ -172,13 +173,14 @@ final myRoutes = GoRouter(
         return ProfileDetails(profile: profile);
       },
     ),
-    //More
+
     GoRoute(
       path: CustomRouts.createPrayers,
       builder: (context, state) {
         return CreatePrayer();
       },
     ),
+
     GoRoute(
       path: CustomRouts.prayerList,
       builder: (context, state) {

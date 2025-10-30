@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/constants/app_colors.dart';
@@ -61,6 +62,8 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
     );
   }
 
+  
+  ImagePicker _imagePicker = ImagePicker();
   @override
   Widget build(BuildContext context) {
     final authProvider=context.watch<AuthProvider>();
@@ -101,13 +104,16 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
                   return GestureDetector(
                     onTap: () async {
-                      final image = await utils.pickImageFromGallery(
-                        context: context,
-                        limit: 1,
+                      // final image = await utils.pickImageFromGallery(
+                      //   context: context,
+                      //   limit: 1,
+                      // );
+                      final XFile? image = await _imagePicker.pickImage(
+                        source: ImageSource.gallery,
+                        imageQuality: 80,
                       );
-
                       if (image == null) return;
-                      authProvider.setImageAt(index, image[0]);
+                      authProvider.setImageAt(index, File(image.path));
 
                     },
                     child: DottedBorder(

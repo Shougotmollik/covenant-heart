@@ -61,6 +61,7 @@ Future<Uint8List?> pickSingleImage({
         themeColor: AppColors.primary,
         requestType: RequestType.image,
         maxAssets: 1,
+
       ),
     );
 

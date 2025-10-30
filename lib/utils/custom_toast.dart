@@ -200,6 +200,7 @@ void showCustomToast({
     elevation: 0,
     content: CustomToastNotification(
       text: text,
+
       duration: duration,
       toastType: toastType ?? ToastTypesInfo(ToastTypes.error),
       onCloseClick: () {

@@ -52,6 +52,10 @@ class _SplashScreenState extends State<SplashScreen> {
           if(mounted){
           context.go(CustomRouts.home);
           }
+        }else{
+          if(mounted) {
+            context.go(CustomRouts.signIn);
+          }
         }
       }else{
         if(mounted) {

@@ -165,6 +165,7 @@ class AuthRepositoryImpl implements AuthRepository {
         return Left(Failure(response.statusCode!, response.data["message"]));
       }
     } catch (error) {
+      log(error.toString());
       return Left(ErrorHandler.handle(error).failure);
     }
 

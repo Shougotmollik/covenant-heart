@@ -25,17 +25,24 @@ class UploadProfilePictureScreen extends StatefulWidget {
 class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen> {
   Uint8List? _image;
 
-  void _onImagePicked(ImageSource source) async {
-    Uint8List? img = await utils.pickSingleImage(
-      context: context,
-      source: source,
-      crop: false,
-    );
+  ImagePicker _picker = ImagePicker();
+
+  void _onImagePicked() async {
+    // Uint8List? img = await utils.pickSingleImage(
+    //   context: context,
+    //   source: source,
+    //   crop: true,
+    // );
+
+    XFile? img= await _picker.pickImage(source: ImageSource.gallery);
 
     if (img != null) {
-      setState(() {
-        _image = img;
+      await img.readAsBytes().then((value) {
+        setState(() {
+          _image = value;
+        });
       });
+
     }
   }
 
@@ -129,7 +136,7 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
                     right: 16.w,
                     child: GestureDetector(
                       onTap: () {
-                        utils.showImagePickerOptions(context, _onImagePicked);
+                       _onImagePicked();
                       },
                       child: Container(
                         width: 28.w,

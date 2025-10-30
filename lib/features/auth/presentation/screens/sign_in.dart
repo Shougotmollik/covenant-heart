@@ -111,7 +111,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 'Sign In Now',
                 style: TextStyle(
                   color: AppColors.text,
-                  fontSize: 36.sp,
+                  fontSize: 30.sp,
                   fontWeight: FontWeight.w600,
                 ),
               ),
