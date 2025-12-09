@@ -91,16 +91,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Stack(
             alignment: Alignment.bottomRight,
             children: [
-              Container(
-                width: 124.r,
-                height: 124.r,
-                padding: EdgeInsets.all(2.r),
-                decoration: BoxDecoration(shape: BoxShape.circle),
-                child: CircleAvatar(
-                  radius: 68.r,
-                  backgroundColor: Colors.grey.shade200,
-                  backgroundImage: CachedNetworkImageProvider(userModel.photo),
-                ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(62.r),
+                child: userModel.photo != null
+                    ? Container(
+                        height: 124.w,
+                        width: 124.w,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[400],
+                          borderRadius: BorderRadius.circular(62.r),
+                        ),
+                        child: Center(
+                          child: SvgPicture.asset(
+                            'assets/icons/user.svg',
+                            width: 64.w,
+                            color: Colors.white,
+                          ),
+                        ),
+                      )
+                    : CachedNetworkImage(
+                        imageUrl: userModel.photo!,
+                        height: 124.w,
+                        width: 124.w,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) {
+                          return Container(
+                            height: 124.w,
+                            width: 124.w,
+                            decoration: BoxDecoration(
+                              color: Colors.grey,
+                              borderRadius: BorderRadius.circular(62.r),
+                            ),
+                          );
+                        },
+                      ),
               ),
               GestureDetector(
                 onTap: _onImagePicked,

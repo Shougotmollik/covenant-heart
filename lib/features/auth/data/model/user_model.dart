@@ -12,7 +12,7 @@ class UserModel {
   int userId;
   String fullName;
   String emailAddress;
-  String photo;
+  String? photo;
   bool isActive;
   bool isSubscribed;
   bool isVerified;
