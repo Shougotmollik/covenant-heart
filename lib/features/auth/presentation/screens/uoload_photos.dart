@@ -1,10 +1,8 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_app_bar.dart';

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:typed_data';
 import 'package:christian_dating_app/core/constants/app_colors.dart';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
@@ -10,56 +9,59 @@ import 'package:provider/provider.dart';
 import '../../../../utils.dart' as utils;
 import '../../../../widgets/primary_button.dart';
 
-
-
 class UploadProfilePictureScreen extends StatefulWidget {
-
   final String existingImage;
 
   const UploadProfilePictureScreen({super.key, required this.existingImage});
 
   @override
-  State<UploadProfilePictureScreen> createState() => _UploadProfilePictureScreenState();
+  State<UploadProfilePictureScreen> createState() =>
+      _UploadProfilePictureScreenState();
 }
 
-class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen> {
+class _UploadProfilePictureScreenState
+    extends State<UploadProfilePictureScreen> {
   Uint8List? _image;
 
   ImagePicker _picker = ImagePicker();
 
   void _onImagePicked() async {
-    // Uint8List? img = await utils.pickSingleImage(
-    //   context: context,
-    //   source: source,
-    //   crop: true,
-    // );
+    final image = await utils.pickSingleImage(
+      context: context,
+      source: ImageSource.gallery,
+      crop: true,
+    );
 
-    XFile? img= await _picker.pickImage(source: ImageSource.gallery);
-
-    if (img != null) {
-      await img.readAsBytes().then((value) {
-        setState(() {
-          _image = value;
-        });
+    if (image != null) {
+      setState(() {
+        _image = image;
       });
-
     }
   }
 
   void _handleNext() async {
     if (_image == null) {
-      utils.showCustomToast(text: "Please Select Photo",toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
+      utils.showCustomToast(
+        text: "Please Select Photo",
+        toastType: utils.ToastTypesInfo(utils.ToastTypes.error),
+      );
       return;
     }
     final authProvider = context.read<AuthProvider>();
     await authProvider.uploadImage(_image!).then((value) {
       if (authProvider.uploadImageErrorMessage.isNotEmpty) {
         if (mounted) {
-          utils.showCustomToast(text: authProvider.uploadImageErrorMessage,toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
+          utils.showCustomToast(
+            text: authProvider.uploadImageErrorMessage,
+            toastType: utils.ToastTypesInfo(utils.ToastTypes.error),
+          );
         }
       } else if (authProvider.uploadImageSuccess.isNotEmpty) {
         if (mounted) {
-          utils.showCustomToast(text: "Photo uploaded Successfully",toastType: utils.ToastTypesInfo(utils.ToastTypes.success));
+          utils.showCustomToast(
+            text: "Photo uploaded Successfully",
+            toastType: utils.ToastTypesInfo(utils.ToastTypes.success),
+          );
           context.pop();
         }
       }
@@ -68,8 +70,7 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
 
   @override
   Widget build(BuildContext context) {
-
-    final authProvider=context.watch<AuthProvider>();
+    final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
       backgroundColor: AppColors.surface,
@@ -78,10 +79,7 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
         centerTitle: true,
         title: Text(
           "Add Photo",
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ),
 
@@ -103,40 +101,38 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
                 children: [
                   _image != null
                       ? ClipOval(
-                    child: Image.memory(
-                      _image!,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                    ),
-                  )
-                      :
-                  widget.existingImage.isNotEmpty? ClipOval(
-                    child: Image.network(
-                      widget.existingImage,
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      height: double.infinity,
-                    ),
-                  ):
-
-
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(10.r),
-                    child: Center(
-                      child: Icon(
-                        Icons.person,
-                        size: 48.sp,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ),
+                          child: Image.memory(
+                            _image!,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: double.infinity,
+                          ),
+                        )
+                      : widget.existingImage.isNotEmpty
+                      ? ClipOval(
+                          child: Image.network(
+                            widget.existingImage,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: double.infinity,
+                          ),
+                        )
+                      : ClipRRect(
+                          borderRadius: BorderRadius.circular(10.r),
+                          child: Center(
+                            child: Icon(
+                              Icons.person,
+                              size: 48.sp,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        ),
                   Positioned(
                     bottom: 20.w,
                     right: 16.w,
                     child: GestureDetector(
                       onTap: () {
-                       _onImagePicked();
+                        _onImagePicked();
                       },
                       child: Container(
                         width: 28.w,
@@ -152,11 +148,7 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
                             ),
                           ],
                         ),
-                        child: Icon(
-                           Icons.add,
-                          color: Colors.white,
-                          size: 20.w,
-                        ),
+                        child: Icon(Icons.add, color: Colors.white, size: 20.w),
                       ),
                     ),
                   ),
@@ -168,10 +160,9 @@ class _UploadProfilePictureScreenState extends State<UploadProfilePictureScreen>
 
             PrimaryButton(
               text: 'Upload',
-              onTap:_handleNext,
+              onTap: _handleNext,
               loading: authProvider.uploadImageLoading,
             ),
-
           ],
         ),
       ),
