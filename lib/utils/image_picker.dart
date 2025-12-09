@@ -126,6 +126,7 @@ Future<Uint8List?> cropImage(String path) async {
     uiSettings: [
       AndroidUiSettings(
         toolbarTitle: '',
+        hideBottomControls: true,
         toolbarColor: const Color.fromRGBO(24, 24, 24, 1),
         toolbarWidgetColor: Colors.white,
         activeControlsWidgetColor: AppColors.primary,

@@ -1,9 +1,11 @@
 import 'dart:developer';
+import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -12,11 +14,7 @@ import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-
-
-
-
-
+import 'package:christian_dating_app/utils.dart' as utils;
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -26,6 +24,52 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  Uint8List? _image;
+
+  void _onImagePicked() {
+    utils.showImagePickerOptions(context, (source) async {
+      final image = await utils.pickSingleImage(
+        context: context,
+        source: source,
+      );
+
+      if (image != null) {
+        setState(() {
+          _image = image;
+        });
+
+        _handleNext();
+      }
+    });
+  }
+
+  void _handleNext() async {
+    if (_image == null) {
+      utils.showCustomToast(
+        text: "Please Select Photo",
+        toastType: utils.ToastTypesInfo(utils.ToastTypes.error),
+      );
+      return;
+    }
+    final authProvider = context.read<AuthProvider>();
+    await authProvider.uploadImage(_image!).then((value) {
+      if (authProvider.uploadImageErrorMessage.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(
+            text: authProvider.uploadImageErrorMessage,
+            toastType: utils.ToastTypesInfo(utils.ToastTypes.error),
+          );
+        }
+      } else if (authProvider.uploadImageSuccess.isNotEmpty) {
+        if (mounted) {
+          utils.showCustomToast(
+            text: "Photo uploaded Successfully",
+            toastType: utils.ToastTypesInfo(utils.ToastTypes.success),
+          );
+        }
+      }
+    });
+  }
 
   Widget _mainProfileContainer(UserModel userModel) {
     return Container(
@@ -43,7 +87,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ],
       ),
       child: Column(
-
         children: [
           Stack(
             alignment: Alignment.bottomRight,
@@ -52,19 +95,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 width: 124.r,
                 height: 124.r,
                 padding: EdgeInsets.all(2.r),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                ),
+                decoration: BoxDecoration(shape: BoxShape.circle),
                 child: CircleAvatar(
                   radius: 68.r,
                   backgroundColor: Colors.grey.shade200,
-                  backgroundImage:  CachedNetworkImageProvider(userModel.photo),
+                  backgroundImage: CachedNetworkImageProvider(userModel.photo),
                 ),
               ),
               GestureDetector(
-                onTap: () {
-                  context.push(CustomRouts.uploadProfilePicture,extra:userModel.photo );
-                },
+                onTap: _onImagePicked,
                 child: CircleAvatar(
                   radius: 18.r,
                   backgroundColor: AppColors.primary,
@@ -119,7 +158,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Widget _dateReadyMode( AuthProvider authProvider) {
+  Widget _dateReadyMode(AuthProvider authProvider) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(12.w),
@@ -160,7 +199,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           CustomSwitch(
             value: authProvider.userModel!.dateReadyMode,
             onToggle: (newValue) {
-              return authProvider.settingsToggleUpdate('date_ready_mode', newValue);
+              return authProvider.settingsToggleUpdate(
+                'date_ready_mode',
+                newValue,
+              );
             },
           ),
         ],
@@ -289,8 +331,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    final authProvider=context.watch<AuthProvider>();
+    final authProvider = context.watch<AuthProvider>();
     return Container(
       width: double.infinity,
       height: double.infinity,
@@ -299,7 +340,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Column(
           children: [
             //SafeArea(bottom: false, child: SizedBox(height: 36.h)),
-            _mainProfileContainer(authProvider.userModel! ),
+            _mainProfileContainer(authProvider.userModel!),
             SizedBox(height: 24.h),
             _dateReadyMode(authProvider),
             SizedBox(height: 24.h),
