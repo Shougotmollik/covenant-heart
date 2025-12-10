@@ -4,7 +4,6 @@ import 'package:christian_dating_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../auth/presentation/provider/auth_provider.dart';
 import '../../data/model/profile_card_model.dart';
 
@@ -14,10 +13,7 @@ class SwipeCard extends StatefulWidget {
   final void Function()? onDisLicked;
   final void Function()? onUserTapped;
 
-
-
-
-   SwipeCard({
+  SwipeCard({
     super.key,
     required this.profileCardModel,
     this.onLiked,
@@ -73,14 +69,9 @@ class _SwipeCardState extends State<SwipeCard> {
     });
   }
 
-
-
   @override
   Widget build(BuildContext context) {
-
-
-   final authProvider=context.watch<AuthProvider>();
-
+    final authProvider = context.watch<AuthProvider>();
 
     return GestureDetector(
       onTapUp: (details) => _handleTap(details, context),
@@ -99,7 +90,6 @@ class _SwipeCardState extends State<SwipeCard> {
                 return CachedNetworkImage(
                   imageUrl: widget.profileCardModel.images[index].url,
                   fit: BoxFit.cover,
-                  key: ValueKey(widget.profileCardModel.images[index].url),
                   width: double.infinity,
                   height: double.infinity,
                   placeholder: (context, child) {
@@ -113,6 +103,8 @@ class _SwipeCardState extends State<SwipeCard> {
                 );
               },
             ),
+
+            // Progress indicators
             Positioned(
               top: 0,
               left: 0,
@@ -123,7 +115,7 @@ class _SwipeCardState extends State<SwipeCard> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: List.generate(
                     widget.profileCardModel.images.length,
-                        (index) => Expanded(
+                    (index) => Expanded(
                       child: Container(
                         height: 4,
                         margin: EdgeInsets.symmetric(horizontal: 2),
@@ -139,10 +131,12 @@ class _SwipeCardState extends State<SwipeCard> {
                 ),
               ),
             ),
+
+            // Bottom info area
             Align(
               alignment: Alignment.bottomCenter,
               child: Container(
-                height: MediaQuery.sizeOf(context).height * 0.27,
+                height: 225.h,
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: Colors.black.withValues(alpha: 0.65),
@@ -155,14 +149,14 @@ class _SwipeCardState extends State<SwipeCard> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 4.h,
                   children: [
-
                     Row(
                       children: [
                         GestureDetector(
                           onTap: widget.onUserTapped,
                           child: Text(
-                            "${widget.profileCardModel.fullName} ${authProvider.userModel!.showAge?",${widget.profileCardModel.age}":""}",
+                            "${widget.profileCardModel.fullName}",
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 16,
@@ -170,46 +164,146 @@ class _SwipeCardState extends State<SwipeCard> {
                             ),
                           ),
                         ),
-                        SizedBox(width: 12.h,),
-                        widget.profileCardModel.dateReadyMode?
-                        Container(
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(5),
+                        SizedBox(width: 12.h),
+                        widget.profileCardModel.dateReadyMode
+                            ? Container(
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                padding: EdgeInsets.all(5.w),
+                                child: Text(
+                                  "Date Ready",
+                                  style: TextStyle(
+                                    color: AppColors.primary,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              )
+                            : SizedBox.shrink(),
+                      ],
+                    ),
+                    Container(
+                      width: widget.profileCardModel.isVerified == true
+                          ? 85.w
+                          : 100.w,
+                      padding: EdgeInsets.symmetric(
+                        vertical: 4.h,
+                        horizontal: 8.w,
+                      ),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: widget.profileCardModel.isVerified == true
+                              ? Colors.green
+                              : Colors.red,
+                        ),
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            widget.profileCardModel.isVerified == true
+                                ? 'assets/icons/verified.png'
+                                : 'assets/icons/unverified.png',
+                            width: 14.w,
+                            height: 14.w,
+                            fit: BoxFit.cover,
                           ),
-                          padding:  EdgeInsets.all(5),
-                          child: Text("Date Ready",style: TextStyle(
-                            color: AppColors.primary,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),),
-                        ):SizedBox.shrink(),
+                          SizedBox(width: 4.w),
+                          Text(
+                            widget.profileCardModel.isVerified == true
+                                ? 'Verified'
+                                : "Unverified",
+                            style: TextStyle(
+                              color: widget.profileCardModel.isVerified == true
+                                  ? Colors.green
+                                  : Colors.red,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    // widget.profileCardModel.isVerified == true
+                    //     ? Container(
+                    //         padding: EdgeInsets.symmetric(
+                    //             horizontal: 8.w, vertical: 4.h),
+                    //         decoration: BoxDecoration(
+                    //           border: Border.all(
+                    //             color:
+                    //                 widget.profileCardModel.isVerified == true
+                    //                 ? Colors.green
+                    //                 : Colors.red,
+                    //           ),
+                    //           borderRadius: BorderRadius.circular(8.r),
+                    //         ),
+                    //         child: Text(
+                    //           widget.profileCardModel.isVerified == true
+                    //               ? "Verified"
+                    //               : "Unverified",
+                    //           style: TextStyle(
+                    //             color:
+                    //                 widget.profileCardModel.isVerified == true
+                    //                 ? Colors.green
+                    //                 : Colors.red,
+
+                    //             fontSize: 12,
+                    //           ),
+                    //         ),
+                    //       )
+                    //     : SizedBox.shrink(),
+                    Row(
+                      children: [
+                        if (authProvider.userModel!.showAge) ...[
+                          Text(
+                            "${widget.profileCardModel.age}",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                          SizedBox(width: 6),
+                          Text(
+                            ",",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          SizedBox(width: 6),
+                          Text(
+                            widget.profileCardModel.gender,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
 
-                    Text(
-                      "${widget.profileCardModel.gender}",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
+                    // Location (optional)
+                    authProvider.userModel!.showLocation
+                        ? Text(
+                            "${widget.profileCardModel.location}",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        : SizedBox.shrink(),
 
-
-                  authProvider.userModel!.showLocation?  Text(
-                      "${widget.profileCardModel.location}",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                      ),
-                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ):SizedBox.shrink(),
-
-
-
+                    // Faith
                     Text(
                       "${widget.profileCardModel.faithLevel} ${widget.profileCardModel.faithAndChurch}",
                       style: TextStyle(
@@ -219,9 +313,8 @@ class _SwipeCardState extends State<SwipeCard> {
                       ),
                     ),
 
+                    // Hobbies
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 10,
                       children: [
                         ...widget.profileCardModel.hobbies.map(
@@ -243,7 +336,8 @@ class _SwipeCardState extends State<SwipeCard> {
                       ],
                     ),
 
-                  Row(
+                    // Buttons (Dislike / Like)
+                    Row(
                       spacing: 20,
                       children: [
                         Expanded(
@@ -253,7 +347,6 @@ class _SwipeCardState extends State<SwipeCard> {
                               Icons.close,
                               color: AppColors.primary,
                               size: 24,
-
                             ),
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(

@@ -12,6 +12,7 @@ class ProfileCardModel {
   int id;
   int userId;
   String fullName;
+  bool ? isVerified;
   String bio;
   List<String> hobbies;
   String gender;
@@ -36,7 +37,7 @@ class ProfileCardModel {
   int feet;
   int inch;
   String photo;
-  List<Image> images;
+  List<ImageModel> images;
   bool showAge;
   bool showLocation;
   bool dateReadyMode;
@@ -73,6 +74,7 @@ class ProfileCardModel {
     required this.dateReadyMode,
     required this.showAge,
     required this.showLocation,
+    this.isVerified,
   });
 
   factory ProfileCardModel.fromJson(Map<String, dynamic> json) => ProfileCardModel(
@@ -103,10 +105,11 @@ class ProfileCardModel {
     feet: json["feet"],
     inch: json["inch"],
     photo: json["photo"],
-    images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
+    images: List<ImageModel>.from(json["images"].map((x) => ImageModel.fromJson(x))),
     showAge: json["show_age"],
     showLocation: json["show_location"],
     dateReadyMode: json["date_ready_mode"],
+    isVerified: json["is_verified"],
   );
 
   Map<String, dynamic> toJson() => {
@@ -141,17 +144,18 @@ class ProfileCardModel {
     "date_ready_mode": dateReadyMode,
     "show_age": showAge,
     "show_location": showLocation,
+    "is_verified": isVerified,
   };
 }
 
-class Image {
+class ImageModel {
   String url;
 
-  Image({
+  ImageModel({
     required this.url,
   });
 
-  factory Image.fromJson(Map<String, dynamic> json) => Image(
+  factory ImageModel.fromJson(Map<String, dynamic> json) => ImageModel(
     url: json["url"],
   );
 

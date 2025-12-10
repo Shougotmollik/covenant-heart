@@ -12,8 +12,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 
-
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,7 +20,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
@@ -44,22 +41,12 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
-
   @override
   void dispose() {
     super.dispose();
   }
 
-
-
-
-
-
-
-
-
-
-  void _showBannerDialog(BuildContext context , HomeProvider homeProvider) {
+  void _showBannerDialog(BuildContext context, HomeProvider homeProvider) {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -71,18 +58,15 @@ class _HomeScreenState extends State<HomeScreen> {
             alignment: Alignment.topRight,
             fit: StackFit.expand,
             children: [
-
               InkWell(
-                onTap: ()async{
-
+                onTap: () async {
                   Uri uri = Uri.parse(homeProvider.advertisementModel!.link);
 
                   if (await canLaunchUrl(uri)) {
-                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    await launchUrl(uri, mode: LaunchMode.externalApplication);
                   } else {
-                  throw 'Could not launch $uri';
+                    throw 'Could not launch $uri';
                   }
-
                 },
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16),
@@ -116,7 +100,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
               ),
-
             ],
           ),
         );
@@ -126,10 +109,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    final authProvider=context.watch<AuthProvider>();
-    final homeProvider=context.watch<HomeProvider>();
-    final size=MediaQuery.sizeOf(context);
+    final authProvider = context.watch<AuthProvider>();
+    final homeProvider = context.watch<HomeProvider>();
+    final size = MediaQuery.sizeOf(context);
 
     return Container(
       width: double.infinity,
@@ -140,24 +122,24 @@ class _HomeScreenState extends State<HomeScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 10,
           children: [
-             Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SvgPicture.asset('assets/icons/logo.svg', width: 48.w),
-                    GestureDetector(
-                      onTap: () {
-                        context.push(CustomRouts.notifications);
-                      },
-                      child: SvgPicture.asset(
-                        'assets/icons/notification.svg',
-                        width: 24.w,
-                      ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SvgPicture.asset('assets/icons/logo.svg', width: 48.w),
+                  GestureDetector(
+                    onTap: () {
+                      context.push(CustomRouts.notifications);
+                    },
+                    child: SvgPicture.asset(
+                      'assets/icons/notification.svg',
+                      width: 24.w,
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
+            ),
 
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -173,12 +155,10 @@ class _HomeScreenState extends State<HomeScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(
-               authProvider.userModel!.scripture,
+                authProvider.userModel!.scripture,
                 style: TextStyle(color: AppColors.text, fontSize: 16.sp),
               ),
             ),
-
-
 
             // Padding(
             //   padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -191,9 +171,6 @@ class _HomeScreenState extends State<HomeScreen> {
             //     ),
             //   ),
             // ),
-
-
-
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Text(
@@ -206,84 +183,98 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             Container(
-              height: size.height*0.7,
-              child:homeProvider.profileCardLoading || homeProvider.fetchAdding?
-              Center(child: CircularProgressIndicator(),):
-                  homeProvider.profileCardModel.isEmpty?
-                  Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          'No more profiles!',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                          ),
-                        ),
-                        SizedBox(height: 8.h),
-                        SizedBox(
-                          width: 0.75.sw,
-                          child: Text(
-                            'No more profiles available at the moment, please come back again later.',
+              height: size.height * 0.7,
+              child: homeProvider.profileCardLoading || homeProvider.fetchAdding
+                  ? Center(child: CircularProgressIndicator())
+                  : homeProvider.profileCardModel.isEmpty
+                  ? Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            'No more profiles!',
                             style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black.withValues(alpha: 0.7),
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black,
                             ),
-                            textAlign: TextAlign.center,
                           ),
-                        ),
-                      ],
-                    ),
-                  ):
-              CardSwiper(
-                cardsCount: homeProvider.profileCardModel.length,
-                controller: homeProvider.controller,
-                numberOfCardsDisplayed: max(1, homeProvider.profileCardModel.length,),
-                onSwipe: (previousIndex, currentIndex, direction) {
-                  if (direction == CardSwiperDirection.left) {
-                    homeProvider.enqueueAction(
-                      homeProvider.profileCardModel[previousIndex].userId,
-                      SwipeActionType.dislike,
-                    );
-                    return true;
-                  } else if (direction == CardSwiperDirection.right) {
-                    homeProvider.enqueueAction(
-                      homeProvider.profileCardModel[previousIndex].userId,
-                      SwipeActionType.like,
-                    );
-                    return true;
-                  } else {
-                    return false;
-                  }
-                },
-                cardBuilder: (context, index, percentThresholdX, percentThresholdY,) {
-                  return SwipeCard(
-                    profileCardModel: homeProvider.profileCardModel[index],
-                    onDisLicked: () {
-                      homeProvider.controller.swipe(CardSwiperDirection.left,);
-                    },
-                    onLiked: () {
-                      homeProvider.controller.swipe(CardSwiperDirection.right,);
-                    },
-                    onUserTapped: () {
-                      context.push(
-                        CustomRouts.profileDetails,
-                        extra: homeProvider.profileCardModel[index],
-                      );
-                    },
-                  );
-                },
+                          SizedBox(height: 8.h),
+                          SizedBox(
+                            width: 0.75.sw,
+                            child: Text(
+                              'No more profiles available at the moment, please come back again later.',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black.withValues(alpha: 0.7),
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : CardSwiper(
+                      cardsCount: homeProvider.profileCardModel.length,
+                      controller: homeProvider.controller,
+                      numberOfCardsDisplayed: max(
+                        1,
+                        homeProvider.profileCardModel.length,
+                      ),
+                      onSwipe: (previousIndex, currentIndex, direction) {
+                        if (direction == CardSwiperDirection.left) {
+                          homeProvider.enqueueAction(
+                            homeProvider.profileCardModel[previousIndex].userId,
+                            SwipeActionType.dislike,
+                          );
+                          return true;
+                        } else if (direction == CardSwiperDirection.right) {
+                          homeProvider.enqueueAction(
+                            homeProvider.profileCardModel[previousIndex].userId,
+                            SwipeActionType.like,
+                          );
+                          return true;
+                        } else {
+                          return false;
+                        }
+                      },
+                      cardBuilder:
+                          (
+                            context,
+                            index,
+                            percentThresholdX,
+                            percentThresholdY,
+                          ) {
+                            return SwipeCard(
+                              profileCardModel:
+                                  homeProvider.profileCardModel[index],
+                              onDisLicked: () {
+                                homeProvider.controller.swipe(
+                                  CardSwiperDirection.left,
+                                );
+                              },
+                              onLiked: () {
+                                homeProvider.controller.swipe(
+                                  CardSwiperDirection.right,
+                                );
+                              },
+                              onUserTapped: () {
+                                context.push(
+                                  CustomRouts.profileDetails,
+                                  extra: homeProvider.profileCardModel[index],
+                                );
+                              },
+                            );
+                          },
 
-                isLoop: false,
-                onEnd: () {
-                  homeProvider.clearUsers();
-                },
-              ),
+                      isLoop: false,
+                      onEnd: () {
+                        homeProvider.clearUsers();
+                      },
+                    ),
             ),
             SizedBox(height: 36.h),
           ],
