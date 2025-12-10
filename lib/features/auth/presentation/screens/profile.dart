@@ -93,7 +93,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(62.r),
-                child: userModel.photo != null
+                child: userModel.photo == null
                     ? Container(
                         height: 124.w,
                         width: 124.w,

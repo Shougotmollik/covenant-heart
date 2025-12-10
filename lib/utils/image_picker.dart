@@ -41,7 +41,7 @@ Future<Uint8List?> pickSingleImage({
   required BuildContext context,
   required ImageSource source,
   bool compress = true,
-  bool crop = false,
+  bool crop = true,
 }) async {
   String filePath = '';
 
@@ -126,7 +126,6 @@ Future<Uint8List?> cropImage(String path) async {
     uiSettings: [
       AndroidUiSettings(
         toolbarTitle: '',
-        hideBottomControls: true,
         toolbarColor: const Color.fromRGBO(24, 24, 24, 1),
         toolbarWidgetColor: Colors.white,
         activeControlsWidgetColor: AppColors.primary,
