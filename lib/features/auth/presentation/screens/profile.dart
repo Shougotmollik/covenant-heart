@@ -1,11 +1,8 @@
-import 'dart:developer';
 import 'dart:typed_data';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
-import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -136,6 +133,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
+          SizedBox(height: 6.h),
           Text(
             "${userModel.fullName}, ${userModel.profile.age}",
             style: TextStyle(
@@ -144,25 +142,68 @@ class _ProfileScreenState extends State<ProfileScreen> {
               fontWeight: FontWeight.w600,
             ),
           ),
+          SizedBox(height: 6.h),
+          Container(
+            width: userModel.isVerified == true ? 85.w : 100.w,
+            padding: EdgeInsets.symmetric(vertical: 4.h, horizontal: 8.w),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: userModel.isVerified == true ? Colors.green : Colors.red,
+              ),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Image.asset(
+                  userModel.isVerified == true
+                      ? 'assets/icons/verified.png'
+                      : 'assets/icons/unverified.png',
+                  width: 14.w,
+                  height: 14.w,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  userModel.isVerified == true ? 'Verified' : "Unverified",
+                  style: TextStyle(
+                    color: userModel.isVerified == true
+                        ? Colors.green
+                        : Colors.red,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 6.h),
+
           Text(
             userModel.profile.location,
-            style: TextStyle(color: AppColors.hintText, fontSize: 14.sp),
+            style: TextStyle(
+              color: AppColors.textDeemed,
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w400,
+            ),
+            textAlign: TextAlign.center,
           ),
+          SizedBox(height: 6.h),
           Text(
             userModel.profile.faithAndChurch,
             style: TextStyle(
               color: AppColors.primary,
-              fontSize: 18.sp,
+              fontSize: 16.sp,
               fontWeight: FontWeight.w500,
             ),
           ),
+          SizedBox(height: 6.h),
           Wrap(
             runSpacing: 12.w,
             spacing: 12.w,
             children: userModel.profile.hobbies.map((item) {
               return Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12.r),
+                  borderRadius: BorderRadius.circular(8.r),
                   color: AppColors.border.withValues(alpha: 0.3),
                 ),
                 padding: EdgeInsets.symmetric(vertical: 8.w, horizontal: 8.w),

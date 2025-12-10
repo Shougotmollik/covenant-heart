@@ -19,7 +19,7 @@ class UserModel {
   String role;
   DateTime createdAt;
   Profile profile;
-  List<Image> images;
+  List<ImageModel> images;
   bool notificationOnNewMatch;
   bool notificationOnNewMessage;
   bool notificationOnNewPrayer;
@@ -62,7 +62,7 @@ class UserModel {
     role: json["role"],
     createdAt: DateTime.parse(json["created_at"]),
     profile: Profile.fromJson(json["profile"]),
-    images: List<Image>.from(json["images"].map((x) => Image.fromJson(x))),
+    images: List<ImageModel>.from(json["images"].map((x) => ImageModel.fromJson(x))),
     notificationOnNewMatch: json["notification_on_new_match"],
     notificationOnNewMessage: json["notification_on_new_message"],
     notificationOnNewPrayer: json["notification_on_new_prayer"],
@@ -96,18 +96,18 @@ class UserModel {
   };
 }
 
-class Image {
+class ImageModel {
   int id;
   int user;
   String image;
 
-  Image({
+  ImageModel({
     required this.id,
     required this.user,
     required this.image,
   });
 
-  factory Image.fromJson(Map<String, dynamic> json) => Image(
+  factory ImageModel.fromJson(Map<String, dynamic> json) => ImageModel(
     id: json["id"],
     user: json["user"],
     image: json["image"],
