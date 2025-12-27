@@ -64,7 +64,7 @@ dependencies:
   dotted_border: ^3.1.0
   load_switch: ^2.2.0
   flutter_card_swiper: ^7.0.2
-  flutter_webrtc: ^0.12.7
+  flutter_webrtc: ^1.2.1
   cupertino_icons: ^1.0.8
 
 #//////////////////////////////////////////

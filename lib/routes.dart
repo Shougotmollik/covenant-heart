@@ -1,3 +1,6 @@
+import 'package:christian_dating_app/features/auth/presentation/screens/help_information.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/notifications.dart';
+import 'package:christian_dating_app/features/auth/presentation/screens/privacy_settings.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/question_screen.dart';
 import 'package:christian_dating_app/features/auth/presentation/screens/report_screen.dart';
 import 'package:christian_dating_app/features/home/data/model/profile_card_model.dart';
@@ -31,7 +34,6 @@ import 'features/auth/presentation/screens/edit_profile.dart';
 import 'features/auth/presentation/screens/privacy_policy.dart';
 import 'features/auth/presentation/screens/upload_profile_photo_screen.dart';
 
-
 class CustomRouts {
   const CustomRouts._();
   static final String splash = '/';
@@ -40,9 +42,12 @@ class CustomRouts {
   static const signUp = '/auth/sign-up';
   static const signUpVerification = '/auth/sign-up-verification';
   static const signIn = '/auth/sign-in';
-  static final String forgotPasswordEnterEmail = '/auth/forgot-password/enter-email';
-  static final String forgotPasswordEnterCode = '/auth/forgot-password/enter-code';
-  static final String forgotPasswordRestore = '/auth/forgot-password/reset-password';
+  static final String forgotPasswordEnterEmail =
+      '/auth/forgot-password/enter-email';
+  static final String forgotPasswordEnterCode =
+      '/auth/forgot-password/enter-code';
+  static final String forgotPasswordRestore =
+      '/auth/forgot-password/reset-password';
   static const verifyUser = '/auth/verify-user';
   static const question = '/auth/question';
   static const uploadPhotos = '/auth/upload-photos';
@@ -65,10 +70,14 @@ class CustomRouts {
   static const uploadProfilePicture = '/upload-profile-picture';
   static const matchProfileDetails = '/match_profile_details';
   static const mapScreen = '/map_screen';
+
+  static const notificationSettings = '/notification-settings';
+  static const privacySettings = '/privacy-settings';
+  static const helpAndInformation = '/help-information';
 }
 
 final myRoutes = GoRouter(
-  initialLocation:  CustomRouts.splash,
+  initialLocation: CustomRouts.splash,
   routes: [
     GoRoute(
       path: CustomRouts.splash,
@@ -78,10 +87,29 @@ final myRoutes = GoRouter(
     ),
 
     GoRoute(
+      path: CustomRouts.notificationSettings,
+      builder: (context, state) {
+        return NotificationsSettingsScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.privacySettings,
+      builder: (context, state) {
+        return PrivacySettingsScreen();
+      },
+    ),
+    GoRoute(
+      path: CustomRouts.helpAndInformation,
+      builder: (context, state) {
+        return HelpAndInformation();
+      },
+    ),
+
+    GoRoute(
       path: CustomRouts.uploadProfilePicture,
       builder: (context, state) {
         final existingImage = state.extra as String;
-        return UploadProfilePictureScreen( existingImage: existingImage,);
+        return UploadProfilePictureScreen(existingImage: existingImage);
       },
     ),
 
@@ -126,7 +154,10 @@ final myRoutes = GoRouter(
       builder: (context, state) {
         final data = state.extra as Map<String, String>;
 
-        return EnterCode(emailAddress: data['emailAddress']! ,userID:data['userID']!);
+        return EnterCode(
+          emailAddress: data['emailAddress']!,
+          userID: data['userID']!,
+        );
       },
     ),
 
@@ -163,7 +194,6 @@ final myRoutes = GoRouter(
       builder: (context, state) {
         return HomeNavigator(selectedPage: 0);
       },
-
     ),
 
     GoRoute(
@@ -185,7 +215,7 @@ final myRoutes = GoRouter(
       path: CustomRouts.prayerList,
       builder: (context, state) {
         final id = state.extra as int;
-        return PrayerList(id:id);
+        return PrayerList(id: id);
       },
     ),
     GoRoute(
@@ -225,7 +255,6 @@ final myRoutes = GoRouter(
       },
     ),
 
-
     GoRoute(
       path: CustomRouts.communityGuideline,
       builder: (context, state) {
@@ -261,7 +290,7 @@ final myRoutes = GoRouter(
       path: CustomRouts.matchProfileDetails,
       builder: (context, state) {
         final id = state.extra as int;
-        return MatchProfileDetails(id: id ,);
+        return MatchProfileDetails(id: id);
       },
     ),
   ],

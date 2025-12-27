@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
@@ -21,8 +23,7 @@ class UploadPhotosScreen extends StatefulWidget {
 }
 
 class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
-
-  Widget _imageWidget(int index ,AuthProvider authProvider) {
+  Widget _imageWidget(int index, AuthProvider authProvider) {
     return Stack(
       alignment: Alignment.topRight,
       children: [
@@ -60,12 +61,25 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
     );
   }
 
-  
-  ImagePicker _imagePicker = ImagePicker();
+  Future<File> saveImageToTemp(Uint8List bytes) async {
+    // Get temp directory
+    final tempDir = await getTemporaryDirectory();
+
+    // Create a unique file name
+    final file = File(
+      '${tempDir.path}/image_${DateTime.now().millisecondsSinceEpoch}.png',
+    );
+
+    // Write the bytes
+    await file.writeAsBytes(bytes);
+
+    return file;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final authProvider=context.watch<AuthProvider>();
-    
+    final authProvider = context.watch<AuthProvider>();
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -102,18 +116,17 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
 
                   return GestureDetector(
                     onTap: () async {
-                      // final image = await utils.pickImageFromGallery(
-                      //   context: context,
-                      //   limit: 1,
-                      // );
-                      final XFile? image = await _imagePicker.pickImage(
+                      final image = await utils.pickSingleImage(
+                        context: context,
                         source: ImageSource.gallery,
-                        imageQuality: 80,
                       );
-                      if (image == null) return;
-                      authProvider.setImageAt(index, File(image.path));
 
+                      if (image == null) return;
+
+                      final newFile = await saveImageToTemp(image);
+                      authProvider.setImageAt(index, newFile);
                     },
+                    behavior: HitTestBehavior.translucent,
                     child: DottedBorder(
                       options: RoundedRectDottedBorderOptions(
                         radius: Radius.circular(10.r),
@@ -128,13 +141,13 @@ class _UploadPhotosScreenState extends State<UploadPhotosScreen> {
                         height: (1.sw - 40.w - 36.w) / 3,
                         child: item == null
                             ? Center(
-                          child: SvgPicture.asset(
-                            'assets/icons/image_pick.svg',
-                            width: 28.w,
-                            height: 28.w,
-                          ),
-                        )
-                            : _imageWidget(index,authProvider),
+                                child: SvgPicture.asset(
+                                  'assets/icons/image_pick.svg',
+                                  width: 28.w,
+                                  height: 28.w,
+                                ),
+                              )
+                            : _imageWidget(index, authProvider),
                       ),
                     ),
                   );

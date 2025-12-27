@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   const AppColors._();
 
-  static const Color primary = Color(0xFFCE8B38);
-  static const Color surface = Color(0xFFFFFEF0);
+  static const Color primary = Color.fromARGB(255, 171, 138, 247);
+  static const Color surface = Color.fromARGB(255, 246, 251, 252);
   static const Color text = Color(0xFF1e1e1e);
   static const Color hintText = Color(0xFF8B8A8A);
-  static const Color containerBg = Color(0xFFFFFEED);
+  static const Color containerBg = Color.fromARGB(255, 255, 255, 255);
   
   static const Color textSecondary = Color(0xFF171135);
   static const Color textDeemed = Color(0xFF747086);

@@ -14,8 +14,6 @@ import '../../../../utils.dart' as utils;
 import '../widgets/switch.dart';
 import '../provider/auth_provider.dart';
 
-
-
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -24,10 +22,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-
-
-
-
   Widget _notificationContainer(AuthProvider authProvider) {
     return Container(
       width: double.infinity,
@@ -82,18 +76,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Receive a notification when ever you get a new match",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.notificationOnNewMatch,
+                  value: authProvider.userModel!.notificationOnNewMatch,
                   onToggle: (newValue) {
-                    return authProvider. settingsToggleUpdate("notification_on_new_match", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "notification_on_new_match",
+                      newValue,
+                    );
                   },
-
                 ),
               ],
             ),
@@ -116,16 +115,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Receive a notification when you get a new message",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.notificationOnNewMessage,
+                  value: authProvider.userModel!.notificationOnNewMessage,
                   onToggle: (newValue) {
-                   return authProvider. settingsToggleUpdate("notification_on_new_message", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "notification_on_new_message",
+                      newValue,
+                    );
                   },
                 ),
               ],
@@ -149,16 +154,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Receive a notification when someone prays for you.",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.notificationOnNewPrayer,
+                  value: authProvider.userModel!.notificationOnNewPrayer,
                   onToggle: (newValue) {
-                   return authProvider. settingsToggleUpdate("notification_on_new_prayer", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "notification_on_new_prayer",
+                      newValue,
+                    );
                   },
                 ),
               ],
@@ -255,16 +266,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Display your age on profile",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.showAge ,
+                  value: authProvider.userModel!.showAge,
                   onToggle: (newValue) {
-                   return authProvider. settingsToggleUpdate("show_age", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "show_age",
+                      newValue,
+                    );
                   },
                 ),
               ],
@@ -289,16 +306,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Display your city and country on your profile.",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.showLocation ,
+                  value: authProvider.userModel!.showLocation,
                   onToggle: (newValue) {
-                    return authProvider. settingsToggleUpdate("show_location", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "show_location",
+                      newValue,
+                    );
                   },
                 ),
               ],
@@ -323,22 +346,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       Text(
                         "Show when you\'re Online.",
-                        style: TextStyle(color: AppColors.hintText, fontSize: 12.sp),
+                        style: TextStyle(
+                          color: AppColors.hintText,
+                          fontSize: 12.sp,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(width: 12.w),
                 CustomSwitch(
-                  value:  authProvider.userModel!.showOnlineStatus ,
+                  value: authProvider.userModel!.showOnlineStatus,
                   onToggle: (newValue) {
-                    return authProvider. settingsToggleUpdate("show_online_status", newValue);
+                    return authProvider.settingsToggleUpdate(
+                      "show_online_status",
+                      newValue,
+                    );
                   },
                 ),
               ],
             ),
           ),
-
 
           // _toggleItem(
           //   title: 'Online Status',
@@ -384,7 +412,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-
   Widget _moreOptionsContainer() {
     return Container(
       width: double.infinity,
@@ -412,24 +439,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           SizedBox(height: 18.h),
-          _accountOptions(
-            name: 'Community Guideline',
-            onTap: () {
-              myRoutes.push(CustomRouts.communityGuideline);
-            },
-          ),
-          _accountOptions(
-            name: 'Privacy Policy',
-            onTap: () {
-              myRoutes.push(CustomRouts.privacyPolicy);
-            },
-          ),
-          _accountOptions(
-            name: 'Terms & Condition',
-            onTap: () {
-              myRoutes.push(CustomRouts.termsServices);
-            },
-          ),
+
           _accountOptions(
             name: 'Changes Password',
             onTap: () {
@@ -448,17 +458,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               myRoutes.push(CustomRouts.report);
             },
           ),
-          _accountOptions(
-            name: 'Log Out',
-            leading: SvgPicture.asset(
-              'assets/icons/logout.svg',
-              width: 24.w,
-              height: 24.w,
-            ),
-            onTap: () {
-              showLogoutModal(context: context);
-            },
-          ),
+
         ],
       ),
     );
@@ -466,7 +466,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final authProvider= context.watch<AuthProvider>();
+    final authProvider = context.watch<AuthProvider>();
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -484,8 +484,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   bottom: 18.h,
                 ),
               ),
-              _notificationContainer(authProvider),
-              _privacyContainer(authProvider),
               _moreOptionsContainer(),
               SizedBox(height: 72.h),
             ],
@@ -494,107 +492,4 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
-}
-
-showLogoutModal({required BuildContext context}) {
-  showModalBottomSheet(
-    context: context,
-    backgroundColor: Colors.transparent,
-    builder: (BuildContext context) {
-      return Container(
-        padding: EdgeInsets.only(
-          left: 20.w,
-          right: 20.w,
-          top: 4.h,
-          bottom: 20.h,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
-          ),
-          color: AppColors.containerBg,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Logout Title
-            Container(
-              height: 3.h,
-              width: 36.w,
-              decoration: BoxDecoration(
-                color: AppColors.containerBg,
-                borderRadius: BorderRadius.circular(4),
-              ),
-            ),
-            SizedBox(height: 16.h),
-            Text(
-              'Logout',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.w600,
-                color: Colors.red,
-              ),
-            ),
-            SizedBox(height: 16.h),
-            Container(
-              height: 0.5.w,
-              width: double.infinity,
-              color: AppColors.hintText,
-            ),
-            SizedBox(height: 16.h),
-            // Confirmation Message
-            Text(
-              'Are you sure you want to logout?',
-              style: TextStyle(
-                fontSize: 16.sp,
-                color: AppColors.hintText,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            SizedBox(height: 24.h),
-            // Buttons Row
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                SecondaryButton(
-                  text: 'Cancel',
-                  width: (1.sw - 40.w - 18.w) / 2,
-                  color: AppColors.primary,
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  borderRadius: BorderRadius.circular(36.r),
-                ),
-                SizedBox(width: 18.w),
-                PrimaryButton(
-                  text: 'Confirm',
-                  width: (1.sw - 40.w - 18.w) / 2,
-                  borderRadius: BorderRadius.circular(36.r),
-                  onTap: () async {
-                    final authProvider = context.read<AuthProvider>();
-                    authProvider.resetLogOutState();
-                    authProvider.logOut().then((value) {
-                      if(value){
-                        myRoutes.go(CustomRouts.signIn);
-                      }else{
-                        if(authProvider.logOutErrorMessage.isNotEmpty){
-                          utils.showCustomToast(text: authProvider.logOutErrorMessage,toastType: utils.ToastTypesInfo(utils.ToastTypes.error));
-                        }
-
-                      }
-
-                    },);
-
-                    myRoutes.go(CustomRouts.signIn);
-                  },
-                ),
-              ],
-            ),
-            SizedBox(height: 16),
-          ],
-        ),
-      );
-    },
-  );
 }
