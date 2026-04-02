@@ -17,7 +17,6 @@ class _MatchScreenState extends State<MatchScreen>
     with SingleTickerProviderStateMixin {
   String _selectedOption = 'Matches';
 
-
   late TabController _tabController;
 
   @override
@@ -39,41 +38,93 @@ class _MatchScreenState extends State<MatchScreen>
       child: Column(
         children: [
           Container(
-            height: 40,
-            decoration: BoxDecoration(
-              // color: Color(0xFFF3F3F3),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: Color(0xFFC9C9C9)
-
-              )
-            ),
-            child: TabBar(
-              controller: _tabController,
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.grey,
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerHeight: 0,
-              indicator: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              tabs: const [
-                Tab(
-                  child: Row(
-                    spacing: 10,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [Text("Matches"), Icon(Icons.favorite_border,size: 18,)],
+            width: 284.w,
+            height: 44.w,
+            child: Stack(
+              children: [
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 272),
+                  left: _selectedOption == 'Matches' ? 0 : 284.w / 2,
+                  child: Container(
+                    width: 284.w / 2,
+                    height: 44.w,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0xff242424).withValues(alpha: 0.1),
+                          blurRadius: 20.w,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                Tab(
-                  child: Row(
-                    spacing: 10,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [Text("Like"), Icon(Icons.remove_red_eye_outlined,size: 18)],
-                  ),
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _selectedOption = 'Matches';
+                        });
+                        _tabController.animateTo(0);
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: Container(
+                        width: 284.w / 2,
+                        height: 44.w,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24.r),
+                        ),
+                        child: Row(
+                          spacing: 12.w,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Matches',
+                              style: TextStyle(
+                                color: AppColors.text,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            Icon(Icons.favorite_border, size: 18),
+                          ],
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _selectedOption = 'Like';
+                        });
+                        _tabController.animateTo(1);
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: Container(
+                        width: 284.w / 2,
+                        height: 44.w,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24.r),
+                        ),
+                        child: Row(
+                          spacing: 12.w,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Like',
+                              style: TextStyle(
+                                color: AppColors.text,
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            Icon(Icons.remove_red_eye_outlined, size: 18),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

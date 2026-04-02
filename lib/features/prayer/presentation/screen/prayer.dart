@@ -27,6 +27,9 @@ class _PrayerState extends State<Prayer> with SingleTickerProviderStateMixin {
     _tabController.dispose();
     super.dispose();
   }
+
+  String _selectedTab = 'Prayer Feed';
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -34,12 +37,7 @@ class _PrayerState extends State<Prayer> with SingleTickerProviderStateMixin {
       child: Column(
         children: [
           Container(
-            padding: EdgeInsets.only(
-              left: 20.w,
-              right: 20.w,
-              top: 12.w,
-              bottom: 18.w,
-            ),
+            padding: EdgeInsets.only(top: 12.w, bottom: 18.w),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -58,23 +56,27 @@ class _PrayerState extends State<Prayer> with SingleTickerProviderStateMixin {
                   child: Container(
                     decoration: BoxDecoration(
                       color: AppColors.primary,
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(24.r),
                     ),
                     padding: EdgeInsets.symmetric(
                       vertical: 8.w,
-                      horizontal: 12.w,
+                      horizontal: 16.w,
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.add, size: 18.w, color: AppColors.white),
-                        SizedBox(width: 8.w),
                         Text(
                           'Post',
                           style: TextStyle(
                             color: AppColors.white,
                             fontSize: 14.sp,
                           ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Icon(
+                          Icons.send_rounded,
+                          size: 18.w,
+                          color: AppColors.white,
                         ),
                       ],
                     ),
@@ -85,36 +87,87 @@ class _PrayerState extends State<Prayer> with SingleTickerProviderStateMixin {
           ),
 
           Container(
-            height: 40,
-            decoration: BoxDecoration(
-              // color: Color(0xFFF3F3F3),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                    color: Color(0xFFC9C9C9)
-
-                )
-            ),
-            child: TabBar(
-              controller: _tabController,
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.grey,
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerHeight: 0,
-              indicator: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              tabs: const [
-                Tab(
-                  text: "Prayer Feed",
+            width: 272.w,
+            height: 44.w,
+            child: Stack(
+              children: [
+                AnimatedPositioned(
+                  duration: const Duration(milliseconds: 272),
+                  left: _selectedTab == 'Prayer Feed' ? 0 : 272.w / 2,
+                  child: Container(
+                    width: 272.w / 2,
+                    height: 44.w,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color(0xff242424).withValues(alpha: 0.1),
+                          blurRadius: 20.w,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                Tab(
-                  text: "My Prayer",
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _selectedTab = 'Prayer Feed';
+                        });
+                        _tabController.animateTo(0);
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: Container(
+                        width: 272.w / 2,
+                        height: 44.w,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            'Prayer Feed',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _selectedTab = 'My Prayer';
+                        });
+                        _tabController.animateTo(1);
+                      },
+                      behavior: HitTestBehavior.translucent,
+                      child: Container(
+                        width: 272.w / 2,
+                        height: 44.w,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            'My Prayer',
+                            style: TextStyle(
+                              color: AppColors.text,
+                              fontSize: 14.sp,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
-
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 8.0),
