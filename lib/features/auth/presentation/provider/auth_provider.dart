@@ -5,7 +5,6 @@ import 'package:christian_dating_app/features/auth/data/model/change_password_dt
 import 'package:christian_dating_app/features/auth/data/model/login_response.dart';
 import 'package:christian_dating_app/features/auth/data/model/user_model.dart';
 import 'package:christian_dating_app/features/message/socket_service.dart';
-import 'package:christian_dating_app/service_locator.dart';
 import 'package:flutter/cupertino.dart';
 import '../../data/model/block_list_model.dart';
 import '../../data/model/complete_profile_model.dart';

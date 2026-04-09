@@ -9,11 +9,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
 
-
-
-
 GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -42,10 +40,6 @@ void main() async {
     ),
   );
 }
-
-
-
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

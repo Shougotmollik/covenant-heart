@@ -1,5 +1,4 @@
 import '../../core/constants/app_colors.dart';
-import '../../core/constants/app_colors.dart';
 import 'package:christian_dating_app/routes.dart';
 import 'package:christian_dating_app/widgets/primary_button.dart';
 import 'package:christian_dating_app/widgets/secondary_button.dart';

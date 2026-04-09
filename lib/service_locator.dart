@@ -1,5 +1,3 @@
-
-
 import 'package:christian_dating_app/features/message/data/repository/message_repo_impl.dart';
 import 'package:christian_dating_app/features/message/domain/message_repository.dart';
 import 'package:christian_dating_app/features/message/presentation/provider/message_provider.dart';
@@ -31,57 +29,87 @@ final instance = GetIt.instance;
 Future<void> initServiceLocator() async {
   //Register Local DB
 
-  final SharedPreferencesWithCache sharedPreferencesWithCache =await SharedPreferencesWithCache.create(
-    cacheOptions: const SharedPreferencesWithCacheOptions(
-      allowList: <String> { AppCredentials.userID,AppCredentials.refreshTokenKey,AppCredentials.accessTokenKey},
-    ),
+  final SharedPreferencesWithCache sharedPreferencesWithCache =
+      await SharedPreferencesWithCache.create(
+        cacheOptions: const SharedPreferencesWithCacheOptions(
+          allowList: <String>{
+            AppCredentials.userID,
+            AppCredentials.refreshTokenKey,
+            AppCredentials.accessTokenKey,
+          },
+        ),
+      );
+
+  instance.registerLazySingleton<SharedPreferencesWithCache>(
+    () => sharedPreferencesWithCache,
+  );
+  instance.registerLazySingleton<AppPreferences>(
+    () => AppPreferences(instance()),
   );
 
-  instance.registerLazySingleton<SharedPreferencesWithCache>(() => sharedPreferencesWithCache);
-  instance.registerLazySingleton<AppPreferences>(() => AppPreferences(instance()));
-
   //Register Network
-
-  instance.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(InternetConnection()));
+  instance.registerLazySingleton<NetworkInfo>(
+    () => NetworkInfoImpl(InternetConnection()),
+  );
   instance.registerLazySingleton<TokenManager>(() => TokenManager.instance);
 
-
-  instance.registerLazySingleton<DioFactory>(() => DioFactory( instance(), instance()));
+  instance.registerLazySingleton<DioFactory>(
+    () => DioFactory(instance(), instance()),
+  );
   final dio = await instance<DioFactory>().getDio();
   instance.registerLazySingleton<ApiService>(() => ApiService(dio));
 
-
   // Register Repositories
-  instance.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(instance(), instance(), instance()));
-  instance.registerLazySingleton<AuthRepositoryImpl>(() => AuthRepositoryImpl(instance(), instance(), instance()));
+  instance.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(instance(), instance(), instance()),
+  );
+  instance.registerLazySingleton<AuthRepositoryImpl>(
+    () => AuthRepositoryImpl(instance(), instance(), instance()),
+  );
 
+  instance.registerFactory<HomeRepository>(
+    () => HomeRepositoryImpl(instance()),
+  );
+  instance.registerFactory<HomeRepositoryImpl>(
+    () => HomeRepositoryImpl(instance()),
+  );
 
+  instance.registerFactory<MatchRepository>(
+    () => MatchRepositoryImpl(instance()),
+  );
+  instance.registerFactory<MatchRepositoryImpl>(
+    () => MatchRepositoryImpl(instance()),
+  );
 
+  instance.registerFactory<PrayerRepository>(
+    () => PrayerRepositoryImpl(instance()),
+  );
+  instance.registerFactory<PrayerRepositoryImpl>(
+    () => PrayerRepositoryImpl(instance()),
+  );
 
-
-
-  instance.registerFactory<HomeRepository>(() => HomeRepositoryImpl(instance()));
-  instance.registerFactory<HomeRepositoryImpl>(() => HomeRepositoryImpl(instance()));
-
-
-  instance.registerFactory<MatchRepository>(() => MatchRepositoryImpl(instance()));
-  instance.registerFactory<MatchRepositoryImpl>(() => MatchRepositoryImpl(instance()));
-
-  instance.registerFactory<PrayerRepository>(() => PrayerRepositoryImpl(instance()));
-  instance.registerFactory<PrayerRepositoryImpl>(() => PrayerRepositoryImpl(instance()));
-
-  instance.registerFactory<MessageRepository>(() => MessageRepoImpl(instance()));
+  instance.registerFactory<MessageRepository>(
+    () => MessageRepoImpl(instance()),
+  );
   instance.registerFactory<MessageRepoImpl>(() => MessageRepoImpl(instance()));
-
 
   instance.registerLazySingleton<SocketService>(() => SocketService());
 
-
   // Register Providers
-  instance.registerLazySingleton<AuthProvider>(() => AuthProvider(authRepository: instance(),socketService: instance()));
+  instance.registerLazySingleton<AuthProvider>(
+    () => AuthProvider(authRepository: instance(), socketService: instance()),
+  );
   instance.registerLazySingleton<HomeProvider>(() => HomeProvider(instance()));
-  instance.registerLazySingleton<MatchProvider>(() => MatchProvider(instance()));
-  instance.registerLazySingleton<PrayerProvider>(() => PrayerProvider(instance()));
-  instance.registerLazySingleton<MessageProvider>(() => MessageProvider( messageRepository: instance(),socketService: instance()));
+  instance.registerLazySingleton<MatchProvider>(
+    () => MatchProvider(instance()),
+  );
+  instance.registerLazySingleton<PrayerProvider>(
+    () => PrayerProvider(instance()),
+  );
+  instance.registerLazySingleton<MessageProvider>(
+    () => MessageProvider(
+      messageRepository: instance(),
+      socketService: instance(),
+    ),
+  );
 }
-

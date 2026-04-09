@@ -28,7 +28,6 @@ import 'package:christian_dating_app/features/subscription/subscription.dart';
 import 'package:christian_dating_app/features/splash/splash_screen.dart';
 import 'package:christian_dating_app/view/welcome_screen.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'features/auth/presentation/screens/community_guideline.dart';
 import 'features/auth/presentation/screens/edit_profile.dart';
 import 'features/auth/presentation/screens/privacy_policy.dart';

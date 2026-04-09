@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:textfield_tags/textfield_tags.dart';

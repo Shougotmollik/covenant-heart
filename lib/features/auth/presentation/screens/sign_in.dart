@@ -173,7 +173,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   SizedBox(width: 8.w),
                   GestureDetector(
                     onTap: () {
-                      context.go(CustomRouts.signUp);
+                      context.push(CustomRouts.signUp);
                     },
                     child: Text(
                       'Sign Up',
