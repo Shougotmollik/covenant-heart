@@ -152,13 +152,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: Text(
-                authProvider.userModel!.scripture,
-                style: TextStyle(color: AppColors.text, fontSize: 16.sp),
-              ),
-            ),
+            // Padding(
+            //   padding: EdgeInsets.symmetric(horizontal: 20.w),
+            //   child: Text(
+            //     authProvider.userModel!.scripture,
+            //     style: TextStyle(color: AppColors.text, fontSize: 16.sp),
+            //   ),
+            // ),
 
             // Padding(
             //   padding: EdgeInsets.symmetric(horizontal: 20.w),

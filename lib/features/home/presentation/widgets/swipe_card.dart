@@ -145,7 +145,7 @@ class _SwipeCardState extends State<SwipeCard> {
                     topRight: Radius.circular(12),
                   ),
                 ),
-                padding: EdgeInsets.all(20),
+                padding: EdgeInsets.all(8.w),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +171,7 @@ class _SwipeCardState extends State<SwipeCard> {
                                   color: AppColors.surface,
                                   borderRadius: BorderRadius.circular(8.r),
                                 ),
-                                padding: EdgeInsets.all(5.w),
+                                padding: EdgeInsets.all(4.w),
                                 child: Text(
                                   "Date Ready",
                                   style: TextStyle(
@@ -263,7 +263,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             "${widget.profileCardModel.age}",
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 12,
+                              fontSize: 12.sp,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -346,7 +346,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             child: Icon(
                               Icons.close,
                               color: AppColors.primary,
-                              size: 24,
+                              size: 20.sp,
                             ),
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
@@ -361,7 +361,7 @@ class _SwipeCardState extends State<SwipeCard> {
                             child: Icon(
                               Icons.favorite,
                               color: AppColors.primary,
-                              size: 24,
+                              size: 20.sp,
                             ),
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
