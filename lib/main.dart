@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:christian_dating_app/routes.dart' as routes;
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
 import 'features/auth/presentation/provider/auth_provider.dart';
 
 GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
@@ -17,6 +18,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initServiceLocator();
 
+  await Purchases.setLogLevel(LogLevel.debug);
   runApp(
     MultiProvider(
       providers: [
