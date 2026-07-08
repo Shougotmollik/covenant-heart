@@ -675,5 +675,7 @@ This project is **private** and not published to `pub.dev`.
   <strong>Covenant Hearts Dating</strong> — <em>Where hearts meet in covenant, not convenience.</em>
   <br/><br/>
   Built with ❤️ and Flutter
+   <br/><br/>
+   Built by  SHOUGOT MOLLIK 
 </div>
 <br/>
