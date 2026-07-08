@@ -5,6 +5,7 @@ import 'package:christian_dating_app/features/message/socket_service.dart';
 import 'package:christian_dating_app/features/prayer/data/repository/prayer_repo_impl.dart';
 import 'package:christian_dating_app/features/prayer/domain/prayer_repository.dart';
 import 'package:christian_dating_app/features/prayer/presentation/provider/prayer_provider.dart';
+import 'package:christian_dating_app/features/subscription/subscription_provider.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -111,5 +112,9 @@ Future<void> initServiceLocator() async {
       messageRepository: instance(),
       socketService: instance(),
     ),
+  );
+
+  instance.registerLazySingleton<SubscriptionProvider>(
+    () => SubscriptionProvider(),
   );
 }

@@ -1,6 +1,7 @@
 import 'package:christian_dating_app/features/auth/presentation/provider/auth_provider.dart';
 import 'package:christian_dating_app/features/home/presentation/provider/home_provider.dart';
 import 'package:christian_dating_app/features/message/socket_service.dart';
+import 'package:christian_dating_app/features/subscription/subscription_provider.dart';
 import 'package:dio_refresh/dio_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,6 +50,8 @@ class _SplashScreenState extends State<SplashScreen> {
           if (token != null) {
            _socketService.connect(token);
           }
+          final subscriptionProvider = context.read<SubscriptionProvider>();
+          await subscriptionProvider.checkSubscriptionStatus();
           if(mounted){
           context.go(CustomRouts.home);
           }

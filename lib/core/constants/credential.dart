@@ -8,3 +8,9 @@ class AppCredentials {
   static const String refreshTokenKey = 'refresh_token';
   static const String userID = 'user_id';
 }
+
+class RevenueCatConfig {
+  static const String appKey = 'goog_oQdjWobrBsVVDLooUogwspuBUGR';
+  // static const String appKey = 'test_rqLVFwNXTdFCUMeimlUJAPALqWE';
+  static const String entitlementIdentifier = 'Covenant Hearts Dating Pro';
+}
